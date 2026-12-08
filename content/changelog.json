@@ -1314,5 +1314,26 @@
         "shk": "For the nonce the paper openeth but its principal pages: Home, Portfolio, Certificates and Contact, in the English tongue. Its other sections and devices remain in print yet are not open; they shall return in good time."
       }
     ]
+  },
+  {
+    "volume": 1,
+    "number": 32,
+    "date": "2026-12-08",
+    "headline": {
+      "en": "Names Are Set Aside for the Heirs",
+      "id": "Nama Disiapkan bagi Para Penerus",
+      "fr": "Des prénoms sont réservés aux héritiers",
+      "ja": "継承者の名、用意される",
+      "shk": "Names Are Laid By for the Heirs"
+    },
+    "items": [
+      {
+        "en": "The Ayubinata family page gains a catalogue of names planned for the children to come: twelve in all, among them a pair set aside for twin daughters. Each name opens to show its parts, the languages they come from, their meanings and the character they express.",
+        "id": "Halaman keluarga Ayubinata kini memuat katalog nama yang direncanakan bagi anak-anak kelak: dua belas nama, di antaranya sepasang nama untuk putri kembar. Setiap nama dapat dibuka untuk menampilkan unsur-unsurnya, asal bahasanya, artinya, serta karakter yang dikandungnya.",
+        "fr": "La page de la famille Ayubinata accueille un catalogue de prénoms envisagés pour les enfants à venir : douze en tout, dont une paire réservée à des jumelles. Chaque prénom s’ouvre pour montrer ses éléments, leurs langues d’origine, leur sens et le caractère qu’il exprime.",
+        "ja": "Ayubinata家のページに、これから生まれる子らのための予定の名の目録が加わった。全部で十二あり、そのうち二つは双子の娘のための名である。各名を開くと、要素、語源の言語、意味、そして表す人柄が示される。",
+        "shk": "The page of the house of Ayubinata now beareth a catalogue of names intended for the children to come: twelve in all, a pair thereof laid by for twin daughters. Each name openeth to show its parts, the tongues they spring from, their meanings, and the temper they express."
+      }
+    ]
   }
 ]

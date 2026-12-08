@@ -158,6 +158,48 @@ function EntryLinks({ links }: { links: NonNullable<HobbyEntry["links"]> }) {
   );
 }
 
+/** Katalog nama (entri `name`): tabel unsur · asal bahasa · arti, lalu makna keseluruhan, karakter, catatan. */
+function NameStudy({ n }: { n: NonNullable<HobbyEntry["name"]> }) {
+  const th = "py-1.5 pr-4 text-left font-normal text-[0.65rem] uppercase tracking-[0.15em] text-umber";
+  return (
+    <div className="space-y-4">
+      <div className="overflow-x-auto">
+        <table className="w-full border-collapse text-sm">
+          <thead>
+            <tr className="border-b border-ink">
+              <th className={th}><T k="name.part" /></th>
+              <th className={th}><T k="name.origin" /></th>
+              <th className={th}><T k="name.meaning" /></th>
+            </tr>
+          </thead>
+          <tbody>
+            {n.parts.map((p) => (
+              <tr key={p.name} className="border-b border-fog align-top">
+                <td className="py-1.5 pr-4 font-display font-bold whitespace-nowrap">{p.name}</td>
+                <td className="py-1.5 pr-4 italic text-umber"><L v={p.origin} /></td>
+                <td className="py-1.5 text-olive"><L v={p.meaning} /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <p className="kicker !text-[0.62rem]"><T k="name.whole" /></p>
+        <p className="mt-1 font-display italic text-lg leading-snug"><L v={n.whole} /></p>
+      </div>
+      <div>
+        <p className="kicker !text-[0.62rem]"><T k="name.character" /></p>
+        <p className="mt-1 text-olive"><L v={n.character} /></p>
+      </div>
+      {n.remark && (
+        <aside className="border-l-2 border-brass bg-fog/25 px-3 py-2 text-sm italic text-umber">
+          <span className="not-italic font-bold text-ink"><T k="name.remark" /></span> <L v={n.remark} />
+        </aside>
+      )}
+    </div>
+  );
+}
+
 const NO = "w-14 sm:w-28 shrink-0 text-[0.68rem] uppercase tracking-[0.18em] text-brass";
 
 function ListLayout({ section }: { section: HobbySection }) {
@@ -184,7 +226,7 @@ function ListLayout({ section }: { section: HobbySection }) {
                 </summary>
                 <div className="pb-5 pl-1 sm:pl-[8.25rem] pr-1 sm:pr-10 max-w-[64rem]">
                   {e.credit && <Credit credit={e.credit} />}
-                  <EntryBody body={e.body} points={e.points} />
+                  {e.name ? <NameStudy n={e.name} /> : <EntryBody body={e.body} points={e.points} />}
                   {e.links && e.links.length > 0 && <EntryLinks links={e.links} />}
                 </div>
               </details>

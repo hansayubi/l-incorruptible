@@ -151,6 +151,14 @@ export type HobbyEntry = {
   pending?: boolean;
   /** Silsilah: id pasangan → simpul ini tampil di samping pasangannya, disambung garis ganda (pernikahan). */
   spouse?: string;
+  /** Katalog nama (rencana nama anak di /ayubinata): unsur nama + asal bahasa + arti, makna keseluruhan, karakter, catatan.
+   *  Tampil di rincian baris expandable (layout list). */
+  name?: {
+    parts: { name: string; origin: Localized; meaning: Localized }[];
+    whole: Localized;
+    character: Localized;
+    remark?: Localized;
+  };
 };
 
 export type RoadmapTopic = {

@@ -115,7 +115,7 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
 - `@eslint/js` dikunci ke v9 (v10 butuh ESLint 10).
 
 ## 📚 Arsip catatan fitur (`docs/notes/`) — CLAUDE.md hanya memuat 3 edisi terbaru
-- CLAUDE.md = aturan inti + catatan fitur yang tersentuh di **3 edisi Catatan Edisi terbaru** (kini No. 28–30). Catatan fitur lain
+- CLAUDE.md = aturan inti + catatan fitur yang tersentuh di **3 edisi Catatan Edisi terbaru** (kini No. 30–32). Catatan fitur lain
   dipindah UTUH ke `docs/notes/`. **WAJIB membaca berkas arsip yang relevan SEBELUM mengubah fitur itu** (aturannya tetap berlaku).
 - ROTASI (permintaan user): setiap edisi baru dibuka, bagian fitur di "Fitur 3 edisi terbaru" yang tidak lagi tersentuh di 3 edisi
   terbaru dipindah utuh ke berkas arsip yang cocok (atau berkas baru + baris di tabel ini). Fitur arsip yang diubah lagi → bagiannya
@@ -124,6 +124,7 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
 | Berkas | Isi |
 |---|---|
 | [docs/notes/aplikasi-desktop.md](docs/notes/aplikasi-desktop.md) | Aplikasi desktop & peluncur 1-klik (L'Incorruptible.exe) |
+| [docs/notes/ayubi-group.md](docs/notes/ayubi-group.md) | Halaman AYUBI Group (`/ayubi-group`) |
 | [docs/notes/contact-cv.md](docs/notes/contact-cv.md) | Halaman Contact & CV · Media sosial (halaman Contact) & Tampilan (Settings) |
 | [docs/notes/habit-tracker.md](docs/notes/habit-tracker.md) | Habit Tracker (`/habits`) |
 | [docs/notes/halaman-depan.md](docs/notes/halaman-depan.md) | Blok "Dispatches" (halaman depan: Proyek, Riwayat Pendidikan, Pengalaman Kerja) · Interests & Currently Learning (halaman depan) · Jam WIB & tahun "Anno" di masthead · Margin kanan halaman depan: Publikasi Terbaru + Surat Pengumuman · Lembar koran (kolom utama) · Margin kiri halaman depan: Daily Chores (MODE ADMIN saja) |
@@ -138,7 +139,7 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
 | [docs/notes/quran.md](docs/notes/quran.md) | Al-Qur'an (`/quran`, `/quran/:n`) |
 | [docs/notes/settings-suara-cetak.md](docs/notes/settings-suara-cetak.md) | Settings: 5 tab (`SettingsPage.tsx`, tab aktif di hash URL #display/#graphic/#audio/#access/#text) · Pengaturan suara (`/settings`) · Cetak Surat Kabar (PNG) · Navbar: ikon mata & roda gigi |
 
-# Fitur 3 edisi terbaru (No. 28 · 28 Nov: Ayubinata, AYUBI Group · No. 29: alias · No. 30 · 8 Des: Timeline dirampingkan + Volitional Event; juga /finance dihapus → Monetea)
+# Fitur 3 edisi terbaru (No. 30 · 8 Des: Timeline dirampingkan + Volitional Event; juga /finance dihapus → Monetea · No. 31: mode peluncuran terbatas · No. 32: nama anak di /ayubinata)
 
 ## Timeline horizontal (`/timeline`; dibuka juga dari tombol di halaman Gamma)
 - `src/components/YearTimeline.tsx`: satu titik per tahun di garis horizontal. Pengaturan di `timeline`
@@ -165,13 +166,6 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
 - LEVEL pencapaian (`TimelineEntry.level`: greater/major/notable/minor/lesser; tanpa level = lesser): nama & keterangan di SATU konstanta `src/lib/timeline-levels.ts` (`LEVELS`, Localized 5 bahasa; `KINDS` juga). Teks Indonesia di halaman Timeline WAJIB baku (EYD & KBBI): "Lini Masa", tanpa "lu/gue". Level ID: Agung · Besar · Berarti · Kecil · Awal; Canon Event ID = "Peristiwa Niscaya". Dropdown "Level" (hanya nama) di pop-up gulungan; keterangan level tampil kecil & redup di bagian bawah kartu pencapaian (`Timeline.tsx`). Server memvalidasi level (default lesser).
 - Rencana privat TIDAK lagi ditampilkan di timeline (PlansToggle dihapus); `private/plans.json` & API `/plans` di server masih ada tapi tak dipakai klien.
 
-## Halaman AYUBI Group (`/ayubi-group`)
-- Dibuka dari "AYUBI Group ›" di judul Commercial Projects (`section.orgTo` di profile.json → Link di Dispatch.tsx).
-- Data `content/ayubi-group.json` (struktur Hobby), halaman `GroupPage` di HobbyPage.tsx (kerangka TopicPage, kicker "The Business Desk").
-  Bagian dengan `fromProfile: "AYUBI Group"` diisi otomatis dari proyek komersial grup di profile.json (`getGroupPage()`, content.ts)
-  → usaha baru cukup ditambah di Commercial Projects. "About the Group" = ringkasan; profil lengkap grup belum ditulis user
-  (JANGAN mengarang sejarah/visi grup).
-
 ## Halaman marga Ayubinata (`/ayubinata`)
 - Dibuka dari "Ayubinata" (tulisan tangan, `nameScript`) di baris "By …" halaman depan (`ScriptName` di HomePage.tsx, kini `<Link>`).
 - Data `content/ayubinata.json`, halaman `FamilyPage` (HobbyPage.tsx, kicker "The Family Name"). Isi dari user: marga diinisiasi
@@ -190,6 +184,7 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
   kepala keluarga adalah Hans: "Founder & Head of the House"). Pasangan tampil di
   kanan simpulnya (sm+) atau di bawahnya (mobile), disambung garis ganda; tidak ikut alur induk→anak. Anggota baru = entri dengan `id` + `parent` (id orang tua); saudara
   sekandung = beberapa entri dengan parent yang sama → otomatis bercabang.
+- Bagian "Names for the Children" (setelah Family Members, `layout: list`, `expandable`) = KATALOG rencana nama anak (Catatan Edisi No. 32, 12 nama). Tiap entri: `title` = nama lengkap, `note` = jenis kelamin (Putra/Putri; kembar → "Daughter · first/second of the twins"), `name` = { parts[{name, origin, meaning}] (unsur terakhir selalu Ayubinata/nama keluarga), whole (makna keseluruhan), character (karakter filosofis), remark? (catatan) } → dirender `NameStudy` (HobbyPage.tsx, kunci kamus `name.*`). Isi arti dari user (8 Des 2026); "Anatasya Zoya Ayubinata" sudah dihapus atas permintaan user (ejaan yang dipakai: Anastasya). Jangan mengarang arti nama baru — tanyakan user.
 - Bagian "The Family's Works" (karya/produk keluarga): (1) nama marga yang diwariskan ke keturunan, (2) AYUBI Group sebagai
   salah satu AMAL USAHA keluarga (tautan `to`). Halaman grup menautkan balik ke /ayubinata. Entri hobi/halaman mendukung `to` (judul jadi Link).
 
