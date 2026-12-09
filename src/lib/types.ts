@@ -151,6 +151,8 @@ export type HobbyEntry = {
   pending?: boolean;
   /** Silsilah: id pasangan → simpul ini tampil di samping pasangannya, disambung garis ganda (pernikahan). */
   spouse?: string;
+  /** Layout list: sub-bab. Entri berurutan dengan `group` sama dikelompokkan di bawah judul h3 (nomor mulai lagi). */
+  group?: Localized;
   /** Katalog nama (rencana nama anak di /ayubinata): unsur nama + asal bahasa + arti, makna keseluruhan, karakter, catatan.
    *  Tampil di rincian baris expandable (layout list). */
   name?: {

@@ -93,14 +93,26 @@ export function Masthead({ title, motto, location }: Props) {
       <h1 className="type-masthead font-masthead pt-4 sm:pt-6 pb-1 break-words">
         {title}
       </h1>
-      {/* "— Hall of Fame —" → sorotan pencapaian */}
-      <p className="pb-3 sm:pb-4">
-        <Link
-          to="/hall-of-fame"
-          className="kicker !text-[0.7rem] sm:!text-xs hover:!text-ink underline-offset-4 decoration-brass hover:underline"
-        >
-          — <T k="hof.link" /> —
+      {/* "— Hall of Fame —" → sorotan pencapaian; di laptop (dev) ditambah "· The Editor's Study" (ruang kerja 3D, /study) */}
+      <p className="pb-3 sm:pb-4 kicker !text-[0.7rem] sm:!text-xs">
+        —{" "}
+        <Link to="/hall-of-fame" className="hover:!text-ink underline-offset-4 decoration-brass hover:underline">
+          <T k="hof.link" />
         </Link>
+        {isAdmin && (
+          <>
+            {" · "}
+            <Link
+              to="/study"
+              // langsung layar penuh: permintaan fullscreen harus terjadi di dalam klik pengguna
+              onClick={() => void document.documentElement.requestFullscreen?.().catch(() => {})}
+              className="hover:!text-ink underline-offset-4 decoration-brass hover:underline"
+            >
+              The Editor’s Study
+            </Link>
+          </>
+        )}{" "}
+        —
       </p>
       <div className="rule-thin" />
       <p className="py-2 italic text-sm sm:text-base text-olive">

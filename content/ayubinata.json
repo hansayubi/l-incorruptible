@@ -294,299 +294,14 @@
         "shk": "Names for the Children"
       },
       "summary": {
-        "en": "Names set aside in advance for the children yet to come, each with its parts, their languages and meanings. They are drawn from many traditions (Arabic, Persian, Greek, Turkish, Russian, Sanskrit and the Nusantara, Japanese, Amazigh), and every one closes with the family name. Click a name to open it.",
-        "id": "Nama-nama yang telah disiapkan bagi anak-anak yang kelak hadir, lengkap dengan unsur, asal bahasa, dan artinya. Nama-nama ini diambil dari beragam tradisi (Arab, Persia, Yunani, Turki, Rusia, Sanskerta dan Nusantara, Jepang, Amazigh), dan semuanya ditutup dengan nama keluarga. Klik sebuah nama untuk membukanya.",
-        "fr": "Des prénoms choisis d’avance pour les enfants à venir, avec leurs éléments, leurs langues d’origine et leur sens. Ils puisent à bien des traditions (arabe, persane, grecque, turque, russe, sanskrite et de la Nusantara, japonaise, amazighe), et tous se terminent par le nom de famille. Cliquez sur un prénom pour l’ouvrir.",
-        "ja": "これから生まれる子らのためにあらかじめ用意された名を、要素・語源・意味とともに記す。アラビア、ペルシア、ギリシア、トルコ、ロシア、サンスクリットとヌサンタラ、日本、アマズィグと多様な伝統から採られ、いずれも家名で結ばれる。名をクリックすると開く。",
-        "shk": "Names laid by aforehand for the children yet to come, each with its parts, their tongues, and their meanings. They are drawn from many traditions (Arabic, Persian, Greek, Turkish, Russian, Sanskrit and the Nusantara, Japanese, Amazigh), and each endeth with the family name. Touch a name to open it."
+        "en": "Names set aside in advance for the children yet to come, each with its parts, their languages and meanings. They are drawn from many traditions (Arabic, Persian, Greek, Turkish, Russian, Sanskrit and the Nusantara, Japanese, Amazigh, Spanish), and every one closes with the family name. Click a name to open it.",
+        "id": "Nama-nama yang telah disiapkan bagi anak-anak yang kelak hadir, lengkap dengan unsur, asal bahasa, dan artinya. Nama-nama ini diambil dari beragam tradisi (Arab, Persia, Yunani, Turki, Rusia, Sanskerta dan Nusantara, Jepang, Amazigh, Spanyol), dan semuanya ditutup dengan nama keluarga. Klik sebuah nama untuk membukanya.",
+        "fr": "Des prénoms choisis d’avance pour les enfants à venir, avec leurs éléments, leurs langues d’origine et leur sens. Ils puisent à bien des traditions (arabe, persane, grecque, turque, russe, sanskrite et de la Nusantara, japonaise, amazighe, espagnole), et tous se terminent par le nom de famille. Cliquez sur un prénom pour l’ouvrir.",
+        "ja": "これから生まれる子らのためにあらかじめ用意された名を、要素・語源・意味とともに記す。アラビア、ペルシア、ギリシア、トルコ、ロシア、サンスクリットとヌサンタラ、日本、アマズィグ、スペインと多様な伝統から採られ、いずれも家名で結ばれる。名をクリックすると開く。",
+        "shk": "Names laid by aforehand for the children yet to come, each with its parts, their tongues, and their meanings. They are drawn from many traditions (Arabic, Persian, Greek, Turkish, Russian, Sanskrit and the Nusantara, Japanese, Amazigh, Spanish), and each endeth with the family name. Touch a name to open it."
       },
       "layout": "list",
       "entries": [
-        {
-          "title": "Arslan Syahzada Fathin Ayubinata",
-          "note": {
-            "en": "Son",
-            "id": "Putra",
-            "fr": "Fils",
-            "ja": "男子",
-            "shk": "Son"
-          },
-          "name": {
-            "parts": [
-              {
-                "name": "Arslan",
-                "origin": {
-                  "en": "Turkish",
-                  "id": "Turki",
-                  "fr": "turc",
-                  "ja": "トルコ語",
-                  "shk": "Turkish"
-                },
-                "meaning": {
-                  "en": "Lion",
-                  "id": "Singa",
-                  "fr": "Lion",
-                  "ja": "獅子",
-                  "shk": "Lion"
-                }
-              },
-              {
-                "name": "Syahzada",
-                "origin": {
-                  "en": "Persian",
-                  "id": "Persia",
-                  "fr": "persan",
-                  "ja": "ペルシア語",
-                  "shk": "Persian"
-                },
-                "meaning": {
-                  "en": "Prince, son of a king",
-                  "id": "Pangeran, putra raja",
-                  "fr": "Prince, fils de roi",
-                  "ja": "王子、王の子",
-                  "shk": "Prince, son of a king"
-                }
-              },
-              {
-                "name": "Fathin",
-                "origin": {
-                  "en": "Arabic",
-                  "id": "Arab",
-                  "fr": "arabe",
-                  "ja": "アラビア語",
-                  "shk": "Arabic"
-                },
-                "meaning": {
-                  "en": "Clever, sharp of thought, quick to understand",
-                  "id": "Cerdas, tajam pemikiran, pandai memahami",
-                  "fr": "Intelligent, à l’esprit vif, prompt à comprendre",
-                  "ja": "聡明、思考が鋭く、理解に優れる",
-                  "shk": "Clever, keen of wit, swift to understand"
-                }
-              },
-              {
-                "name": "Ayubinata",
-                "origin": {
-                  "en": "Family name",
-                  "id": "Nama keluarga",
-                  "fr": "Nom de famille",
-                  "ja": "家名",
-                  "shk": "Family name"
-                },
-                "meaning": {
-                  "en": "The identity of the Ayubinata family",
-                  "id": "Identitas keluarga Ayubinata",
-                  "fr": "L’identité de la famille Ayubinata",
-                  "ja": "Ayubinata家の名乗り",
-                  "shk": "The mark of the house of Ayubinata"
-                }
-              }
-            ],
-            "whole": {
-              "en": "A son of Ayubinata with the courage of a lion, the dignity of a prince and a clear, sharp mind.",
-              "id": "Putra Ayubinata yang memiliki keberanian seekor singa, martabat seorang pangeran, dan kecerdasan dalam berpikir.",
-              "fr": "Un fils Ayubinata au courage de lion, à la dignité de prince et à l’esprit vif.",
-              "ja": "獅子の勇気、王子の品格、そして鋭い知性を備えたAyubinata家の息子。",
-              "shk": "A son of Ayubinata with the courage of a lion, the bearing of a prince, and a keen and ready wit."
-            },
-            "character": {
-              "en": "Courage, honour, intelligence and leadership.",
-              "id": "Keberanian, kehormatan, kecerdasan, dan kepemimpinan.",
-              "fr": "Courage, honneur, intelligence et sens du commandement.",
-              "ja": "勇気、名誉、知性、統率力。",
-              "shk": "Courage, honour, wit, and the gift of leading."
-            }
-          }
-        },
-        {
-          "title": "Elysia Syahrazad Ayubinata",
-          "note": {
-            "en": "Daughter",
-            "id": "Putri",
-            "fr": "Fille",
-            "ja": "女子",
-            "shk": "Daughter"
-          },
-          "name": {
-            "parts": [
-              {
-                "name": "Elysia",
-                "origin": {
-                  "en": "Greek",
-                  "id": "Yunani",
-                  "fr": "grec",
-                  "ja": "ギリシア語",
-                  "shk": "Greek"
-                },
-                "meaning": {
-                  "en": "Associated with Elysium, the realm of bliss in Greek myth",
-                  "id": "Berasosiasi dengan Elysium, alam kebahagiaan dalam mitologi Yunani",
-                  "fr": "Associé à l’Élysée, séjour bienheureux de la mythologie grecque",
-                  "ja": "ギリシア神話の至福の地エリュシオンにちなむ",
-                  "shk": "Of Elysium, the blessed fields of the Greek fables"
-                }
-              },
-              {
-                "name": "Syahrazad",
-                "origin": {
-                  "en": "Persian",
-                  "id": "Persia",
-                  "fr": "persan",
-                  "ja": "ペルシア語",
-                  "shk": "Persian"
-                },
-                "meaning": {
-                  "en": "A classical Persian name; its etymology admits several readings",
-                  "id": "Nama klasik Persia; etimologinya memiliki beberapa penafsiran",
-                  "fr": "Nom persan classique ; son étymologie admet plusieurs lectures",
-                  "ja": "古典的なペルシアの名。語源には諸説ある",
-                  "shk": "An ancient Persian name, whose root is read in divers ways"
-                }
-              },
-              {
-                "name": "Ayubinata",
-                "origin": {
-                  "en": "Family name",
-                  "id": "Nama keluarga",
-                  "fr": "Nom de famille",
-                  "ja": "家名",
-                  "shk": "Family name"
-                },
-                "meaning": {
-                  "en": "The identity of the Ayubinata family",
-                  "id": "Identitas keluarga Ayubinata",
-                  "fr": "L’identité de la famille Ayubinata",
-                  "ja": "Ayubinata家の名乗り",
-                  "shk": "The mark of the house of Ayubinata"
-                }
-              }
-            ],
-            "whole": {
-              "en": "A daughter of Ayubinata with grace, intelligence and wisdom, touched with a note of nobility.",
-              "id": "Perempuan Ayubinata yang memiliki keanggunan, kecerdasan, dan kebijaksanaan dengan nuansa kebangsawanan.",
-              "fr": "Une fille Ayubinata alliant grâce, intelligence et sagesse, avec une touche de noblesse.",
-              "ja": "気品と知性と知恵を備え、高貴な趣をまとうAyubinata家の娘。",
-              "shk": "A daughter of Ayubinata of grace, wit, and wisdom, with an air of nobility."
-            },
-            "character": {
-              "en": "Intellect, grace, creativity and wisdom.",
-              "id": "Intelektualitas, keanggunan, kreativitas, dan kebijaksanaan.",
-              "fr": "Intellect, grâce, créativité et sagesse.",
-              "ja": "知性、気品、創造性、知恵。",
-              "shk": "Learning, grace, invention, and wisdom."
-            },
-            "remark": {
-              "en": "Syahrazad is also known through Scheherazade of the Thousand and One Nights, a figure of intelligence, wisdom and the art of storytelling.",
-              "id": "Syahrazad juga terkenal melalui tokoh Scheherazade dalam kisah Seribu Satu Malam, yang melambangkan kecerdasan, kebijaksanaan, dan kemampuan bertutur.",
-              "fr": "Syahrazad est aussi connue par Shéhérazade des Mille et Une Nuits, figure de l’intelligence, de la sagesse et de l’art du récit.",
-              "ja": "シャフラザードは『千夜一夜物語』のシェヘラザードとしても知られ、知性と知恵、語りの才を象徴する。",
-              "shk": "Syahrazad is known besides through Scheherazade of the Thousand Nights and a Night, a figure of wit, wisdom, and the telling of tales."
-            }
-          }
-        },
-        {
-          "title": "Anastasya Rabbaniya Zoya Ayubinata",
-          "note": {
-            "en": "Daughter",
-            "id": "Putri",
-            "fr": "Fille",
-            "ja": "女子",
-            "shk": "Daughter"
-          },
-          "name": {
-            "parts": [
-              {
-                "name": "Anastasya",
-                "origin": {
-                  "en": "Greek",
-                  "id": "Yunani",
-                  "fr": "grec",
-                  "ja": "ギリシア語",
-                  "shk": "Greek"
-                },
-                "meaning": {
-                  "en": "Resurrection, rebirth",
-                  "id": "Kebangkitan, kelahiran kembali",
-                  "fr": "Résurrection, renaissance",
-                  "ja": "復活、再生",
-                  "shk": "Rising again, a new birth"
-                }
-              },
-              {
-                "name": "Rabbaniya",
-                "origin": {
-                  "en": "Arabic",
-                  "id": "Arab",
-                  "fr": "arabe",
-                  "ja": "アラビア語",
-                  "shk": "Arabic"
-                },
-                "meaning": {
-                  "en": "Godly, oriented towards God",
-                  "id": "Bersifat ketuhanan, berorientasi kepada Tuhan",
-                  "fr": "Tourné vers Dieu, empreint de piété",
-                  "ja": "神に属する、神へと向かう",
-                  "shk": "Godly, turned toward God"
-                }
-              },
-              {
-                "name": "Zoya",
-                "origin": {
-                  "en": "Greek, via Russian",
-                  "id": "Yunani melalui Rusia",
-                  "fr": "grec, par le russe",
-                  "ja": "ギリシア語（ロシア語経由）",
-                  "shk": "Greek, by way of Russian"
-                },
-                "meaning": {
-                  "en": "Life",
-                  "id": "Kehidupan",
-                  "fr": "La vie",
-                  "ja": "生命",
-                  "shk": "Life"
-                }
-              },
-              {
-                "name": "Ayubinata",
-                "origin": {
-                  "en": "Family name",
-                  "id": "Nama keluarga",
-                  "fr": "Nom de famille",
-                  "ja": "家名",
-                  "shk": "Family name"
-                },
-                "meaning": {
-                  "en": "The identity of the Ayubinata family",
-                  "id": "Identitas keluarga Ayubinata",
-                  "fr": "L’identité de la famille Ayubinata",
-                  "ja": "Ayubinata家の名乗り",
-                  "shk": "The mark of the house of Ayubinata"
-                }
-              }
-            ],
-            "whole": {
-              "en": "A daughter of Ayubinata whose life rests on godly values, with the spirit to rise again and a soul that keeps growing.",
-              "id": "Perempuan Ayubinata yang memiliki kehidupan berlandaskan nilai ketuhanan, semangat untuk bangkit, dan jiwa yang terus bertumbuh.",
-              "fr": "Une fille Ayubinata dont la vie repose sur des valeurs divines, animée de l’élan de se relever et d’une âme qui ne cesse de grandir.",
-              "ja": "神への価値に根ざした生き方、立ち上がる気概、成長し続ける魂を持つAyubinata家の娘。",
-              "shk": "A daughter of Ayubinata whose life standeth upon godly virtue, with a spirit to rise again and a soul ever growing."
-            },
-            "character": {
-              "en": "Spirituality, steadfastness, life and renewal.",
-              "id": "Spiritualitas, keteguhan, kehidupan, dan pembaruan.",
-              "fr": "Spiritualité, constance, vie et renouveau.",
-              "ja": "霊性、不動心、生命、刷新。",
-              "shk": "Devotion, constancy, life, and renewal."
-            },
-            "remark": {
-              "en": "The more standard Arabic form is rabbāniyyah (ربانية).",
-              "id": "Bentuk Arab yang lebih baku adalah rabbāniyyah (ربانية).",
-              "fr": "La forme arabe la plus usuelle est rabbāniyyah (ربانية).",
-              "ja": "より標準的なアラビア語形は rabbāniyyah（ربانية）である。",
-              "shk": "The more proper Arabic form is rabbāniyyah (ربانية)."
-            }
-          }
-        },
         {
           "title": "Akasha Nahid Muhammad Ayubinata",
           "note": {
@@ -681,38 +396,28 @@
               "ja": "見識の広さ、輝き、名誉、知性。",
               "shk": "Breadth of sight, brightness, honour, and learning."
             }
+          },
+          "group": {
+            "en": "Sons",
+            "id": "Putra",
+            "fr": "Fils",
+            "ja": "息子",
+            "shk": "Sons"
           }
         },
         {
-          "title": "Ayaka Zahran Nurmahmuda Ayubinata",
+          "title": "Altair Zaydan Ayubinata",
           "note": {
-            "en": "Daughter · first of the twins",
-            "id": "Putri · kembar pertama",
-            "fr": "Fille · première des jumelles",
-            "ja": "女子・双子の第一子",
-            "shk": "Daughter · first-born of the twins"
+            "en": "Son",
+            "id": "Putra",
+            "fr": "Fils",
+            "ja": "男子",
+            "shk": "Son"
           },
           "name": {
             "parts": [
               {
-                "name": "Ayaka",
-                "origin": {
-                  "en": "Japanese",
-                  "id": "Jepang",
-                  "fr": "japonais",
-                  "ja": "日本語",
-                  "shk": "Japanese"
-                },
-                "meaning": {
-                  "en": "Depends on the kanji chosen; may relate to colour, flowers or beauty",
-                  "id": "Bergantung pada kanji yang digunakan; dapat berkaitan dengan warna, bunga, atau keindahan",
-                  "fr": "Selon les kanji choisis ; peut évoquer la couleur, les fleurs ou la beauté",
-                  "ja": "用いる漢字によって異なる。彩り、花、美しさに通じうる",
-                  "shk": "Hangeth upon the kanji chosen; may touch on colour, flowers, or beauty"
-                }
-              },
-              {
-                "name": "Zahran",
+                "name": "Altair",
                 "origin": {
                   "en": "Arabic",
                   "id": "Arab",
@@ -721,28 +426,28 @@
                   "shk": "Arabic"
                 },
                 "meaning": {
-                  "en": "Of blossoming flowers; radiant, bright",
-                  "id": "Berkaitan dengan bunga yang berkembang, bercahaya, atau berseri",
-                  "fr": "Lié aux fleurs épanouies ; rayonnant, éclatant",
-                  "ja": "咲き誇る花に通じ、輝く、晴れやかな",
-                  "shk": "Of flowers in bloom; radiant, bright"
+                  "en": "From al-ṭāʾir, the flying bird; the name of a bright star in the constellation Aquila",
+                  "id": "Dari Al-Ṭā'ir, berarti burung yang terbang; nama bintang terang di rasi Aquila",
+                  "fr": "De al-ṭāʾir, l’oiseau qui vole ; nom d’une étoile brillante de la constellation de l’Aigle",
+                  "ja": "アル＝ターイル（飛ぶ鳥）に由来。わし座の明るい星の名",
+                  "shk": "From al-ṭāʾir, the bird in flight; the name of a bright star in the Eagle"
                 }
               },
               {
-                "name": "Nurmahmuda",
+                "name": "Zaydan",
                 "origin": {
-                  "en": "Arabic compound",
-                  "id": "Bentukan Arab",
-                  "fr": "composé arabe",
-                  "ja": "アラビア語の合成",
-                  "shk": "An Arabic compound"
+                  "en": "Arabic",
+                  "id": "Arab",
+                  "fr": "arabe",
+                  "ja": "アラビア語",
+                  "shk": "Arabic"
                 },
                 "meaning": {
-                  "en": "Nur: light; Mahmuda: the praised",
-                  "id": "Nur: cahaya; Mahmuda: yang terpuji",
-                  "fr": "Nur : lumière ; Mahmuda : la louée",
-                  "ja": "ヌール：光、マフムーダ：讃えられる者",
-                  "shk": "Nur: light; Mahmuda: she that is praised"
+                  "en": "Increase, growth, abundance",
+                  "id": "Peningkatan, pertumbuhan, atau bertambah",
+                  "fr": "Accroissement, croissance, abondance",
+                  "ja": "増加、成長、増していくこと",
+                  "shk": "Increase, growth, waxing"
                 }
               },
               {
@@ -764,184 +469,95 @@
               }
             ],
             "whole": {
-              "en": "A daughter of Ayubinata who grows in beauty, gives off light and carries praiseworthy qualities.",
-              "id": "Perempuan Ayubinata yang tumbuh dengan keindahan, memancarkan cahaya, dan membawa sifat terpuji.",
-              "fr": "Une fille Ayubinata qui grandit en beauté, rayonne de lumière et porte des qualités dignes de louange.",
-              "ja": "美しさとともに育ち、光を放ち、讃えられる徳を備えたAyubinata家の娘。",
-              "shk": "A daughter of Ayubinata that groweth in beauty, giveth forth light, and beareth praiseworthy virtues."
+              "en": "A son of Ayubinata free to explore the horizons of life, ever growing and reaching his highest potential.",
+              "id": "Putra Ayubinata yang memiliki kebebasan untuk menjelajahi cakrawala kehidupan, terus berkembang, dan mencapai potensi tertingginya.",
+              "fr": "Un fils Ayubinata libre d’explorer les horizons de la vie, toujours en croissance, atteignant son plus haut potentiel.",
+              "ja": "人生の地平を自由に探り、成長を続け、最高の可能性に到達するAyubinata家の息子。",
+              "shk": "A son of Ayubinata free to range the horizons of life, ever growing, and reaching his highest reach."
             },
             "character": {
-              "en": "Beauty, nobility, brilliance and gentleness.",
-              "id": "Keindahan, kemuliaan, kecemerlangan, dan kelembutan.",
-              "fr": "Beauté, noblesse, éclat et douceur.",
-              "ja": "美、高貴、輝き、優しさ。",
-              "shk": "Beauty, nobleness, brightness, and gentleness."
-            }
-          }
-        },
-        {
-          "title": "Ayana Fatiha Mutmainna Ayubinata",
-          "note": {
-            "en": "Daughter · second of the twins",
-            "id": "Putri · kembar kedua",
-            "fr": "Fille · seconde des jumelles",
-            "ja": "女子・双子の第二子",
-            "shk": "Daughter · second-born of the twins"
-          },
-          "name": {
-            "parts": [
-              {
-                "name": "Ayana",
-                "origin": {
-                  "en": "Several language traditions",
-                  "id": "Beragam tradisi bahasa",
-                  "fr": "diverses traditions",
-                  "ja": "複数の言語伝統",
-                  "shk": "Divers tongues"
-                },
-                "meaning": {
-                  "en": "Depends on the language of origin chosen",
-                  "id": "Makna bergantung pada bahasa asal yang dipilih",
-                  "fr": "Selon la langue d’origine retenue",
-                  "ja": "選ぶ語源の言語によって異なる",
-                  "shk": "Hangeth upon the tongue it is drawn from"
-                }
-              },
-              {
-                "name": "Fatiha",
-                "origin": {
-                  "en": "Arabic",
-                  "id": "Arab",
-                  "fr": "arabe",
-                  "ja": "アラビア語",
-                  "shk": "Arabic"
-                },
-                "meaning": {
-                  "en": "The opening; also refers to Al-Fatihah",
-                  "id": "Pembukaan; juga merujuk kepada Al-Fatihah",
-                  "fr": "L’ouverture ; renvoie aussi à Al-Fatiha",
-                  "ja": "開くもの。アル＝ファーティハ（開扉章）も指す",
-                  "shk": "The opening; it calleth to mind Al-Fatihah also"
-                }
-              },
-              {
-                "name": "Mutmainna",
-                "origin": {
-                  "en": "Arabic",
-                  "id": "Arab",
-                  "fr": "arabe",
-                  "ja": "アラビア語",
-                  "shk": "Arabic"
-                },
-                "meaning": {
-                  "en": "Tranquil, calm, at peace",
-                  "id": "Tenteram, tenang, memperoleh ketenangan",
-                  "fr": "Sereine, apaisée, en paix",
-                  "ja": "安らか、穏やか、平安を得た",
-                  "shk": "Tranquil, calm, at peace"
-                }
-              },
-              {
-                "name": "Ayubinata",
-                "origin": {
-                  "en": "Family name",
-                  "id": "Nama keluarga",
-                  "fr": "Nom de famille",
-                  "ja": "家名",
-                  "shk": "Family name"
-                },
-                "meaning": {
-                  "en": "The identity of the Ayubinata family",
-                  "id": "Identitas keluarga Ayubinata",
-                  "fr": "L’identité de la famille Ayubinata",
-                  "ja": "Ayubinata家の名乗り",
-                  "shk": "The mark of the house of Ayubinata"
-                }
-              }
-            ],
-            "whole": {
-              "en": "A daughter of Ayubinata who opens her path in life with guidance and keeps a tranquil soul.",
-              "id": "Perempuan Ayubinata yang membuka jalan kehidupannya dengan petunjuk dan memiliki jiwa yang tenteram.",
-              "fr": "Une fille Ayubinata qui ouvre le chemin de sa vie par la guidance et garde une âme sereine.",
-              "ja": "導きによって人生の道を開き、安らかな魂を持つAyubinata家の娘。",
-              "shk": "A daughter of Ayubinata that openeth her way through life by guidance, and keepeth a tranquil soul."
-            },
-            "character": {
-              "en": "Inner calm, spirituality, guidance and peace.",
-              "id": "Ketenangan batin, spiritualitas, petunjuk, dan kedamaian.",
-              "fr": "Paix intérieure, spiritualité, guidance et sérénité.",
-              "ja": "内なる静けさ、霊性、導き、平和。",
-              "shk": "Quiet of heart, devotion, guidance, and peace."
+              "en": "Freedom, growth, ambition, vision and exploration.",
+              "id": "Kebebasan, pertumbuhan, ambisi, visi, dan eksplorasi.",
+              "fr": "Liberté, croissance, ambition, vision et exploration.",
+              "ja": "自由、成長、大志、展望、探究。",
+              "shk": "Freedom, growth, ambition, vision, and venturing."
             },
             "remark": {
-              "en": "It echoes an-nafs al-muṭmaʾinnah, the soul at peace, in Surah Al-Fajr, verse 27.",
-              "id": "Ada hubungan spiritual dengan istilah An-Nafs al-Mutma'innah, yaitu jiwa yang tenang dalam QS. Al-Fajr ayat 27.",
-              "fr": "Le nom fait écho à an-nafs al-muṭmaʾinna, l’âme apaisée, de la sourate Al-Fajr, verset 27.",
-              "ja": "クルアーン暁章（アル＝ファジュル）27節の「安らかな魂（アン＝ナフス・アル＝ムトマインナ）」に響き合う。",
-              "shk": "It echoeth an-nafs al-muṭmaʾinnah, the soul at peace, in Surah Al-Fajr, the seven-and-twentieth verse."
+              "en": "A finely matched pair of symbols: Altair gives an astronomical image, Zaydan the meaning of growth.",
+              "id": "Nama ini memiliki kombinasi yang sangat bagus secara simbolis. Altair memberikan citra astronomis, sedangkan Zaydan memberikan makna pertumbuhan.",
+              "fr": "Une très belle alliance de symboles : Altair apporte une image astronomique, Zaydan le sens de la croissance.",
+              "ja": "象徴の組み合わせが見事な名である。Altairは天文の像を、Zaydanは成長の意味を与える。",
+              "shk": "A right goodly marriage of emblems: Altair lendeth an image of the stars, Zaydan the sense of growth."
             }
+          },
+          "group": {
+            "en": "Sons",
+            "id": "Putra",
+            "fr": "Fils",
+            "ja": "息子",
+            "shk": "Sons"
           }
         },
         {
-          "title": "Dehya Nuruddina Putri Ayubinata",
+          "title": "Arslan Syahzada Fathin Ayubinata",
           "note": {
-            "en": "Daughter",
-            "id": "Putri",
-            "fr": "Fille",
-            "ja": "女子",
-            "shk": "Daughter"
+            "en": "Son",
+            "id": "Putra",
+            "fr": "Fils",
+            "ja": "男子",
+            "shk": "Son"
           },
           "name": {
             "parts": [
               {
-                "name": "Dehya",
+                "name": "Arslan",
                 "origin": {
-                  "en": "Amazigh / North Africa",
-                  "id": "Amazigh / Afrika Utara",
-                  "fr": "amazigh / Afrique du Nord",
-                  "ja": "アマズィグ語／北アフリカ",
-                  "shk": "Amazigh / North Africa"
+                  "en": "Turkish",
+                  "id": "Turki",
+                  "fr": "turc",
+                  "ja": "トルコ語",
+                  "shk": "Turkish"
                 },
                 "meaning": {
-                  "en": "The name of a historic Amazigh woman; its etymology is uncertain",
-                  "id": "Nama tokoh perempuan bersejarah Amazigh; etimologi namanya belum pasti",
-                  "fr": "Nom d’une figure féminine amazighe de l’histoire ; étymologie incertaine",
-                  "ja": "歴史上のアマズィグ人女性の名。語源は定かでない",
-                  "shk": "The name of a woman of Amazigh story; its root is uncertain"
+                  "en": "Lion",
+                  "id": "Singa",
+                  "fr": "Lion",
+                  "ja": "獅子",
+                  "shk": "Lion"
                 }
               },
               {
-                "name": "Nuruddina",
+                "name": "Syahzada",
                 "origin": {
-                  "en": "Adapted from Arabic Nur ad-Din",
-                  "id": "Adaptasi dari Arab Nur ad-Din",
-                  "fr": "adapté de l’arabe Nur ad-Din",
-                  "ja": "アラビア語ヌールッディーンの翻案",
-                  "shk": "From the Arabic Nur ad-Din"
+                  "en": "Persian",
+                  "id": "Persia",
+                  "fr": "persan",
+                  "ja": "ペルシア語",
+                  "shk": "Persian"
                 },
                 "meaning": {
-                  "en": "Light of the faith",
-                  "id": "Cahaya agama",
-                  "fr": "Lumière de la foi",
-                  "ja": "信仰の光",
-                  "shk": "Light of the faith"
+                  "en": "Prince, son of a king",
+                  "id": "Pangeran, putra raja",
+                  "fr": "Prince, fils de roi",
+                  "ja": "王子、王の子",
+                  "shk": "Prince, son of a king"
                 }
               },
               {
-                "name": "Putri",
+                "name": "Fathin",
                 "origin": {
-                  "en": "Sanskrit, via the Nusantara",
-                  "id": "Sanskerta melalui Nusantara",
-                  "fr": "sanskrit, par la Nusantara",
-                  "ja": "サンスクリット語（ヌサンタラ経由）",
-                  "shk": "Sanskrit, by way of the Nusantara"
+                  "en": "Arabic",
+                  "id": "Arab",
+                  "fr": "arabe",
+                  "ja": "アラビア語",
+                  "shk": "Arabic"
                 },
                 "meaning": {
-                  "en": "Daughter, princess",
-                  "id": "Anak perempuan, putri",
-                  "fr": "Fille, princesse",
-                  "ja": "娘、姫",
-                  "shk": "Daughter, princess"
+                  "en": "Clever, sharp of thought, quick to understand",
+                  "id": "Cerdas, tajam pemikiran, pandai memahami",
+                  "fr": "Intelligent, à l’esprit vif, prompt à comprendre",
+                  "ja": "聡明、思考が鋭く、理解に優れる",
+                  "shk": "Clever, keen of wit, swift to understand"
                 }
               },
               {
@@ -963,26 +579,428 @@
               }
             ],
             "whole": {
-              "en": "A daughter of Ayubinata who takes faith as the light and guide of her life.",
-              "id": "Putri Ayubinata yang menjadikan agama sebagai cahaya dan pedoman kehidupannya.",
-              "fr": "Une fille Ayubinata qui fait de la foi la lumière et le guide de sa vie.",
-              "ja": "信仰を人生の光と道しるべとするAyubinata家の娘。",
-              "shk": "A daughter of Ayubinata that taketh the faith for the light and lodestar of her life."
+              "en": "A son of Ayubinata with the courage of a lion, the dignity of a prince and a clear, sharp mind.",
+              "id": "Putra Ayubinata yang memiliki keberanian seekor singa, martabat seorang pangeran, dan kecerdasan dalam berpikir.",
+              "fr": "Un fils Ayubinata au courage de lion, à la dignité de prince et à l’esprit vif.",
+              "ja": "獅子の勇気、王子の品格、そして鋭い知性を備えたAyubinata家の息子。",
+              "shk": "A son of Ayubinata with the courage of a lion, the bearing of a prince, and a keen and ready wit."
             },
             "character": {
-              "en": "Courage, spirituality, honour and firmness of principle.",
-              "id": "Keberanian, spiritualitas, kehormatan, dan keteguhan prinsip.",
-              "fr": "Courage, spiritualité, honneur et fermeté de principes.",
-              "ja": "勇気、霊性、名誉、信念の堅さ。",
-              "shk": "Courage, devotion, honour, and firmness of principle."
+              "en": "Courage, honour, intelligence and leadership.",
+              "id": "Keberanian, kehormatan, kecerdasan, dan kepemimpinan.",
+              "fr": "Courage, honneur, intelligence et sens du commandement.",
+              "ja": "勇気、名誉、知性、統率力。",
+              "shk": "Courage, honour, wit, and the gift of leading."
+            }
+          },
+          "group": {
+            "en": "Sons",
+            "id": "Putra",
+            "fr": "Fils",
+            "ja": "息子",
+            "shk": "Sons"
+          }
+        },
+        {
+          "title": "Emir Akmal Iskandar Ayubinata",
+          "note": {
+            "en": "Son",
+            "id": "Putra",
+            "fr": "Fils",
+            "ja": "男子",
+            "shk": "Son"
+          },
+          "name": {
+            "parts": [
+              {
+                "name": "Emir",
+                "origin": {
+                  "en": "Arabic",
+                  "id": "Arab",
+                  "fr": "arabe",
+                  "ja": "アラビア語",
+                  "shk": "Arabic"
+                },
+                "meaning": {
+                  "en": "Leader, ruler or commander",
+                  "id": "Pemimpin, penguasa, atau panglima",
+                  "fr": "Chef, souverain ou commandant",
+                  "ja": "指導者、統治者、司令官",
+                  "shk": "Leader, ruler, or captain"
+                }
+              },
+              {
+                "name": "Akmal",
+                "origin": {
+                  "en": "Arabic",
+                  "id": "Arab",
+                  "fr": "arabe",
+                  "ja": "アラビア語",
+                  "shk": "Arabic"
+                },
+                "meaning": {
+                  "en": "Most perfect, most complete, most mature",
+                  "id": "Paling sempurna, paling lengkap, atau paling matang",
+                  "fr": "Le plus parfait, le plus complet, le plus mûr",
+                  "ja": "最も完全な、最も円熟した",
+                  "shk": "Most perfect, most complete, most ripe"
+                }
+              },
+              {
+                "name": "Iskandar",
+                "origin": {
+                  "en": "Persian, via Arabic tradition",
+                  "id": "Persia melalui tradisi Arab",
+                  "fr": "persan, par la tradition arabe",
+                  "ja": "ペルシア語（アラビアの伝統経由）",
+                  "shk": "Persian, by way of the Arabic tradition"
+                },
+                "meaning": {
+                  "en": "A form of Alexander; protector of people",
+                  "id": "Bentuk Alexander; pelindung manusia",
+                  "fr": "Forme d’Alexandre ; protecteur des hommes",
+                  "ja": "アレクサンドロスの形。人々の守護者",
+                  "shk": "A form of Alexander; defender of men"
+                }
+              },
+              {
+                "name": "Ayubinata",
+                "origin": {
+                  "en": "Family name",
+                  "id": "Nama keluarga",
+                  "fr": "Nom de famille",
+                  "ja": "家名",
+                  "shk": "Family name"
+                },
+                "meaning": {
+                  "en": "The identity of the Ayubinata family",
+                  "id": "Identitas keluarga Ayubinata",
+                  "fr": "L’identité de la famille Ayubinata",
+                  "ja": "Ayubinata家の名乗り",
+                  "shk": "The mark of the house of Ayubinata"
+                }
+              }
+            ],
+            "whole": {
+              "en": "A son of Ayubinata with the spirit of leadership, maturity of character and the ability to protect and guide others.",
+              "id": "Putra Ayubinata yang memiliki jiwa kepemimpinan, kematangan karakter, dan kemampuan melindungi serta membimbing orang lain.",
+              "fr": "Un fils Ayubinata doté de l’esprit de commandement, d’un caractère mûri et de la capacité de protéger et de guider autrui.",
+              "ja": "統率の精神、円熟した人格、そして他者を守り導く力を備えたAyubinata家の息子。",
+              "shk": "A son of Ayubinata with the spirit to lead, ripeness of character, and the power to shield and guide others."
+            },
+            "character": {
+              "en": "Leadership, perfection of character, protection and responsibility.",
+              "id": "Kepemimpinan, kesempurnaan karakter, perlindungan, dan tanggung jawab.",
+              "fr": "Commandement, perfection du caractère, protection et responsabilité.",
+              "ja": "統率力、人格の完成、守護、責任。",
+              "shk": "Leadership, perfection of character, protection, and charge."
+            }
+          },
+          "group": {
+            "en": "Sons",
+            "id": "Putra",
+            "fr": "Fils",
+            "ja": "息子",
+            "shk": "Sons"
+          }
+        },
+        {
+          "title": "Harun Yahya Arashid Ayubinata",
+          "note": {
+            "en": "Son",
+            "id": "Putra",
+            "fr": "Fils",
+            "ja": "男子",
+            "shk": "Son"
+          },
+          "group": {
+            "en": "Sons",
+            "id": "Putra",
+            "fr": "Fils",
+            "ja": "息子",
+            "shk": "Sons"
+          },
+          "name": {
+            "parts": [
+              {
+                "name": "Harun",
+                "origin": {
+                  "en": "Hebrew, through the Arabic tradition",
+                  "id": "Ibrani melalui tradisi Arab",
+                  "fr": "hébreu, par la tradition arabe",
+                  "ja": "ヘブライ語（アラビアの伝統を経由）",
+                  "shk": "Hebrew, by way of the Arabic tradition"
+                },
+                "meaning": {
+                  "en": "The name of the Prophet Harun (Aaron), peace be upon him; its literal etymology is debated",
+                  "id": "Nama Nabi Harun AS; etimologi literalnya diperdebatkan",
+                  "fr": "Nom du prophète Harun (Aaron), que la paix soit sur lui ; son étymologie littérale est débattue",
+                  "ja": "預言者ハールーン（アロン）の名。字義上の語源には諸説ある",
+                  "shk": "The name of the Prophet Harun (Aaron), peace be upon him; its root is yet disputed"
+                }
+              },
+              {
+                "name": "Yahya",
+                "origin": {
+                  "en": "Arabic",
+                  "id": "Arab",
+                  "fr": "arabe",
+                  "ja": "アラビア語",
+                  "shk": "Arabic"
+                },
+                "meaning": {
+                  "en": "He lives, or life; the name of the Prophet Yahya (John), peace be upon him",
+                  "id": "Ia hidup atau kehidupan; nama Nabi Yahya AS",
+                  "fr": "Il vit, ou la vie ; nom du prophète Yahya (Jean), que la paix soit sur lui",
+                  "ja": "「彼は生きる」または「生命」。預言者ヤフヤー（ヨハネ）の名",
+                  "shk": "He liveth, or life; the name of the Prophet Yahya (John), peace be upon him"
+                }
+              },
+              {
+                "name": "Arashid",
+                "origin": {
+                  "en": "Likely adapted from Ar-Rashid",
+                  "id": "Kemungkinan adaptasi dari Ar-Rashid",
+                  "fr": "probablement adapté d’Ar-Rashid",
+                  "ja": "アッ＝ラシードの翻案と考えられる",
+                  "shk": "Like to be drawn from Ar-Rashid"
+                },
+                "meaning": {
+                  "en": "Pointing to one who is rightly guided, or wise",
+                  "id": "Mengarah pada makna yang mendapat petunjuk atau bijaksana",
+                  "fr": "Évoque celui qui est bien guidé, ou sage",
+                  "ja": "導きを得た者、賢明な者の意を指す",
+                  "shk": "Pointing to one rightly guided, or wise"
+                }
+              },
+              {
+                "name": "Ayubinata",
+                "origin": {
+                  "en": "Family name",
+                  "id": "Nama keluarga",
+                  "fr": "Nom de famille",
+                  "ja": "家名",
+                  "shk": "Family name"
+                },
+                "meaning": {
+                  "en": "The family name and the heritage of descent",
+                  "id": "Nama keluarga dan warisan keturunan",
+                  "fr": "Le nom de famille et l’héritage de la lignée",
+                  "ja": "家名であり、血統の継承",
+                  "shk": "The family name and the heritage of the line"
+                }
+              }
+            ],
+            "whole": {
+              "en": "A son of Ayubinata who carries the names of two prophets, Harun and Yahya, and a life rightly guided and wise.",
+              "id": "Putra Ayubinata yang membawa nama dua nabi, Harun dan Yahya, serta kehidupan yang mendapat petunjuk dan bijaksana.",
+              "fr": "Un fils Ayubinata qui porte les noms de deux prophètes, Harun et Yahya, et une vie bien guidée et sage.",
+              "ja": "ハールーンとヤフヤーという二人の預言者の名を帯び、導きを得た賢明な生を歩むAyubinata家の息子。",
+              "shk": "A son of Ayubinata that beareth the names of two prophets, Harun and Yahya, and a life rightly guided and wise."
+            },
+            "character": {
+              "en": "Classical, intellectual and spiritual; of the catalogue’s names, one of the more religious and contemplative, with a stronger Arab-Islamic tone.",
+              "id": "Klasik, intelektual, dan spiritual; bernuansa Arab-Islam yang lebih dominan, terasa religius dan kontemplatif.",
+              "fr": "Classique, intellectuel et spirituel ; d’une tonalité arabo-islamique plus marquée, religieux et contemplatif.",
+              "ja": "古典的、知的、霊的。アラブ・イスラームの色合いが濃く、宗教的で瞑想的な趣をもつ。",
+              "shk": "Of the old fashion, learned, and of the spirit; with a stronger Arab-Islamic air, devout and given to contemplation."
             },
             "remark": {
-              "en": "Dehya recalls Dihya, a woman leader of the Amazigh in North Africa, giving the name a dimension of history and cultural identity.",
-              "id": "Dehya memiliki asosiasi historis dengan Dihya, pemimpin perempuan Amazigh di Afrika Utara, sehingga nama ini juga memiliki dimensi sejarah dan identitas budaya.",
-              "fr": "Dehya rappelle Dihya, femme à la tête des Amazighs d’Afrique du Nord : le nom porte ainsi une dimension historique et culturelle.",
-              "ja": "Dehyaは北アフリカのアマズィグ人を率いた女性指導者ディフヤを想起させ、この名に歴史と文化的アイデンティティの次元を与えている。",
-              "shk": "Dehya calleth to mind Dihya, a woman that led the Amazigh of North Africa, lending the name a depth of history and of kindred."
+              "en": "Arashid is not a standard transliteration of Ar-Rashid (الرشيد). If an Arabic name meaning wise and rightly guided is intended, the forms Rasyid or Rashid are better established.",
+              "id": "Arashid bukan bentuk transliterasi baku dari Ar-Rashid (الرشيد). Jika yang dimaksud adalah nama Arab yang berarti bijaksana dan mendapat petunjuk, bentuk Rasyid atau Rashid lebih mapan.",
+              "fr": "Arashid n’est pas une translittération standard d’Ar-Rashid (الرشيد). S’il s’agit d’un nom arabe signifiant sage et bien guidé, les formes Rasyid ou Rashid sont mieux établies.",
+              "ja": "Arashidはアッ＝ラシード（الرشيد）の標準的な翻字ではない。「賢明で導きを得た」を意味するアラビア語名を意図するなら、RasyidまたはRashidの形のほうが定着している。",
+              "shk": "Arashid is no standard rendering of Ar-Rashid (الرشيد). If an Arabic name meaning wise and rightly guided be intended, the forms Rasyid or Rashid stand better established."
             }
+          }
+        },
+        {
+          "title": "Haydar Rasyid Mahendra Ayubinata",
+          "note": {
+            "en": "Son",
+            "id": "Putra",
+            "fr": "Fils",
+            "ja": "男子",
+            "shk": "Son"
+          },
+          "group": {
+            "en": "Sons",
+            "id": "Putra",
+            "fr": "Fils",
+            "ja": "息子",
+            "shk": "Sons"
+          },
+          "name": {
+            "parts": [
+              {
+                "name": "Haydar",
+                "origin": {
+                  "en": "Arabic",
+                  "id": "Arab",
+                  "fr": "arabe",
+                  "ja": "アラビア語",
+                  "shk": "Arabic"
+                },
+                "meaning": {
+                  "en": "Lion; a symbol of courage and strength",
+                  "id": "Singa; simbol keberanian dan kekuatan",
+                  "fr": "Lion ; symbole de courage et de force",
+                  "ja": "獅子。勇気と力の象徴",
+                  "shk": "Lion; a token of courage and might"
+                }
+              },
+              {
+                "name": "Rasyid",
+                "origin": {
+                  "en": "Arabic",
+                  "id": "Arab",
+                  "fr": "arabe",
+                  "ja": "アラビア語",
+                  "shk": "Arabic"
+                },
+                "meaning": {
+                  "en": "Wise, rightly guided, mature of mind",
+                  "id": "Bijaksana, memiliki petunjuk, berpikiran matang",
+                  "fr": "Sage, bien guidé, à l’esprit mûr",
+                  "ja": "賢明で、導きを得た、思慮の成熟した",
+                  "shk": "Wise, rightly guided, ripe of mind"
+                }
+              },
+              {
+                "name": "Mahendra",
+                "origin": {
+                  "en": "Sanskrit",
+                  "id": "Sanskerta",
+                  "fr": "sanskrit",
+                  "ja": "サンスクリット語",
+                  "shk": "Sanskrit"
+                },
+                "meaning": {
+                  "en": "Great king; a name associated with Indra",
+                  "id": "Raja agung; nama yang berkaitan dengan Indra",
+                  "fr": "Grand roi ; nom associé à Indra",
+                  "ja": "偉大なる王。インドラにゆかりのある名",
+                  "shk": "Great king; a name that keepeth company with Indra"
+                }
+              },
+              {
+                "name": "Ayubinata",
+                "origin": {
+                  "en": "Family name",
+                  "id": "Nama keluarga",
+                  "fr": "Nom de famille",
+                  "ja": "家名",
+                  "shk": "Family name"
+                },
+                "meaning": {
+                  "en": "The family name and the heritage of descent",
+                  "id": "Nama keluarga dan warisan keturunan",
+                  "fr": "Le nom de famille et l’héritage de la lignée",
+                  "ja": "家名であり、血統の継承",
+                  "shk": "The family name and the heritage of the line"
+                }
+              }
+            ],
+            "whole": {
+              "en": "A son of Ayubinata, brave and strong as a lion, wise and rightly guided, with the bearing of a great king.",
+              "id": "Putra Ayubinata yang berani dan kuat laksana singa, bijaksana dan berpetunjuk, serta berwibawa layaknya raja agung.",
+              "fr": "Un fils Ayubinata, brave et fort comme un lion, sage et bien guidé, avec la prestance d’un grand roi.",
+              "ja": "獅子のように勇敢で力強く、賢明で導きを得た、偉大なる王の風格をもつAyubinata家の息子。",
+              "shk": "A son of Ayubinata, bold and strong as a lion, wise and rightly guided, with the bearing of a great king."
+            },
+            "character": {
+              "en": "Courage, strength, wisdom and leadership.",
+              "id": "Keberanian, kekuatan, kebijaksanaan, dan kepemimpinan.",
+              "fr": "Courage, force, sagesse et commandement.",
+              "ja": "勇気、力、英知、統率力。",
+              "shk": "Courage, might, wisdom, and leadership."
+            }
+          }
+        },
+        {
+          "title": "Khadafi Arayyan Ayubinata",
+          "note": {
+            "en": "Son",
+            "id": "Putra",
+            "fr": "Fils",
+            "ja": "男子",
+            "shk": "Son"
+          },
+          "name": {
+            "parts": [
+              {
+                "name": "Khadafi",
+                "origin": {
+                  "en": "Arabic, a form used in North Africa",
+                  "id": "Arab, bentuk nama yang digunakan di Afrika Utara",
+                  "fr": "arabe, forme usitée en Afrique du Nord",
+                  "ja": "アラビア語（北アフリカで用いられる形）",
+                  "shk": "Arabic, a form used in North Africa"
+                },
+                "meaning": {
+                  "en": "Etymology not wholly certain; often linked to an Arabic root meaning to throw or to convey",
+                  "id": "Etimologinya tidak sepenuhnya pasti; sering dikaitkan dengan akar kata Arab yang berkaitan dengan melempar atau menyampaikan",
+                  "fr": "Étymologie incertaine ; souvent rattachée à une racine arabe signifiant lancer ou transmettre",
+                  "ja": "語源は完全には定かでない。「投げる」「伝える」に関わるアラビア語の語根としばしば結びつけられる",
+                  "shk": "Its root is not wholly certain; oft tied to an Arabic root meaning to cast or to convey"
+                }
+              },
+              {
+                "name": "Arayyan",
+                "origin": {
+                  "en": "Modern name form",
+                  "id": "Bentuk nama modern",
+                  "fr": "forme moderne",
+                  "ja": "現代の名の形",
+                  "shk": "A name of latter days"
+                },
+                "meaning": {
+                  "en": "Possibly a variant of Rayyan; its meaning rests on the original form intended",
+                  "id": "Kemungkinan variasi dari Rayyan; maknanya perlu ditetapkan berdasarkan bentuk asal yang dimaksud",
+                  "fr": "Peut-être une variante de Rayyan ; son sens dépend de la forme d’origine retenue",
+                  "ja": "Rayyanの異形と考えられる。意味は元にする形によって定まる",
+                  "shk": "Belike a variant of Rayyan; its meaning resteth upon the first form intended"
+                }
+              },
+              {
+                "name": "Ayubinata",
+                "origin": {
+                  "en": "Family name",
+                  "id": "Nama keluarga",
+                  "fr": "Nom de famille",
+                  "ja": "家名",
+                  "shk": "Family name"
+                },
+                "meaning": {
+                  "en": "The identity of the Ayubinata family",
+                  "id": "Identitas keluarga Ayubinata",
+                  "fr": "L’identité de la famille Ayubinata",
+                  "ja": "Ayubinata家の名乗り",
+                  "shk": "The mark of the house of Ayubinata"
+                }
+              }
+            ],
+            "whole": {
+              "en": "A name for one with a strong identity, a distinctive character and a life of plenty.",
+              "id": "Nama yang merepresentasikan sosok dengan identitas kuat, karakter khas, dan kehidupan yang penuh kemakmuran.",
+              "fr": "Un prénom pour une personne à l’identité forte, au caractère singulier et à la vie prospère.",
+              "ja": "強い個性と独自の人柄を持ち、豊かさに満ちた人生を送る人物を表す名。",
+              "shk": "A name for one of strong selfhood, a character all his own, and a life of plenty."
+            },
+            "character": {
+              "en": "Decisiveness, distinctiveness, prosperity and independence.",
+              "id": "Ketegasan, keunikan, kemakmuran, dan independensi.",
+              "fr": "Fermeté, singularité, prospérité et indépendance.",
+              "ja": "決断力、独自性、繁栄、自立。",
+              "shk": "Resolve, singularity, plenty, and independence."
+            }
+          },
+          "group": {
+            "en": "Sons",
+            "id": "Putra",
+            "fr": "Fils",
+            "ja": "息子",
+            "shk": "Sons"
           }
         },
         {
@@ -1086,6 +1104,123 @@
               "ja": "Anahitaは古代ペルシアの伝統と歴史的に結びつき、Zahraはアラビアの霊性と美の趣を添える。Satellaは現代的な要素として、この名に独自の個性を与えている。",
               "shk": "Anahita is bound in history to the old Persian tradition, Zahra lendeth an Arabic touch of devotion and beauty, and Satella is the new-made part that giveth the name a character all its own."
             }
+          },
+          "group": {
+            "en": "Daughters",
+            "id": "Putri",
+            "fr": "Filles",
+            "ja": "娘",
+            "shk": "Daughters"
+          }
+        },
+        {
+          "title": "Anastasya Rabbaniya Zoya Ayubinata",
+          "note": {
+            "en": "Daughter",
+            "id": "Putri",
+            "fr": "Fille",
+            "ja": "女子",
+            "shk": "Daughter"
+          },
+          "name": {
+            "parts": [
+              {
+                "name": "Anastasya",
+                "origin": {
+                  "en": "Greek",
+                  "id": "Yunani",
+                  "fr": "grec",
+                  "ja": "ギリシア語",
+                  "shk": "Greek"
+                },
+                "meaning": {
+                  "en": "Resurrection, rebirth",
+                  "id": "Kebangkitan, kelahiran kembali",
+                  "fr": "Résurrection, renaissance",
+                  "ja": "復活、再生",
+                  "shk": "Rising again, a new birth"
+                }
+              },
+              {
+                "name": "Rabbaniya",
+                "origin": {
+                  "en": "Arabic",
+                  "id": "Arab",
+                  "fr": "arabe",
+                  "ja": "アラビア語",
+                  "shk": "Arabic"
+                },
+                "meaning": {
+                  "en": "Godly, oriented towards God",
+                  "id": "Bersifat ketuhanan, berorientasi kepada Tuhan",
+                  "fr": "Tourné vers Dieu, empreint de piété",
+                  "ja": "神に属する、神へと向かう",
+                  "shk": "Godly, turned toward God"
+                }
+              },
+              {
+                "name": "Zoya",
+                "origin": {
+                  "en": "Greek, via Russian",
+                  "id": "Yunani melalui Rusia",
+                  "fr": "grec, par le russe",
+                  "ja": "ギリシア語（ロシア語経由）",
+                  "shk": "Greek, by way of Russian"
+                },
+                "meaning": {
+                  "en": "Life",
+                  "id": "Kehidupan",
+                  "fr": "La vie",
+                  "ja": "生命",
+                  "shk": "Life"
+                }
+              },
+              {
+                "name": "Ayubinata",
+                "origin": {
+                  "en": "Family name",
+                  "id": "Nama keluarga",
+                  "fr": "Nom de famille",
+                  "ja": "家名",
+                  "shk": "Family name"
+                },
+                "meaning": {
+                  "en": "The identity of the Ayubinata family",
+                  "id": "Identitas keluarga Ayubinata",
+                  "fr": "L’identité de la famille Ayubinata",
+                  "ja": "Ayubinata家の名乗り",
+                  "shk": "The mark of the house of Ayubinata"
+                }
+              }
+            ],
+            "whole": {
+              "en": "A daughter of Ayubinata whose life rests on godly values, with the spirit to rise again and a soul that keeps growing.",
+              "id": "Perempuan Ayubinata yang memiliki kehidupan berlandaskan nilai ketuhanan, semangat untuk bangkit, dan jiwa yang terus bertumbuh.",
+              "fr": "Une fille Ayubinata dont la vie repose sur des valeurs divines, animée de l’élan de se relever et d’une âme qui ne cesse de grandir.",
+              "ja": "神への価値に根ざした生き方、立ち上がる気概、成長し続ける魂を持つAyubinata家の娘。",
+              "shk": "A daughter of Ayubinata whose life standeth upon godly virtue, with a spirit to rise again and a soul ever growing."
+            },
+            "character": {
+              "en": "Spirituality, steadfastness, life and renewal.",
+              "id": "Spiritualitas, keteguhan, kehidupan, dan pembaruan.",
+              "fr": "Spiritualité, constance, vie et renouveau.",
+              "ja": "霊性、不動心、生命、刷新。",
+              "shk": "Devotion, constancy, life, and renewal."
+            },
+            "remark": {
+              "en": "The more standard Arabic form is rabbāniyyah (ربانية).",
+              "id": "Bentuk Arab yang lebih baku adalah rabbāniyyah (ربانية).",
+              "fr": "La forme arabe la plus usuelle est rabbāniyyah (ربانية).",
+              "ja": "より標準的なアラビア語形は rabbāniyyah（ربانية）である。",
+              "shk": "The more proper Arabic form is rabbāniyyah (ربانية)."
+            }
+          },
+          "group": {
+            "en": "Daughters",
+            "id": "Putri",
+            "fr": "Filles",
+            "ja": "娘",
+            "shk": "Daughters"
           }
         },
         {
@@ -1189,51 +1324,75 @@
               "ja": "ArunikaとBahariの象徴の組み合わせは興味深い。Arunikaは人生の始まりと新たな希望を、Bahariは広さと深さを表す。両者は、広い視野を持って成長し続ける人物像を描き出す。",
               "shk": "Arunika and Bahari make a goodly marriage of emblems: Arunika picturing the dawn of life and new hope, Bahari breadth and depth. Together they paint one ever growing, of wide horizon."
             }
+          },
+          "group": {
+            "en": "Daughters",
+            "id": "Putri",
+            "fr": "Filles",
+            "ja": "娘",
+            "shk": "Daughters"
           }
         },
         {
-          "title": "Khadafi Arayyan Ayubinata",
+          "title": "Ayaka Zahran Nurmahmuda Ayubinata",
           "note": {
-            "en": "Son",
-            "id": "Putra",
-            "fr": "Fils",
-            "ja": "男子",
-            "shk": "Son"
+            "en": "Daughter · first of the twins",
+            "id": "Putri · kembar pertama",
+            "fr": "Fille · première des jumelles",
+            "ja": "女子・双子の第一子",
+            "shk": "Daughter · first-born of the twins"
           },
           "name": {
             "parts": [
               {
-                "name": "Khadafi",
+                "name": "Ayaka",
                 "origin": {
-                  "en": "Arabic, a form used in North Africa",
-                  "id": "Arab, bentuk nama yang digunakan di Afrika Utara",
-                  "fr": "arabe, forme usitée en Afrique du Nord",
-                  "ja": "アラビア語（北アフリカで用いられる形）",
-                  "shk": "Arabic, a form used in North Africa"
+                  "en": "Japanese",
+                  "id": "Jepang",
+                  "fr": "japonais",
+                  "ja": "日本語",
+                  "shk": "Japanese"
                 },
                 "meaning": {
-                  "en": "Etymology not wholly certain; often linked to an Arabic root meaning to throw or to convey",
-                  "id": "Etimologinya tidak sepenuhnya pasti; sering dikaitkan dengan akar kata Arab yang berkaitan dengan melempar atau menyampaikan",
-                  "fr": "Étymologie incertaine ; souvent rattachée à une racine arabe signifiant lancer ou transmettre",
-                  "ja": "語源は完全には定かでない。「投げる」「伝える」に関わるアラビア語の語根としばしば結びつけられる",
-                  "shk": "Its root is not wholly certain; oft tied to an Arabic root meaning to cast or to convey"
+                  "en": "Depends on the kanji chosen; may relate to colour, flowers or beauty",
+                  "id": "Bergantung pada kanji yang digunakan; dapat berkaitan dengan warna, bunga, atau keindahan",
+                  "fr": "Selon les kanji choisis ; peut évoquer la couleur, les fleurs ou la beauté",
+                  "ja": "用いる漢字によって異なる。彩り、花、美しさに通じうる",
+                  "shk": "Hangeth upon the kanji chosen; may touch on colour, flowers, or beauty"
                 }
               },
               {
-                "name": "Arayyan",
+                "name": "Zahran",
                 "origin": {
-                  "en": "Modern name form",
-                  "id": "Bentuk nama modern",
-                  "fr": "forme moderne",
-                  "ja": "現代の名の形",
-                  "shk": "A name of latter days"
+                  "en": "Arabic",
+                  "id": "Arab",
+                  "fr": "arabe",
+                  "ja": "アラビア語",
+                  "shk": "Arabic"
                 },
                 "meaning": {
-                  "en": "Possibly a variant of Rayyan; its meaning rests on the original form intended",
-                  "id": "Kemungkinan variasi dari Rayyan; maknanya perlu ditetapkan berdasarkan bentuk asal yang dimaksud",
-                  "fr": "Peut-être une variante de Rayyan ; son sens dépend de la forme d’origine retenue",
-                  "ja": "Rayyanの異形と考えられる。意味は元にする形によって定まる",
-                  "shk": "Belike a variant of Rayyan; its meaning resteth upon the first form intended"
+                  "en": "Of blossoming flowers; radiant, bright",
+                  "id": "Berkaitan dengan bunga yang berkembang, bercahaya, atau berseri",
+                  "fr": "Lié aux fleurs épanouies ; rayonnant, éclatant",
+                  "ja": "咲き誇る花に通じ、輝く、晴れやかな",
+                  "shk": "Of flowers in bloom; radiant, bright"
+                }
+              },
+              {
+                "name": "Nurmahmuda",
+                "origin": {
+                  "en": "Arabic compound",
+                  "id": "Bentukan Arab",
+                  "fr": "composé arabe",
+                  "ja": "アラビア語の合成",
+                  "shk": "An Arabic compound"
+                },
+                "meaning": {
+                  "en": "Nur: light; Mahmuda: the praised",
+                  "id": "Nur: cahaya; Mahmuda: yang terpuji",
+                  "fr": "Nur : lumière ; Mahmuda : la louée",
+                  "ja": "ヌール：光、マフムーダ：讃えられる者",
+                  "shk": "Nur: light; Mahmuda: she that is praised"
                 }
               },
               {
@@ -1255,51 +1414,58 @@
               }
             ],
             "whole": {
-              "en": "A name for one with a strong identity, a distinctive character and a life of plenty.",
-              "id": "Nama yang merepresentasikan sosok dengan identitas kuat, karakter khas, dan kehidupan yang penuh kemakmuran.",
-              "fr": "Un prénom pour une personne à l’identité forte, au caractère singulier et à la vie prospère.",
-              "ja": "強い個性と独自の人柄を持ち、豊かさに満ちた人生を送る人物を表す名。",
-              "shk": "A name for one of strong selfhood, a character all his own, and a life of plenty."
+              "en": "A daughter of Ayubinata who grows in beauty, gives off light and carries praiseworthy qualities.",
+              "id": "Perempuan Ayubinata yang tumbuh dengan keindahan, memancarkan cahaya, dan membawa sifat terpuji.",
+              "fr": "Une fille Ayubinata qui grandit en beauté, rayonne de lumière et porte des qualités dignes de louange.",
+              "ja": "美しさとともに育ち、光を放ち、讃えられる徳を備えたAyubinata家の娘。",
+              "shk": "A daughter of Ayubinata that groweth in beauty, giveth forth light, and beareth praiseworthy virtues."
             },
             "character": {
-              "en": "Decisiveness, distinctiveness, prosperity and independence.",
-              "id": "Ketegasan, keunikan, kemakmuran, dan independensi.",
-              "fr": "Fermeté, singularité, prospérité et indépendance.",
-              "ja": "決断力、独自性、繁栄、自立。",
-              "shk": "Resolve, singularity, plenty, and independence."
+              "en": "Beauty, nobility, brilliance and gentleness.",
+              "id": "Keindahan, kemuliaan, kecemerlangan, dan kelembutan.",
+              "fr": "Beauté, noblesse, éclat et douceur.",
+              "ja": "美、高貴、輝き、優しさ。",
+              "shk": "Beauty, nobleness, brightness, and gentleness."
             }
+          },
+          "group": {
+            "en": "Daughters",
+            "id": "Putri",
+            "fr": "Filles",
+            "ja": "娘",
+            "shk": "Daughters"
           }
         },
         {
-          "title": "Altair Zaydan Ayubinata",
+          "title": "Ayana Fatiha Mutmainna Ayubinata",
           "note": {
-            "en": "Son",
-            "id": "Putra",
-            "fr": "Fils",
-            "ja": "男子",
-            "shk": "Son"
+            "en": "Daughter · second of the twins",
+            "id": "Putri · kembar kedua",
+            "fr": "Fille · seconde des jumelles",
+            "ja": "女子・双子の第二子",
+            "shk": "Daughter · second-born of the twins"
           },
           "name": {
             "parts": [
               {
-                "name": "Altair",
+                "name": "Ayana",
                 "origin": {
-                  "en": "Arabic",
-                  "id": "Arab",
-                  "fr": "arabe",
-                  "ja": "アラビア語",
-                  "shk": "Arabic"
+                  "en": "Several language traditions",
+                  "id": "Beragam tradisi bahasa",
+                  "fr": "diverses traditions",
+                  "ja": "複数の言語伝統",
+                  "shk": "Divers tongues"
                 },
                 "meaning": {
-                  "en": "From al-ṭāʾir, the flying bird; the name of a bright star in the constellation Aquila",
-                  "id": "Dari Al-Ṭā'ir, berarti burung yang terbang; nama bintang terang di rasi Aquila",
-                  "fr": "De al-ṭāʾir, l’oiseau qui vole ; nom d’une étoile brillante de la constellation de l’Aigle",
-                  "ja": "アル＝ターイル（飛ぶ鳥）に由来。わし座の明るい星の名",
-                  "shk": "From al-ṭāʾir, the bird in flight; the name of a bright star in the Eagle"
+                  "en": "Depends on the language of origin chosen",
+                  "id": "Makna bergantung pada bahasa asal yang dipilih",
+                  "fr": "Selon la langue d’origine retenue",
+                  "ja": "選ぶ語源の言語によって異なる",
+                  "shk": "Hangeth upon the tongue it is drawn from"
                 }
               },
               {
-                "name": "Zaydan",
+                "name": "Fatiha",
                 "origin": {
                   "en": "Arabic",
                   "id": "Arab",
@@ -1308,11 +1474,28 @@
                   "shk": "Arabic"
                 },
                 "meaning": {
-                  "en": "Increase, growth, abundance",
-                  "id": "Peningkatan, pertumbuhan, atau bertambah",
-                  "fr": "Accroissement, croissance, abondance",
-                  "ja": "増加、成長、増していくこと",
-                  "shk": "Increase, growth, waxing"
+                  "en": "The opening; also refers to Al-Fatihah",
+                  "id": "Pembukaan; juga merujuk kepada Al-Fatihah",
+                  "fr": "L’ouverture ; renvoie aussi à Al-Fatiha",
+                  "ja": "開くもの。アル＝ファーティハ（開扉章）も指す",
+                  "shk": "The opening; it calleth to mind Al-Fatihah also"
+                }
+              },
+              {
+                "name": "Mutmainna",
+                "origin": {
+                  "en": "Arabic",
+                  "id": "Arab",
+                  "fr": "arabe",
+                  "ja": "アラビア語",
+                  "shk": "Arabic"
+                },
+                "meaning": {
+                  "en": "Tranquil, calm, at peace",
+                  "id": "Tenteram, tenang, memperoleh ketenangan",
+                  "fr": "Sereine, apaisée, en paix",
+                  "ja": "安らか、穏やか、平安を得た",
+                  "shk": "Tranquil, calm, at peace"
                 }
               },
               {
@@ -1334,88 +1517,95 @@
               }
             ],
             "whole": {
-              "en": "A son of Ayubinata free to explore the horizons of life, ever growing and reaching his highest potential.",
-              "id": "Putra Ayubinata yang memiliki kebebasan untuk menjelajahi cakrawala kehidupan, terus berkembang, dan mencapai potensi tertingginya.",
-              "fr": "Un fils Ayubinata libre d’explorer les horizons de la vie, toujours en croissance, atteignant son plus haut potentiel.",
-              "ja": "人生の地平を自由に探り、成長を続け、最高の可能性に到達するAyubinata家の息子。",
-              "shk": "A son of Ayubinata free to range the horizons of life, ever growing, and reaching his highest reach."
+              "en": "A daughter of Ayubinata who opens her path in life with guidance and keeps a tranquil soul.",
+              "id": "Perempuan Ayubinata yang membuka jalan kehidupannya dengan petunjuk dan memiliki jiwa yang tenteram.",
+              "fr": "Une fille Ayubinata qui ouvre le chemin de sa vie par la guidance et garde une âme sereine.",
+              "ja": "導きによって人生の道を開き、安らかな魂を持つAyubinata家の娘。",
+              "shk": "A daughter of Ayubinata that openeth her way through life by guidance, and keepeth a tranquil soul."
             },
             "character": {
-              "en": "Freedom, growth, ambition, vision and exploration.",
-              "id": "Kebebasan, pertumbuhan, ambisi, visi, dan eksplorasi.",
-              "fr": "Liberté, croissance, ambition, vision et exploration.",
-              "ja": "自由、成長、大志、展望、探究。",
-              "shk": "Freedom, growth, ambition, vision, and venturing."
+              "en": "Inner calm, spirituality, guidance and peace.",
+              "id": "Ketenangan batin, spiritualitas, petunjuk, dan kedamaian.",
+              "fr": "Paix intérieure, spiritualité, guidance et sérénité.",
+              "ja": "内なる静けさ、霊性、導き、平和。",
+              "shk": "Quiet of heart, devotion, guidance, and peace."
             },
             "remark": {
-              "en": "A finely matched pair of symbols: Altair gives an astronomical image, Zaydan the meaning of growth.",
-              "id": "Nama ini memiliki kombinasi yang sangat bagus secara simbolis. Altair memberikan citra astronomis, sedangkan Zaydan memberikan makna pertumbuhan.",
-              "fr": "Une très belle alliance de symboles : Altair apporte une image astronomique, Zaydan le sens de la croissance.",
-              "ja": "象徴の組み合わせが見事な名である。Altairは天文の像を、Zaydanは成長の意味を与える。",
-              "shk": "A right goodly marriage of emblems: Altair lendeth an image of the stars, Zaydan the sense of growth."
+              "en": "It echoes an-nafs al-muṭmaʾinnah, the soul at peace, in Surah Al-Fajr, verse 27.",
+              "id": "Ada hubungan spiritual dengan istilah An-Nafs al-Mutma'innah, yaitu jiwa yang tenang dalam QS. Al-Fajr ayat 27.",
+              "fr": "Le nom fait écho à an-nafs al-muṭmaʾinna, l’âme apaisée, de la sourate Al-Fajr, verset 27.",
+              "ja": "クルアーン暁章（アル＝ファジュル）27節の「安らかな魂（アン＝ナフス・アル＝ムトマインナ）」に響き合う。",
+              "shk": "It echoeth an-nafs al-muṭmaʾinnah, the soul at peace, in Surah Al-Fajr, the seven-and-twentieth verse."
             }
+          },
+          "group": {
+            "en": "Daughters",
+            "id": "Putri",
+            "fr": "Filles",
+            "ja": "娘",
+            "shk": "Daughters"
           }
         },
         {
-          "title": "Emir Akmal Iskandar Ayubinata",
+          "title": "Dehya Nuruddina Putri Ayubinata",
           "note": {
-            "en": "Son",
-            "id": "Putra",
-            "fr": "Fils",
-            "ja": "男子",
-            "shk": "Son"
+            "en": "Daughter",
+            "id": "Putri",
+            "fr": "Fille",
+            "ja": "女子",
+            "shk": "Daughter"
           },
           "name": {
             "parts": [
               {
-                "name": "Emir",
+                "name": "Dehya",
                 "origin": {
-                  "en": "Arabic",
-                  "id": "Arab",
-                  "fr": "arabe",
-                  "ja": "アラビア語",
-                  "shk": "Arabic"
+                  "en": "Amazigh / North Africa",
+                  "id": "Amazigh / Afrika Utara",
+                  "fr": "amazigh / Afrique du Nord",
+                  "ja": "アマズィグ語／北アフリカ",
+                  "shk": "Amazigh / North Africa"
                 },
                 "meaning": {
-                  "en": "Leader, ruler or commander",
-                  "id": "Pemimpin, penguasa, atau panglima",
-                  "fr": "Chef, souverain ou commandant",
-                  "ja": "指導者、統治者、司令官",
-                  "shk": "Leader, ruler, or captain"
+                  "en": "The name of a historic Amazigh woman; its etymology is uncertain",
+                  "id": "Nama tokoh perempuan bersejarah Amazigh; etimologi namanya belum pasti",
+                  "fr": "Nom d’une figure féminine amazighe de l’histoire ; étymologie incertaine",
+                  "ja": "歴史上のアマズィグ人女性の名。語源は定かでない",
+                  "shk": "The name of a woman of Amazigh story; its root is uncertain"
                 }
               },
               {
-                "name": "Akmal",
+                "name": "Nuruddina",
                 "origin": {
-                  "en": "Arabic",
-                  "id": "Arab",
-                  "fr": "arabe",
-                  "ja": "アラビア語",
-                  "shk": "Arabic"
+                  "en": "Adapted from Arabic Nur ad-Din",
+                  "id": "Adaptasi dari Arab Nur ad-Din",
+                  "fr": "adapté de l’arabe Nur ad-Din",
+                  "ja": "アラビア語ヌールッディーンの翻案",
+                  "shk": "From the Arabic Nur ad-Din"
                 },
                 "meaning": {
-                  "en": "Most perfect, most complete, most mature",
-                  "id": "Paling sempurna, paling lengkap, atau paling matang",
-                  "fr": "Le plus parfait, le plus complet, le plus mûr",
-                  "ja": "最も完全な、最も円熟した",
-                  "shk": "Most perfect, most complete, most ripe"
+                  "en": "Light of the faith",
+                  "id": "Cahaya agama",
+                  "fr": "Lumière de la foi",
+                  "ja": "信仰の光",
+                  "shk": "Light of the faith"
                 }
               },
               {
-                "name": "Iskandar",
+                "name": "Putri",
                 "origin": {
-                  "en": "Persian, via Arabic tradition",
-                  "id": "Persia melalui tradisi Arab",
-                  "fr": "persan, par la tradition arabe",
-                  "ja": "ペルシア語（アラビアの伝統経由）",
-                  "shk": "Persian, by way of the Arabic tradition"
+                  "en": "Sanskrit, via the Nusantara",
+                  "id": "Sanskerta melalui Nusantara",
+                  "fr": "sanskrit, par la Nusantara",
+                  "ja": "サンスクリット語（ヌサンタラ経由）",
+                  "shk": "Sanskrit, by way of the Nusantara"
                 },
                 "meaning": {
-                  "en": "A form of Alexander; protector of people",
-                  "id": "Bentuk Alexander; pelindung manusia",
-                  "fr": "Forme d’Alexandre ; protecteur des hommes",
-                  "ja": "アレクサンドロスの形。人々の守護者",
-                  "shk": "A form of Alexander; defender of men"
+                  "en": "Daughter, princess",
+                  "id": "Anak perempuan, putri",
+                  "fr": "Fille, princesse",
+                  "ja": "娘、姫",
+                  "shk": "Daughter, princess"
                 }
               },
               {
@@ -1437,19 +1627,236 @@
               }
             ],
             "whole": {
-              "en": "A son of Ayubinata with the spirit of leadership, maturity of character and the ability to protect and guide others.",
-              "id": "Putra Ayubinata yang memiliki jiwa kepemimpinan, kematangan karakter, dan kemampuan melindungi serta membimbing orang lain.",
-              "fr": "Un fils Ayubinata doté de l’esprit de commandement, d’un caractère mûri et de la capacité de protéger et de guider autrui.",
-              "ja": "統率の精神、円熟した人格、そして他者を守り導く力を備えたAyubinata家の息子。",
-              "shk": "A son of Ayubinata with the spirit to lead, ripeness of character, and the power to shield and guide others."
+              "en": "A daughter of Ayubinata who takes faith as the light and guide of her life.",
+              "id": "Putri Ayubinata yang menjadikan agama sebagai cahaya dan pedoman kehidupannya.",
+              "fr": "Une fille Ayubinata qui fait de la foi la lumière et le guide de sa vie.",
+              "ja": "信仰を人生の光と道しるべとするAyubinata家の娘。",
+              "shk": "A daughter of Ayubinata that taketh the faith for the light and lodestar of her life."
             },
             "character": {
-              "en": "Leadership, perfection of character, protection and responsibility.",
-              "id": "Kepemimpinan, kesempurnaan karakter, perlindungan, dan tanggung jawab.",
-              "fr": "Commandement, perfection du caractère, protection et responsabilité.",
-              "ja": "統率力、人格の完成、守護、責任。",
-              "shk": "Leadership, perfection of character, protection, and charge."
+              "en": "Courage, spirituality, honour and firmness of principle.",
+              "id": "Keberanian, spiritualitas, kehormatan, dan keteguhan prinsip.",
+              "fr": "Courage, spiritualité, honneur et fermeté de principes.",
+              "ja": "勇気、霊性、名誉、信念の堅さ。",
+              "shk": "Courage, devotion, honour, and firmness of principle."
+            },
+            "remark": {
+              "en": "Dehya recalls Dihya, a woman leader of the Amazigh in North Africa, giving the name a dimension of history and cultural identity.",
+              "id": "Dehya memiliki asosiasi historis dengan Dihya, pemimpin perempuan Amazigh di Afrika Utara, sehingga nama ini juga memiliki dimensi sejarah dan identitas budaya.",
+              "fr": "Dehya rappelle Dihya, femme à la tête des Amazighs d’Afrique du Nord : le nom porte ainsi une dimension historique et culturelle.",
+              "ja": "Dehyaは北アフリカのアマズィグ人を率いた女性指導者ディフヤを想起させ、この名に歴史と文化的アイデンティティの次元を与えている。",
+              "shk": "Dehya calleth to mind Dihya, a woman that led the Amazigh of North Africa, lending the name a depth of history and of kindred."
             }
+          },
+          "group": {
+            "en": "Daughters",
+            "id": "Putri",
+            "fr": "Filles",
+            "ja": "娘",
+            "shk": "Daughters"
+          }
+        },
+        {
+          "title": "Elysia Syahrazad Ayubinata",
+          "note": {
+            "en": "Daughter",
+            "id": "Putri",
+            "fr": "Fille",
+            "ja": "女子",
+            "shk": "Daughter"
+          },
+          "name": {
+            "parts": [
+              {
+                "name": "Elysia",
+                "origin": {
+                  "en": "Greek",
+                  "id": "Yunani",
+                  "fr": "grec",
+                  "ja": "ギリシア語",
+                  "shk": "Greek"
+                },
+                "meaning": {
+                  "en": "Associated with Elysium, the realm of bliss in Greek myth",
+                  "id": "Berasosiasi dengan Elysium, alam kebahagiaan dalam mitologi Yunani",
+                  "fr": "Associé à l’Élysée, séjour bienheureux de la mythologie grecque",
+                  "ja": "ギリシア神話の至福の地エリュシオンにちなむ",
+                  "shk": "Of Elysium, the blessed fields of the Greek fables"
+                }
+              },
+              {
+                "name": "Syahrazad",
+                "origin": {
+                  "en": "Persian",
+                  "id": "Persia",
+                  "fr": "persan",
+                  "ja": "ペルシア語",
+                  "shk": "Persian"
+                },
+                "meaning": {
+                  "en": "A classical Persian name; its etymology admits several readings",
+                  "id": "Nama klasik Persia; etimologinya memiliki beberapa penafsiran",
+                  "fr": "Nom persan classique ; son étymologie admet plusieurs lectures",
+                  "ja": "古典的なペルシアの名。語源には諸説ある",
+                  "shk": "An ancient Persian name, whose root is read in divers ways"
+                }
+              },
+              {
+                "name": "Ayubinata",
+                "origin": {
+                  "en": "Family name",
+                  "id": "Nama keluarga",
+                  "fr": "Nom de famille",
+                  "ja": "家名",
+                  "shk": "Family name"
+                },
+                "meaning": {
+                  "en": "The identity of the Ayubinata family",
+                  "id": "Identitas keluarga Ayubinata",
+                  "fr": "L’identité de la famille Ayubinata",
+                  "ja": "Ayubinata家の名乗り",
+                  "shk": "The mark of the house of Ayubinata"
+                }
+              }
+            ],
+            "whole": {
+              "en": "A daughter of Ayubinata with grace, intelligence and wisdom, touched with a note of nobility.",
+              "id": "Perempuan Ayubinata yang memiliki keanggunan, kecerdasan, dan kebijaksanaan dengan nuansa kebangsawanan.",
+              "fr": "Une fille Ayubinata alliant grâce, intelligence et sagesse, avec une touche de noblesse.",
+              "ja": "気品と知性と知恵を備え、高貴な趣をまとうAyubinata家の娘。",
+              "shk": "A daughter of Ayubinata of grace, wit, and wisdom, with an air of nobility."
+            },
+            "character": {
+              "en": "Intellect, grace, creativity and wisdom.",
+              "id": "Intelektualitas, keanggunan, kreativitas, dan kebijaksanaan.",
+              "fr": "Intellect, grâce, créativité et sagesse.",
+              "ja": "知性、気品、創造性、知恵。",
+              "shk": "Learning, grace, invention, and wisdom."
+            },
+            "remark": {
+              "en": "Syahrazad is also known through Scheherazade of the Thousand and One Nights, a figure of intelligence, wisdom and the art of storytelling.",
+              "id": "Syahrazad juga terkenal melalui tokoh Scheherazade dalam kisah Seribu Satu Malam, yang melambangkan kecerdasan, kebijaksanaan, dan kemampuan bertutur.",
+              "fr": "Syahrazad est aussi connue par Shéhérazade des Mille et Une Nuits, figure de l’intelligence, de la sagesse et de l’art du récit.",
+              "ja": "シャフラザードは『千夜一夜物語』のシェヘラザードとしても知られ、知性と知恵、語りの才を象徴する。",
+              "shk": "Syahrazad is known besides through Scheherazade of the Thousand Nights and a Night, a figure of wit, wisdom, and the telling of tales."
+            }
+          },
+          "group": {
+            "en": "Daughters",
+            "id": "Putri",
+            "fr": "Filles",
+            "ja": "娘",
+            "shk": "Daughters"
+          }
+        },
+        {
+          "title": "Reyna Nadiratuddina Rahima Ayubinata",
+          "note": {
+            "en": "Daughter",
+            "id": "Putri",
+            "fr": "Fille",
+            "ja": "女子",
+            "shk": "Daughter"
+          },
+          "name": {
+            "parts": [
+              {
+                "name": "Reyna",
+                "origin": {
+                  "en": "Spanish",
+                  "id": "Spanyol",
+                  "fr": "espagnol",
+                  "ja": "スペイン語",
+                  "shk": "Spanish"
+                },
+                "meaning": {
+                  "en": "Queen",
+                  "id": "Ratu",
+                  "fr": "Reine",
+                  "ja": "女王",
+                  "shk": "Queen"
+                }
+              },
+              {
+                "name": "Nadiratuddina",
+                "origin": {
+                  "en": "Arabic-derived coinage",
+                  "id": "Bentukan Arab",
+                  "fr": "formation d’inspiration arabe",
+                  "ja": "アラビア語に基づく造語",
+                  "shk": "A coinage after the Arabic"
+                },
+                "meaning": {
+                  "en": "Meant as a harbinger, a bearer of change, for the faith; its etymology is yet to be refined",
+                  "id": "Dimaksudkan sebagai pertanda atau pembawa perubahan bagi agama; etimologinya masih perlu dimurnikan",
+                  "fr": "Voulu comme présage, porteuse de changement pour la foi ; étymologie encore à affiner",
+                  "ja": "信仰にとっての先触れ、変化をもたらす者の意を込める。語源はなお精査を要する",
+                  "shk": "Meant as a harbinger, a bringer of change, unto the faith; its root is yet to be made pure"
+                }
+              },
+              {
+                "name": "Rahima",
+                "origin": {
+                  "en": "Arabic",
+                  "id": "Arab",
+                  "fr": "arabe",
+                  "ja": "アラビア語",
+                  "shk": "Arabic"
+                },
+                "meaning": {
+                  "en": "Merciful, full of compassion",
+                  "id": "Penyayang, penuh belas kasih",
+                  "fr": "Miséricordieuse, pleine de compassion",
+                  "ja": "慈しみ深い、憐れみに満ちた",
+                  "shk": "Merciful, full of compassion"
+                }
+              },
+              {
+                "name": "Ayubinata",
+                "origin": {
+                  "en": "Family name",
+                  "id": "Nama keluarga",
+                  "fr": "Nom de famille",
+                  "ja": "家名",
+                  "shk": "Family name"
+                },
+                "meaning": {
+                  "en": "The identity of the Ayubinata family",
+                  "id": "Identitas keluarga Ayubinata",
+                  "fr": "L’identité de la famille Ayubinata",
+                  "ja": "Ayubinata家の名乗り",
+                  "shk": "The mark of the house of Ayubinata"
+                }
+              }
+            ],
+            "whole": {
+              "en": "A queen who becomes a harbinger for her faith and bears a heart full of compassion.",
+              "id": "Seorang ratu yang menjadi pertanda bagi agamanya dan memiliki hati penuh kasih sayang.",
+              "fr": "Une reine qui devient le présage de sa foi et porte un cœur plein de compassion.",
+              "ja": "信仰の先触れとなり、慈愛に満ちた心をもつ女王。",
+              "shk": "A queen that becometh a harbinger unto her faith and beareth a heart full of compassion."
+            },
+            "character": {
+              "en": "A harbinger: a woman who brings change to spiritual life, with a queen’s bearing and a compassionate heart.",
+              "id": "Sang pertanda: sosok perempuan pembawa perubahan dalam kehidupan spiritual, berwibawa layaknya ratu, dan berhati penuh kasih.",
+              "fr": "Une messagère : une femme qui porte le changement dans la vie spirituelle, avec la dignité d’une reine et un cœur compatissant.",
+              "ja": "先触れ。霊的な生に変化をもたらす女性であり、女王の気品と慈しみの心を備える。",
+              "shk": "A harbinger: a woman that bringeth change to the life of the spirit, with a queen’s bearing and a tender heart."
+            },
+            "remark": {
+              "en": "Linguistic note: Nadiratuddina is not yet a clear standard Arabic form for “harbinger of religion”. If nadhīrah ad-dīn (نذيرة الدين) is meant, nadhīrah denotes a woman who gives warning, which differs from one who brings glad tidings (bashīrah).",
+              "id": "Catatan linguistik: Nadiratuddina belum merupakan bentuk Arab baku yang jelas untuk “pertanda bagi agama”. Jika yang dimaksud adalah nadhīrah ad-dīn (نذيرة الدين), unsur nadhīrah berkaitan dengan perempuan pemberi peringatan. Ini berbeda dari pembawa kabar baik (bashīrah).",
+              "fr": "Note linguistique : Nadiratuddina n’est pas encore une forme arabe classique claire pour « présage de la religion ». S’il s’agit de nadhīrah ad-dīn (نذيرة الدين), nadhīrah désigne une femme qui avertit, ce qui diffère de celle qui annonce la bonne nouvelle (bashīrah).",
+              "ja": "言語上の注記：Nadiratuddinaは「信仰の先触れ」を表す標準アラビア語の形としてはまだ明確でない。nadhīrah ad-dīn（نذيرة الدين）を意図するなら、nadhīrahは警告を与える女性を指し、吉報をもたらす者（bashīrah）とは異なる。",
+              "shk": "A note upon the tongue: Nadiratuddina is not yet a plain Arabic form for “harbinger of the faith”. If nadhīrah ad-dīn (نذيرة الدين) be meant, nadhīrah betokeneth a woman that giveth warning, which differeth from one that bringeth glad tidings (bashīrah)."
+            }
+          },
+          "group": {
+            "en": "Daughters",
+            "id": "Putri",
+            "fr": "Filles",
+            "ja": "娘",
+            "shk": "Daughters"
           }
         }
       ],

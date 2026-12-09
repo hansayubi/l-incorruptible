@@ -115,7 +115,7 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
 - `@eslint/js` dikunci ke v9 (v10 butuh ESLint 10).
 
 ## 📚 Arsip catatan fitur (`docs/notes/`) — CLAUDE.md hanya memuat 3 edisi terbaru
-- CLAUDE.md = aturan inti + catatan fitur yang tersentuh di **3 edisi Catatan Edisi terbaru** (kini No. 30–32). Catatan fitur lain
+- CLAUDE.md = aturan inti + catatan fitur yang tersentuh di **3 edisi Catatan Edisi terbaru** (kini No. 31–33). Catatan fitur lain
   dipindah UTUH ke `docs/notes/`. **WAJIB membaca berkas arsip yang relevan SEBELUM mengubah fitur itu** (aturannya tetap berlaku).
 - ROTASI (permintaan user): setiap edisi baru dibuka, bagian fitur di "Fitur 3 edisi terbaru" yang tidak lagi tersentuh di 3 edisi
   terbaru dipindah utuh ke berkas arsip yang cocok (atau berkas baru + baris di tabel ini). Fitur arsip yang diubah lagi → bagiannya
@@ -123,10 +123,10 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
 
 | Berkas | Isi |
 |---|---|
-| [docs/notes/aplikasi-desktop.md](docs/notes/aplikasi-desktop.md) | Aplikasi desktop & peluncur 1-klik (L'Incorruptible.exe) |
 | [docs/notes/ayubi-group.md](docs/notes/ayubi-group.md) | Halaman AYUBI Group (`/ayubi-group`) |
 | [docs/notes/contact-cv.md](docs/notes/contact-cv.md) | Halaman Contact & CV · Media sosial (halaman Contact) & Tampilan (Settings) |
 | [docs/notes/habit-tracker.md](docs/notes/habit-tracker.md) | Habit Tracker (`/habits`) |
+| [docs/notes/finance-monetea.md](docs/notes/finance-monetea.md) | Finance (halaman depan) & aplikasi Monetea — halaman /finance SUDAH DIHAPUS |
 | [docs/notes/halaman-depan.md](docs/notes/halaman-depan.md) | Blok "Dispatches" (halaman depan: Proyek, Riwayat Pendidikan, Pengalaman Kerja) · Interests & Currently Learning (halaman depan) · Jam WIB & tahun "Anno" di masthead · Margin kanan halaman depan: Publikasi Terbaru + Surat Pengumuman · Lembar koran (kolom utama) · Margin kiri halaman depan: Daily Chores (MODE ADMIN saja) |
 | [docs/notes/hobi-reading-writing.md](docs/notes/hobi-reading-writing.md) | Halaman hobi (`/hobbies/:slug`) · Tombol "+ Tambah" (Reading & Writing, mode admin) · Halaman buku (`/books/:slug`) — Reading → The Bookshelf |
 | [docs/notes/jam-dinding-gamma.md](docs/notes/jam-dinding-gamma.md) | Jam dinding & ornamen latar (pengganti menara Big Ben) |
@@ -137,34 +137,59 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
 | [docs/notes/musik.md](docs/notes/musik.md) | Pemutar musik (gramofon) |
 | [docs/notes/portofolio-hof-sertifikat-kredit.md](docs/notes/portofolio-hof-sertifikat-kredit.md) | Halaman Portofolio (`/portfolio`, `/portfolio/:slug`) · Hall of Fame (`/hall-of-fame`) · Halaman Sertifikat (`/certificates`) · Halaman Kredit (`/credits`) |
 | [docs/notes/quran.md](docs/notes/quran.md) | Al-Qur'an (`/quran`, `/quran/:n`) |
+| [docs/notes/timeline.md](docs/notes/timeline.md) | Timeline horizontal (`/timeline`): jenis & level catatan, kalender timeline, countdown, pop-up gulungan |
 | [docs/notes/settings-suara-cetak.md](docs/notes/settings-suara-cetak.md) | Settings: 5 tab (`SettingsPage.tsx`, tab aktif di hash URL #display/#graphic/#audio/#access/#text) · Pengaturan suara (`/settings`) · Cetak Surat Kabar (PNG) · Navbar: ikon mata & roda gigi |
 
-# Fitur 3 edisi terbaru (No. 30 · 8 Des: Timeline dirampingkan + Volitional Event; juga /finance dihapus → Monetea · No. 31: mode peluncuran terbatas · No. 32: nama anak di /ayubinata)
+# Fitur 3 edisi terbaru (No. 31: mode peluncuran terbatas · No. 32: nama anak di /ayubinata · No. 33: nama anak ke-13–15 + sub-bab Putra/Putri di /ayubinata; privat di masa No. 33: The Editor's Study /study + aplikasi desktop membuka /study)
 
-## Timeline horizontal (`/timeline`; dibuka juga dari tombol di halaman Gamma)
-- `src/components/YearTimeline.tsx`: satu titik per tahun di garis horizontal. Pengaturan di `timeline`
-  pada `content/profile.json`: `start`/`end` (2002–2067 inklusif = 66 titik), `birthYear`, `starMin`.
-  Efek fisheye saat hover (`DISTORTION`, lensa dipersempit `LENS_SHRINK` px per sisi): titik dekat kursor menjauh & membesar, ukuran = sebanding jarak ke
-  tetangga terdekat → tidak pernah tumpang-tindih. Tahun tampil di atas titik yang di-hover.
-  Klik/panah = pilih tahun → catatan tahun itu tampil di bawah (komponen `Timeline`): TAHUN besar di tengah, lalu pencapaian
-  dikelompokkan per BULAN (`TimelineEntry.date` YYYY-MM-DD opsional, nama bulan Intl sesuai bahasa), tiap baris diawali angka tanggal;
-  tanpa tanggal → kelompok "Tanpa tanggal" di akhir. MODE ADMIN: klik pencapaian → pop-up GULUNGAN (`AchievementScroll.tsx`,
-  CSS `.scroll-dialog/.scroll-sheet`) untuk edit nama/deskripsi/tanggal (tanggal di tahun lain → entri pindah tahun) & hapus;
-  server `POST /timeline/entry[/update|/delete]` (index = posisi asli di entries; server mengurutkan entri per tanggal).
-- Simbol: titik brass = ada catatan, ★ kuning (`--color-gold`) = ≥ `starMin` pencapaian, bendera brass =
-  tahun lahir, bendera kotak-kotak = tahun sekarang (dibaca di browser via `useSyncExternalStore`,
-  null saat prerender), abu-abu = kosong. Ada legenda di atas garis.
-- Ringkasan Planning & Event (dulu `TimelineGlance.tsx` + `src/lib/upcoming.ts`, kolom 1 Year/Month/Week Ahead & Ago di bawah legenda) SUDAH DIHAPUS (8 Des 2026, permintaan user; Catatan Edisi No. 30) beserta kunci kamus `up.*`. Jangan dibuat ulang tanpa diminta.
-- KALENDER TIMELINE (`TimelineCalendar.tsx`, di bawah tahun pada /timeline): 12 bulan tahun aktif + grid tanggal bulan aktif (6 baris tetap supaya tak ada loncatan) dengan angka Masehi + angka Hijriah kecil; keterangan bawah = tanggal terpilih "24 November 2026 / 4 Jumadil Akhir 1448 H" (`toHijri`; nama bulan Hijriah Latin: ID baku "Jumadil Akhir", bahasa lain transliterasi Inggris; Hijriah baru tampil setelah mount → hidrasi aman). Tahun = state `selected` YearTimeline (TANPA state tahun ganda); bulan/tanggal tersimpan bersama tahunnya (`cal`, otomatis kosong saat tahun ganti). Klik BULAN = hanya ganti tab bulan (TIDAK menggulir, permintaan user); klik TANGGAL BERTANDA → `scrollIntoView` ke `[data-tl-date]` (+ sorotan `.tl-flash`), tanggal tanpa catatan cukup dipilih; gulir → IntersectionObserver pada judul bulan memperbarui bulan aktif (dikunci ±1,1 dtk saat gulir otomatis). Marker: Canon Event = bulat hitam, Volitional = belah ketupat moss, Achievement = bulat brass, Planning = cincin putus-putus; UKURAN = bobot level tertinggi (volitional/achievement/planning Greater=5…Lesser=1; canon Origin=1…Destiny=5). Hanya catatan BERTANGGAL yang muncul di kalender.
-- KARTU timeline: KLIK kartu (semua pengunjung) → pop-up LIHAT `EntryScroll.tsx` (gulungan; cerita/deskripsi di balik catatan; deskripsi TIDAK tampil di kartu lagi; kosong → "belum ada cerita"). Ikon EDIT (pena + kertas, `EditIcon` di Timeline.tsx) hanya admin, di kanan tag → `AchievementScroll` (edit/hapus). Props `onView`/`onEdit`.
-- TOMBOL di /timeline, /gamma & pop-up gulungan = TOMBOL TEKS `.text-btn` (globals.css; tanpa border/latar, kapital berjarak, brass, garis bawah saat hover; varian `-muted` & `-danger`). Jangan pakai `.btn` berbingkai di area ini (permintaan user: konsisten, teks saja).
-- EMPAT JENIS catatan di /timeline (8 Des 2026, No. 30; rumusan user): Canon Event = what life imposes · Volitional Event = what I choose · Achievement = what I accomplish · Planning = what I intend. Tagline = rumusan itu (`KINDS[].tagline`), kelas tag tiap jenis = `KINDS[].tag` (dipakai kartu, EntryScroll, PartHead — jangan tulis ulang kelasnya). Volitional: tag garis ink, marker kalender belah ketupat moss, skala level = LEVELS (sama dgn Achievement/Planning), ID "Peristiwa Pilihan". Server memvalidasi jenis lewat `cleanKind()`.
-- PLANNING TERLAKSANA → VOLITIONAL (mode admin): tombol ✓ "Tandai terlaksana" di kartu Planning (`onFulfill`, Timeline.tsx) → `admin/FulfillScroll.tsx` (pilih tanggal terlaksana, default hari ini) → `updateTimelineEntry` dengan kind volitional; judul/cerita/level tetap, tanggal tahun lain → pindah tahun. Manual, BUKAN otomatis saat tanggal lewat (keputusan user).
-- Dua bagian per tahun terpilih (`YearTimeline.tsx`): TAHUN besar di tengah paling atas + pembatas (`Divider`), lalu ATAS "What Has Been Lived" (Canon Event · Volitional Event · Achievement; `<Timeline only="lived">`), PEMBATAS elegan (garis gradasi brass + ornamen ❦, tanpa tulisan), BAWAH "What Is Yet to Come" (kind `planning`; `only="planning"`: garis putus-putus, titik kosong, tag putus-putus). Planning = rencana PUBLIK (bukan `private/plans.json`), memakai skala LEVELS seperti achievement. Titik/bintang di garis tahun hanya menghitung catatan yang sudah dijalani; tahun dengan rencana saja = cincin kosong brass. Tagline tiap jenis di `KINDS[].tagline` (timeline-levels.ts); teks bagian `tl.*`.
-- COUNTDOWN (`LifeCountdown.tsx`, `src/lib/countdown.ts`): tepat DI BAWAH judul halaman "The Hours of Vanishing" di /timeline (lalu bagian "Timeline" = h2 `timeline.section` + subjudul petunjuk `timeline.hint`, legenda, dan garis tahun), sisa waktu hingga 4 November 2067 00:00 WIB — Tahun · Bulan · Minggu · Hari · Jam · Menit · Detik, selisih KALENDER (bulan penuh dulu, hari dipotong ke akhir bulan), berdetak lewat `useServerNow()` (prerender: "––"). Ubah tanggal akhir di `LIFE_END`. Teks `cd.*` 5 bahasa.
-- JENIS catatan (`TimelineEntry.kind`: achievement | canon | volitional | planning; tanpa kind = achievement; `KINDS` di timeline-levels.ts): "Canon Event" = kejadian yang tak bisa dihindari & harus dihadapi; punya skala level SENDIRI (`CANON_LEVELS`, tingkat 1→5: Origin · Encounter · Turning Point · Life Defining · Destiny; default Origin; `levelOf(level, kind)`, `levelsFor(kind)`). Tag di sisi KANAN kartu, bertumpuk: JENIS (Achievement = garis brass, Canon Event = hitam penuh) + LEVEL di bawahnya (garis tipis redup, nama level sesuai bahasa; untuk kedua jenis); dropdown "Jenis" di pop-up gulungan (dropdown Level menampilkan skala sesuai jenis; ganti jenis → level kembali ke default jenis itu).
-- LEVEL pencapaian (`TimelineEntry.level`: greater/major/notable/minor/lesser; tanpa level = lesser): nama & keterangan di SATU konstanta `src/lib/timeline-levels.ts` (`LEVELS`, Localized 5 bahasa; `KINDS` juga). Teks Indonesia di halaman Timeline WAJIB baku (EYD & KBBI): "Lini Masa", tanpa "lu/gue". Level ID: Agung · Besar · Berarti · Kecil · Awal; Canon Event ID = "Peristiwa Niscaya". Dropdown "Level" (hanya nama) di pop-up gulungan; keterangan level tampil kecil & redup di bagian bawah kartu pencapaian (`Timeline.tsx`). Server memvalidasi level (default lesser).
-- Rencana privat TIDAK lagi ditampilkan di timeline (PlansToggle dihapus); `private/plans.json` & API `/plans` di server masih ada tapi tak dipakai klien.
+## The Editor's Study (`/study`, PRIVAT — dev saja; 9 Des 2026, permintaan user)
+- Ruang kerja 3D bergaya ±1900–1910-an (Edwardian) = PUSAT NAVIGASI. Tautan "The Editor’s Study" di samping "— Hall of Fame —" di bawah judul masthead
+  (`isAdmin && …` di Masthead.tsx → hilang dari build). Route di App.tsx dijaga `import.meta.env.DEV` (lazy `StudyPage`), di dalam layout biasa
+  (MusicProvider tetap hidup → musik tidak putus). LANGSUNG 3D & LAYAR PENUH (permintaan user, tanpa halaman/judul): panggung `fixed inset-0 z-[200]`
+  di-PORTAL ke body (pembungkus `.page-fade` membentuk stacking context), gulir html dikunci; klik tautan masthead sekaligus `requestFullscreen()`
+  pada <html> (wajib di dalam klik). Bilah tipis: nama ruangan (kiri atas), judul lagu (kiri bawah), Full screen + ✕ (kanan atas; ✕/Esc di luar
+  fullscreen = kembali). Fullscreen dilepas saat halaman ditutup. Privat → TIDAK dicatat di Catatan Edisi. Setelah build, cek dist tanpa "WebGLRenderer"/"Editor's Study".
+- Halaman `src/pages/StudyPage.tsx` (label 5 bahasa di `SPOTS`); adegan three.js (paket `three`,
+  TANPA react-three-fiber) di `src/components/study/study-scene.ts` (`createStudy` → resize/setPointer/pick/setHover/anchor/dispose), dimuat lazy.
+- Semua model DIBANGUN SENDIRI dari bentuk dasar + tekstur kanvas prosedural (tanpa aset luar). Ruang 6×6×3,2 m; kamera TETAP di sudut depan-kiri
+  menghadap sudut belakang-kanan (POV dari gambar contoh user), hanya bergeser sedikit mengikuti kursor (mati dengan kurangi-gerak). Tidak bisa berjalan.
+- Benda → tujuan (keputusan user): meja partner (mesin tik) → Writing · papan kolase → HALAMAN UTAMA `/` (hotspot `front`; dulu Mind Palace, diubah atas permintaan user) · 3 bingkai → Hall of Fame · Certificates · Portfolio ·
+  rak buku kanan → Reading · jendela → Calendar · jam dinding → Timeline · gramofon → putar/jeda musik (`useMusic().toggle()`; panel musik di navbar tertutup layar penuh).
+  Sorot = pendar tipis (material dikloning per benda) + label kartu koran.
+- KLIK (permintaan user 9 Des 2026): papan kolase → pindah ke `/` dan LAYAR PENUH DIPERTAHANKAN (`keepFull`; bila belum fullscreen, diminta saat klik itu).
+  Benda lain → POP-UP kertas di atas ruangan (tetap di /study): halaman asli dirender lewat `<Routes location={popPath}>` dari daftar `POPUP_ROUTES`
+  (StudyPage.tsx), dibungkus `UNSAFE_RouteContext.Provider` kosong (Routes bertingkat di dalam rute /study menolak alamat di luar /study).
+  Tautan di dalam pop-up (fase capture, sebelum Link) ke halaman di daftar itu → tetap di pop-up (tumpukan riwayat + tombol ←); tautan lain → pindah halaman.
+  BINGKAI pop-up: kayu gelap bergradasi + lis kuningan berpendar + ornamen ❖ di sudut, garis ganda tinta di dalam tepi kertas. JANGAN pakai kelas
+  `.page-sheet` di pop-up (disembunyikan mode "bare" & bayangannya — CSS tanpa layer — menimpa utilitas); serat kertas disalin inline.
+  Tombol pop-up: ← Kembali · "Open full page ↗" · ✕; klik latar / Esc = tutup pop-up (Esc berikutnya menutup ruangan).
+- TAMPILAN = HOLOGRAM kuning-tembaga (contoh kedua user: kota wireframe keemasan): `hologramize()` mengubah tiap mesh jadi isi gelap (`FILL`,
+  sedikit rona warna asli) + garis tepi `EdgesGeometry` warna `AMBER` (aditif); lantai = kisi bercahaya (`floorGridTex`), dinding = kisi tipis;
+  bloom (`UnrealBloomPass`, ambang tinggi supaya tidak silau) + halo lampu meja; kertas melayang, buku & kertas di lantai, butir cahaya (bokeh);
+  garis scan + vinyet = overlay CSS di StudyPage. Benda "nyata" (`userData.real`: kertas, buku, papan gabus, bingkai, piringan jam, permadani)
+  tetap bertekstur dengan rona sepia (`userData.tint`). Tanpa lampu/bayangan three.js (semua MeshBasic). Sorot = garis benda menyala lebih terang.
+  Langit jendela (terang-gelap) & jarum jam mengikuti jam WIB (`wibParts(serverNowMs())`). Gaya realistis versi pertama sudah diganti atas permintaan user.
+  Papan gabus (Mind Palace) berisi KOLASE PRIBADI user (WP.png → `src/components/study/pinboard.jpg`, 2048px, di-.gitignore karena berisi foto pribadi;
+  dimuat lewat `import.meta.glob` → bila berkas tidak ada, kembali ke papan gabus prosedural `corkTex`), dipotong "cover", rona `#cbb38e`.
+  RENCANA TERTUNDA: ruangan ini sebagai pengganti desktop Windows (shell) → draf `docs/plans/editor-study-windows-shell.md`.
+  Detail gambar contoh pertama (peri bercahaya, stik gim, lingkaran sihir) sengaja TIDAK ditiru; lingkaran sihir → permadani.
+
+## Aplikasi desktop & peluncur 1-klik (L'Incorruptible.exe)
+- Berbasis JENDELA native (Electron, devDependency; BUKAN lagi Edge --app). `electron/main.cjs` (proses utama) + `electron/splash.html` & `splash-preload.cjs`.
+  Jalankan manual: `npm run app`. Website tetap Vite dev server di localhost:411 (mode admin); build publik tidak memuat kode Electron (`electron/**` di-ignore ESLint).
+- `L'Incorruptible.exe` (sumber `tools/launcher/Launcher.cs`, kompilasi: `powershell -ExecutionPolicy Bypass -File tools/launcher/build.ps1`, di .gitignore) kini TIPIS:
+  cari folder project → jalankan `node_moduleselectrondistelectron.exe electronmain.cjs`. Butuh `npm install` (binary Electron; bila belum ada: `node node_modules/electron/install.js`).
+  Catatan: build.ps1 gagal menimpa .exe bila .exe lama sedang berjalan — tutup dulu.
+- Alur `main.cjs`: single-instance lock → SPLASH muncul seketika (560×340 tanpa bingkai, tengah layar, ala Photoshop: bingkai ganda gaya koran, masthead blackletter, edisi dari changelog,
+  baris status miring + bar progres; status dikirim lewat IPC) → bila port 411 belum aktif jalankan `npm run dev` tanpa jendela (log `%LOCALAPPDATA%LIncorruptibledev-server.log`),
+  polling HEAD tiap 400 ms (≤ 90 dtk; port dicek di ::1 DAN 127.0.0.1 karena Vite bind "localhost") → jendela utama dibuat tersembunyi, setelah `did-finish-load` splash memudar & jendela tampil.
+  Keluar/tutup jendela → `taskkill /T` HANYA server yang dinyalakan app ini (server yang sudah menyala sebelumnya dibiarkan).
+- HALAMAN PERTAMA = `/study` (The Editor’s Study, ruang 3D) — permintaan user 9 Des 2026 (`main.loadURL(`${URL_APP}study`)`); ✕/Esc di ruang itu → halaman utama.
+- Jendela: 1440×920 (ukuran/posisi terakhir di `%LOCALAPPDATA%LIncorruptiblewindow.json`), menu dihapus; pintasan manual F11 layar penuh, F12/Ctrl+Shift+I DevTools, Ctrl+R muat ulang, Ctrl +/−/0 zoom.
+  Hanya localhost:411 yang dimuat di jendela; tautan http lain → browser bawaan. contextIsolation aktif, tanpa nodeIntegration.
+- DATA DIBAGI Edge ⇄ Electron (permintaan user): profil browser keduanya terpisah (Edge `app-profile`, Electron `electron-profile`), jadi salinan INDUK pengaturan disimpan di laptop lewat API dev: `server/browser-state.ts` → `private/browser-state.json` (localStorage) + `private/browser-state-files/` (gambar latar/piringan), endpoint `/api/admin/browser-state[/file/:key]`. Klien `src/lib/state-sync.ts`, dijalankan paling awal dari `src/state-sync-boot.ts` (top-level await, diimpor pertama di main.tsx; `import.meta.env.DEV` → terbuang di build online): saat dibuka SERVER MENANG bila sudah ada data (localStorage & IndexedDB ditimpa; penanda `img-sync:*` lokal saja), bila server kosong data browser ini menjadi data awal; setelah itu `Storage.prototype.setItem/removeItem/clear` ditambal → tiap perubahan dikirim (debounce 400 ms), gambar lewat hook di `image-store.ts` (`pushImage`/`removeImage`). Server harus di-restart sekali setelah fitur ini ditambah. Tidak berlaku untuk pengunjung online. Migrasi awal profil Edge→Electron (`.migrated-from-edge`) tetap ada sebagai cadangan bila server sync belum tersedia.
+- Profil browser-side (localStorage pemutar/Pomodoro/Settings, IndexedDB gambar latar) Electron = `%LOCALAPPDATA%LIncorruptibleelectron-profile`, awalnya disalin SEKALI dari Edge (migrasi di main.cjs).
+- Shortcut di Desktop pengguna (`L'Incorruptible.lnk`).
 
 ## Halaman marga Ayubinata (`/ayubinata`)
 - Dibuka dari "Ayubinata" (tulisan tangan, `nameScript`) di baris "By …" halaman depan (`ScriptName` di HomePage.tsx, kini `<Link>`).
@@ -184,17 +209,6 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
   kepala keluarga adalah Hans: "Founder & Head of the House"). Pasangan tampil di
   kanan simpulnya (sm+) atau di bawahnya (mobile), disambung garis ganda; tidak ikut alur induk→anak. Anggota baru = entri dengan `id` + `parent` (id orang tua); saudara
   sekandung = beberapa entri dengan parent yang sama → otomatis bercabang.
-- Bagian "Names for the Children" (setelah Family Members, `layout: list`, `expandable`) = KATALOG rencana nama anak (Catatan Edisi No. 32, 12 nama). Tiap entri: `title` = nama lengkap, `note` = jenis kelamin (Putra/Putri; kembar → "Daughter · first/second of the twins"), `name` = { parts[{name, origin, meaning}] (unsur terakhir selalu Ayubinata/nama keluarga), whole (makna keseluruhan), character (karakter filosofis), remark? (catatan) } → dirender `NameStudy` (HobbyPage.tsx, kunci kamus `name.*`). Isi arti dari user (8 Des 2026); "Anatasya Zoya Ayubinata" sudah dihapus atas permintaan user (ejaan yang dipakai: Anastasya). Jangan mengarang arti nama baru — tanyakan user.
+- Bagian "Names for the Children" (setelah Family Members, `layout: list`, `expandable`) = KATALOG rencana nama anak (Catatan Edisi No. 32, 12 nama; No. 33 menambah "Reyna Nadiratuddina Rahima Ayubinata" (9 Des 2026) → 13 nama, termasuk catatan linguistik di `remark`; lalu "Haydar Rasyid Mahendra Ayubinata" (putra, 9 Des 2026) → 14 nama; lalu "Harun Yahya Arashid Ayubinata" (putra, 9 Des 2026, `remark` = catatan transliterasi Arashid) → 15 nama; urutan entri: PUTRA dulu lalu PUTRI, masing-masing menurut abjad — entri baru disisipkan sesuai urutan ini; tiap entri punya `group` (Sons/Daughters, 5 bahasa) → `ListLayout` menampilkan SUB-BAB h3 `type-subsection` per kelompok berurutan, nomor Romawi mulai lagi tiap sub-bab; fitur `group` berlaku untuk semua layout list). Tiap entri: `title` = nama lengkap, `note` = jenis kelamin (Putra/Putri; kembar → "Daughter · first/second of the twins"), `name` = { parts[{name, origin, meaning}] (unsur terakhir selalu Ayubinata/nama keluarga), whole (makna keseluruhan), character (karakter filosofis), remark? (catatan) } → dirender `NameStudy` (HobbyPage.tsx, kunci kamus `name.*`). Isi arti dari user (8 Des 2026); "Anatasya Zoya Ayubinata" sudah dihapus atas permintaan user (ejaan yang dipakai: Anastasya). Jangan mengarang arti nama baru — tanyakan user.
 - Bagian "The Family's Works" (karya/produk keluarga): (1) nama marga yang diwariskan ke keturunan, (2) AYUBI Group sebagai
   salah satu AMAL USAHA keluarga (tautan `to`). Halaman grup menautkan balik ke /ayubinata. Entri hobi/halaman mendukung `to` (judul jadi Link).
-
-## Finance (halaman depan) & aplikasi Monetea — halaman /finance SUDAH DIHAPUS (8 Des 2026, permintaan user)
-- Halaman `/finance` & `/finance/guide`, seluruh kodenya (finance*.ts, components/finance, FinanceStats, server finance-clean/export,
-  API `/api/admin/finance*`, kamus `fin.*`, `npm run test:finance`, devDependency exceljs) DAN datanya (`private/finance*.json`) sudah dihapus.
-  Keuangan pribadi kini dicatat di aplikasi desktop **Monetea** (di luar proyek ini). JANGAN membuat ulang halaman keuangan tanpa diminta.
-- Halaman depan: Section "Finance"/"Keuangan" (kicker "The Ledger", judul h2 `type-section` + rule-thick, selebar halaman, di bawah blok
-  Work Experience) TETAP ada sebagai placeholder: semua pengunjung (termasuk mode admin) melihat `home.finance.soon` ("menyusul"), tanpa tautan.
-- Kartu "The Ledger" di /gamma (private/gamma.json, `"launch": "monetea"`) = TOMBOL yang membuka Monetea: `GammaItemCard` (prop item `launch`)
-  → `adminApi.launchApp(name)` → `POST /api/admin/launch` → `server/launch.ts` (`assertAdmin`; nama → shortcut di daftar `APPS`,
-  Monetea = `C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Monetea.lnk`, dibuka lewat `explorer.exe`). Klien hanya mengirim NAMA,
-  jalur tidak pernah dari request. Aplikasi baru = entri `APPS` + `"launch"` di item Gamma. Hanya jalan di laptop (dev server).

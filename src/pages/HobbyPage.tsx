@@ -202,13 +202,38 @@ function NameStudy({ n }: { n: NonNullable<HobbyEntry["name"]> }) {
 
 const NO = "w-14 sm:w-28 shrink-0 text-[0.68rem] uppercase tracking-[0.18em] text-brass";
 
+// Entri ber-`group` → sub-bab (h3) per kelompok berurutan, penomoran mulai lagi di tiap sub-bab.
 function ListLayout({ section }: { section: HobbySection }) {
-  const empty = section.entries.length === 0;
-  const rows = empty ? Array.from({ length: section.placeholders ?? 3 }) : section.entries;
+  if (!section.entries.some((e) => e.group)) return <ListRows section={section} entries={section.entries} />;
+  const groups: { label: HobbyEntry["group"]; entries: HobbyEntry[] }[] = [];
+  for (const e of section.entries) {
+    const last = groups[groups.length - 1];
+    if (last && JSON.stringify(last.label) === JSON.stringify(e.group)) last.entries.push(e);
+    else groups.push({ label: e.group, entries: [e] });
+  }
+  return (
+    <div className="space-y-8">
+      {groups.map((g, gi) => (
+        <div key={gi}>
+          {g.label && (
+            <h3 className="type-subsection font-display mb-2">
+              <L v={g.label} />
+            </h3>
+          )}
+          <ListRows section={section} entries={g.entries} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function ListRows({ section, entries }: { section: HobbySection; entries: HobbyEntry[] }) {
+  const empty = entries.length === 0;
+  const rows = empty ? Array.from({ length: section.placeholders ?? 3 }) : entries;
   return (
     <ol>
       {rows.map((_, i) => {
-        const e = section.entries[i];
+        const e = entries[i];
         if (e && section.expandable) {
           return (
             <li key={i} className="border-b border-fog">

@@ -237,7 +237,7 @@ function createMain() {
   });
   // JANGAN maximize() di sini: pada jendela tersembunyi maximize() ikut menampilkannya (muncul bersamaan dengan splash).
   startMaximized = !!b.maximized;
-  main.loadURL(URL_APP);
+  main.loadURL(`${URL_APP}study`); // dibuka langsung di The Editor’s Study (ruang 3D); papan kolase → halaman utama
   return main;
 }
 

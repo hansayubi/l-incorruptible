@@ -49,3 +49,6 @@ yarn-error.log*
 # Peluncur 1-klik hasil kompilasi (dibuat ulang dengan tools/launcher/build.ps1)
 /L'Incorruptible.exe
 /L'Incorruptible (Edge).exe
+
+# kolase pribadi untuk papan Mind Palace di The Editor's Study (dev saja)
+src/components/study/pinboard.jpg
