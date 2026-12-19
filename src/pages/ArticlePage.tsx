@@ -51,6 +51,7 @@ const isShort = (c: Localized) => (typeof c === "string" ? c : (c.en ?? "")).len
 
 /** Satu blok isi: paragraf (menjorok kecuali pertama), subjudul, daftar, atau tabel selebar halaman. */
 function Block({ b, first }: { b: ArticleBlock; first: boolean }) {
+  const { lang } = useLang();
   if ("p" in b)
     return (
       <p className={"mb-2 " + (first ? "" : "indent-6")}>
@@ -75,6 +76,24 @@ function Block({ b, first }: { b: ArticleBlock; first: boolean }) {
       </Tag>
     );
   }
+  if ("quote" in b)
+    return (
+      <blockquote className="my-3 border-l-2 border-brass pl-4 italic text-olive [text-align:left]">
+        <L v={b.quote} />
+      </blockquote>
+    );
+  if ("hr" in b)
+    return (
+      <p role="separator" aria-hidden className="my-4 text-center text-brass tracking-[0.6em] break-inside-avoid">
+        ❦
+      </p>
+    );
+  if ("image" in b)
+    return (
+      <figure className="my-4 break-inside-avoid">
+        <img src={b.image.src} alt={b.image.alt ? pick(b.image.alt, lang) : ""} loading="lazy" className="mx-auto block max-h-[32rem] w-auto max-w-full border border-ink p-1 bg-paper" />
+      </figure>
+    );
   if ("sources" in b)
     return (
       <ol start={b.start} className="mb-3 pl-8 space-y-1 list-decimal marker:text-brass text-[0.82rem] leading-snug [text-align:left] break-words">

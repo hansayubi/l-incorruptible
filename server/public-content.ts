@@ -51,6 +51,25 @@ export function addTimelineEntry(year: number, entry: Entry) {
   writeTimelineFile(data);
 }
 
+/** Impor massal (CSV): semua entri ditulis sekaligus. Entri yang sama persis (tahun + tanggal + judul) dengan yang sudah ada
+ *  — atau dengan baris sebelumnya di impor yang sama — dilewati. Mengembalikan jumlah yang ditambahkan & dilewati. */
+export function addTimelineEntries(items: { year: number; entry: Entry }[]) {
+  assertAdmin();
+  const data = readTimelineFile();
+  const key = (year: number, e: Entry) => `${year}|${e.date ?? ""}|${JSON.stringify(e.title)}`;
+  const seen = new Set(data.flatMap((y) => y.entries.map((e) => key(y.year, e))));
+  let added = 0;
+  for (const { year, entry } of items) {
+    const k = key(year, entry);
+    if (seen.has(k)) continue;
+    seen.add(k);
+    insert(data, year, entry);
+    added++;
+  }
+  if (added) writeTimelineFile(data);
+  return { added, skipped: items.length - added };
+}
+
 /** Ganti pencapaian ke-`index` di tahun `year`. Bila tanggal baru jatuh di tahun lain → entri PINDAH ke tahun itu. */
 export function updateTimelineEntry(year: number, index: number, entry: Entry, newYear: number) {
   assertAdmin();
@@ -99,7 +118,7 @@ export type NewEntryInput = {
   text: Partial<Record<Lang, string>>;
 };
 
-const slugify = (s: string) =>
+export const slugify = (s: string) =>
   s
     .normalize("NFKD")
     .replace(/[\u0300-\u036f]/g, "")
@@ -109,7 +128,7 @@ const slugify = (s: string) =>
     .slice(0, 60)
     .replace(/-+$/, "");
 
-const excerpt = (s: string) => {
+export const excerpt = (s: string) => {
   const flat = s.replace(/\s+/g, " ").trim();
   return flat.length > 280 ? flat.slice(0, 277).replace(/\s+\S*$/, "") + "…" : flat;
 };

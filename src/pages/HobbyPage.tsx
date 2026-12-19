@@ -22,8 +22,10 @@ import { greetOnce } from "@/lib/bismillah";
 import { toRoman } from "@/lib/format";
 import { surahsDone, totalAyahsRead, TOTAL_AYAHS, useQuranProgress } from "@/lib/quran-progress";
 import { DEFAULT_LANG, DICT, pick, type DictKey } from "@/lib/i18n";
+import { isAdmin } from "@/lib/admin";
 import { usePageTitle } from "@/lib/meta";
 import type { Hobby, HobbyEntry, HobbySection } from "@/lib/types";
+import WritingSidebar from "@/components/WritingSidebar";
 import NotFoundPage from "./NotFoundPage";
 
 // Tombol "+ Tambah" (mode admin saja): di build online bernilai null → kode admin terbuang dari bundle.
@@ -722,7 +724,59 @@ function RoadmapLayout({ section }: { section: HobbySection }) {
 export default function HobbyPage() {
   const { slug } = useParams();
   const hobby = getHobby(slug);
-  return <TopicPage page={hobby} all={getHobbies()} base="/hobbies" kicker="home.hobbies.kicker" others="hobby.others" />;
+  return (
+    <TopicPage
+      page={hobby}
+      all={getHobbies()}
+      base="/hobbies"
+      kicker="home.hobbies.kicker"
+      others="hobby.others"
+      switcher={
+        hobby && (
+          <>
+            <HobbySwitcher current={hobby.slug} />
+            {isAdmin && hobby.slug === "journal" && (
+              // jurnal pribadi (dev saja): tidak ada di build online
+              <p className="absolute right-0 top-0 text-sm">
+                <Link to="/journal" className="underline decoration-fog underline-offset-4 hover:text-brass hover:decoration-brass">
+                  Tulis Jurnal →
+                </Link>
+              </p>
+            )}
+          </>
+        )
+      }
+    />
+  );
+}
+
+/** Baris tombol semua Leisure Pages di bawah kepala halaman hobi. */
+function HobbySwitcher({ current }: { current: string }) {
+  return (
+    <nav aria-label="Leisure pages" className="mt-5">
+      <ul className="flex flex-wrap justify-center gap-2">
+        {getHobbies().map((h) => {
+          const active = h.slug === current;
+          return (
+            <li key={h.slug}>
+              <Link
+                to={`/hobbies/${h.slug}`}
+                aria-current={active ? "page" : undefined}
+                className={
+                  "inline-block border px-3 py-1 text-sm transition-colors " +
+                  (active
+                    ? "bg-ink text-paper border-ink"
+                    : "border-olive hover:bg-ink hover:text-paper hover:border-ink")
+                }
+              >
+                <L v={h.title} />
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
 }
 
 /** /learning/:slug — halaman belajar (content/learning.json), mis. Data Science & HR Analytics. */
@@ -825,9 +879,13 @@ function TopicPage({
   if (!hobby) return <NotFoundPage />;
   const others = all.filter((h) => h.slug !== hobby.slug);
 
+  const sidebar = base === "/hobbies"; // semua Leisure Pages
+
   return (
+    <div>
+    {sidebar && <WritingSidebar hobby={hobby} others={others} base={base} />}
     <article>
-      <header className="text-center mb-10">
+      <header className="relative text-center mb-10">
         <p className="kicker"><T k={kicker} /></p>
         {hobby.emblem && (
           // lambang berbingkai di antara kicker dan judul
@@ -850,7 +908,7 @@ function TopicPage({
 
       <div className="space-y-14">
         {hobby.sections.map((section, si) => (
-          <section key={si}>
+          <section key={si} id={`sec-${si}`} className="scroll-mt-24">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <h2 className="type-section font-display">
                 <L v={section.heading} />
@@ -906,5 +964,6 @@ function TopicPage({
         </div>
       </footer>
     </article>
+    </div>
   );
 }

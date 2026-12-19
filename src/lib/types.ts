@@ -21,6 +21,8 @@ export type Profile = {
     end: number;
     /** Tahun lahir → diberi bendera. */
     birthYear?: number;
+    /** Tanggal lahir (YYYY-MM-DD) → usia pada tiap catatan timeline. */
+    birthDate?: string;
     /** Jumlah pencapaian minimal dalam setahun agar titiknya jadi bintang kuning. */
     starMin: number;
   };
@@ -206,20 +208,43 @@ export type Article = {
 export type ArticleBlock =
   | { p: Localized }
   | { h: Localized }
+  /** Kutipan, pemisah, dan gambar (dipakai jurnal yang dipublish; gambar = `/img/...`). */
+  | { quote: Localized }
+  | { hr: true }
+  | { image: { src: string; alt?: Localized } }
   | { list: Localized[]; ordered?: boolean }
   | { table: { head: Localized[]; rows: Localized[][] } }
   /** Daftar sumber bernomor (mulai dari `start`); `href` = seluruh baris jadi tautan luar. */
   | { sources: { text: Localized; href?: string }[]; start?: number };
 
 /** `date` = YYYY-MM-DD (opsional): menentukan bulan & tanggal di /timeline; entri tanpa tanggal tampil di "tanpa tanggal". */
-export type TimelineEntry = { title: Localized; description: Localized; date?: string; level?: string; kind?: "achievement" | "canon" | "volitional" | "planning" };
+export type TimelineEntry = { title: Localized; description: Localized; date?: string; level?: string; kind?: "achievement" | "canon" | "volitional" | "planning";
+  /** Kolom Life Plan (opsional): bidang kehidupan (AREAS), fase hidup 0–5 (PHASES), status (STATUSES) — timeline-levels.ts */
+  area?: string;
+  phase?: number;
+  status?: string;
+};
 export type TimelineYear = { year: number; entries: TimelineEntry[] };
 
 export type JournalEntry = {
   id: string;
-  date: string; // YYYY-MM-DD
-  title: string;
-  body: string;
+  date: string; // YYYY-MM-DD (tanggal tulisan, zona waktu perangkat)
+  title: string; // boleh kosong → daftar memakai tanggal
+  body: string; // Markdown
+  createdAt?: string; // ISO — dibuat
+  updatedAt?: string; // ISO — terakhir diubah (terpisah dari createdAt)
+  mood?: string; // opsional
+  tags?: string[]; // opsional
+  deletedAt?: string; // ISO — hapus lunak (bisa dipulihkan)
+  /** Terisi bila entri ini sudah dipublish ke halaman publik (seri di /hobbies/journal). */
+  published?: {
+    series: string;
+    slug: string;
+    at: string;
+    home: boolean;
+    /** Terjemahan yang pernah diketik di dialog publish (supaya terisi lagi saat "Perbarui versi publik"). */
+    tr?: Partial<Record<"en" | "ja", { title: string; text: string }>>;
+  };
 };
 
 export type ActionResult = { ok: boolean; message: string };

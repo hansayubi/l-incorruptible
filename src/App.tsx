@@ -36,6 +36,8 @@ import SettingsPage from "@/pages/SettingsPage";
 const GammaPage = import.meta.env.DEV ? lazy(() => import("@/pages/GammaPage")) : null;
 const GammaItemPage = import.meta.env.DEV ? lazy(() => import("@/pages/GammaItemPage")) : null;
 const MindPalacePage = import.meta.env.DEV ? lazy(() => import("@/pages/MindPalacePage")) : null;
+// Jurnal pribadi (/journal, editor TipTap) — dev saja
+const JournalPage = import.meta.env.DEV ? lazy(() => import("@/pages/JournalPage")) : null;
 // The Editor's Study (ruang kerja 3D, three.js) — dev saja
 const StudyPage = import.meta.env.DEV ? lazy(() => import("@/pages/StudyPage")) : null;
 // Transisi masuk Mind Palace (hologram otak): dipasang di luar rute supaya bertahan saat halaman berganti. Dev saja.
@@ -112,6 +114,7 @@ export function App() {
                   {MindPalacePage && <Route path="/gamma/mind-palace" element={<MindPalacePage />} />}
                   {GammaItemPage && <Route path="/gamma/:slug" element={<GammaItemPage />} />}
                   {StudyPage && <Route path="/study" element={<StudyPage />} />}
+                  {JournalPage && <Route path="/journal" element={<JournalPage />} />}
                   <Route path="/changelog" element={<ChangelogPage />} />
                   <Route path="/calendar" element={<CalendarPage />} />
                   <Route path="/settings" element={<SettingsPage />} />

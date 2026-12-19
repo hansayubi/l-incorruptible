@@ -2,7 +2,8 @@ import { useEffect, useRef } from "react";
 import { L, LParagraphs, T } from "@/components/i18n/LangProvider";
 import { useLang } from "@/components/i18n/lang-context";
 import { DICT, LANG_HTML, pick } from "@/lib/i18n";
-import { kindOf, levelOf } from "@/lib/timeline-levels";
+import { getProfile } from "@/lib/content";
+import { ageOn, areaOf, kindOf, levelOf, phaseFor, statusOf } from "@/lib/timeline-levels";
 import type { TimelineEntry } from "@/lib/types";
 
 // Pop-up LIHAT (untuk SEMUA pengunjung) di atas kartu timeline: gulungan kertas jadul (.scroll-dialog / .scroll-sheet) berisi cerita
@@ -14,6 +15,10 @@ export default function EntryScroll({ entry, onClose }: { entry: TimelineEntry; 
   const kind = kindOf(entry.kind);
   const level = levelOf(entry.level, entry.kind);
   const story = pick(entry.description, lang).trim();
+  const age = ageOn(entry.date, getProfile().timeline.birthDate);
+  const area = areaOf(entry.area);
+  const phase = phaseFor(entry, Number(entry.date?.slice(0, 4)));
+  const status = statusOf(entry.status, entry.kind);
 
   useEffect(() => {
     dlg.current?.showModal();
@@ -37,18 +42,43 @@ export default function EntryScroll({ entry, onClose }: { entry: TimelineEntry; 
           <div className="text-center">
             <p className="kicker"><T k="tl.story" /></p>
             <h3 className="type-dialog font-display mt-1 break-words"><L v={entry.title} /></h3>
-            {date && <p className="mt-1 text-sm italic text-umber">{date}</p>}
+            {date && (
+              <p className="mt-1 text-sm italic text-umber">
+                {date}
+                {age != null && <> · {t["tl.age"].replace("{n}", String(age))}</>}
+              </p>
+            )}
             <div className="rule-double mt-3 mx-auto max-w-[12rem]" />
           </div>
 
           {/* tag jenis + level, sama seperti di kartu */}
           <p className="flex flex-wrap items-center justify-center gap-2 text-[0.6rem] uppercase tracking-[0.14em] leading-none">
-            <span className={`border px-1.5 py-0.5 ${kind.tag}`}>
+            <span className={`kind-tag ${kind.tag}`}>
               <L v={kind.name} />
             </span>
-            <span className="border border-umber/50 px-1.5 py-0.5 text-umber"><L v={level.name} /></span>
+            <span className="kind-tag border-umber/50 text-umber"><L v={level.name} /></span>
           </p>
           <p className="text-center text-xs italic leading-snug text-umber/80"><L v={level.description} /></p>
+
+          {/* kolom Life Plan: bidang · fase · status */}
+          <dl className="flex flex-wrap justify-center gap-x-6 gap-y-1 text-xs text-olive">
+            {area && (
+              <div className="flex gap-1.5">
+                <dt className="uppercase tracking-[0.14em] text-umber">{t["tl.area"]}</dt>
+                <dd><L v={area.name} /></dd>
+              </div>
+            )}
+            {phase && (
+              <div className="flex gap-1.5">
+                <dt className="uppercase tracking-[0.14em] text-umber">{t["tl.phase.label"]}</dt>
+                <dd>{phase.n} · <L v={phase.name} /></dd>
+              </div>
+            )}
+            <div className="flex gap-1.5">
+              <dt className="uppercase tracking-[0.14em] text-umber">{t["tl.status"]}</dt>
+              <dd><L v={status.name} /></dd>
+            </div>
+          </dl>
 
           <div className="rule-thin" />
           {story ? (

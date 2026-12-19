@@ -1,6 +1,8 @@
 import { lazy, Suspense, useState } from "react";
 import { T } from "@/components/i18n/LangProvider";
-import { LifeCountdown } from "@/components/LifeCountdown";
+import { LifeCountdown, LifeCountdownCard } from "@/components/LifeCountdown";
+import { MarginPaper } from "@/components/MarginPaper";
+import { useCardsHidden } from "@/lib/display-settings";
 import EntryScroll from "@/components/EntryScroll";
 import { YearTimeline } from "@/components/YearTimeline";
 import { getProfile, getTimeline } from "@/lib/content";
@@ -18,6 +20,7 @@ export default function TimelinePage() {
   usePageTitle("The Vanishing Hourglass");
   const timeline = getTimeline();
   const { timeline: settings } = getProfile();
+  const cardsHidden = useCardsHidden(); // sakelar "Hide papers"
   const [editing, setEditing] = useState<{ year: number; index: number } | null>(null);
   const [viewing, setViewing] = useState<{ year: number; index: number } | null>(null);
   const [fulfilling, setFulfilling] = useState<{ year: number; index: number } | null>(null);
@@ -34,7 +37,16 @@ export default function TimelinePage() {
         <div className="rule-double mt-6" />
       </header>
 
-      <LifeCountdown />
+      {/* COUNTDOWN: md+ = kertas melayang di margin KIRI (cermin kalender di kanan); di dalam kolom hanya di layar < md
+          atau saat "Hide papers" aktif */}
+      {!cardsHidden && (
+        <MarginPaper side="left" tab={<T k="cd.title" />} kicker={<T k="cd.title" />} title={<T k="cd.left" />}>
+          <LifeCountdownCard />
+        </MarginPaper>
+      )}
+      <div className={cardsHidden ? "" : "md:hidden"}>
+        <LifeCountdown />
+      </div>
 
       <YearTimeline
         start={settings.start}

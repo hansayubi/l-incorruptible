@@ -1,7 +1,8 @@
 import { L, T } from "@/components/i18n/LangProvider";
 import { useLang } from "@/components/i18n/lang-context";
 import { DICT, LANG_HTML } from "@/lib/i18n";
-import { isPlanning, kindOf, levelOf } from "@/lib/timeline-levels";
+import { getProfile } from "@/lib/content";
+import { ageOn, areaOf, defaultStatusFor, isPlanning, kindOf, levelOf, statusOf } from "@/lib/timeline-levels";
 import type { TimelineEntry, TimelineYear } from "@/lib/types";
 
 // Catatan per tahun: TAHUN besar di tengah, lalu catatan dikelompokkan per BULAN (dari `date` YYYY-MM-DD; urut tanggal),
@@ -12,7 +13,12 @@ import type { TimelineEntry, TimelineYear } from "@/lib/types";
 // onFulfill (mode admin, kartu Planning saja) → tombol ✓ "Tandai terlaksana" (FulfillScroll: Planning → Volitional Event).
 // onEdit (mode admin saja) → ikon pena + kertas di kanan tag, membuka pop-up edit. `index` = posisi ASLI di y.entries (filter tidak menggeser indeks).
 
+// Baris kecil di bawah judul: USIA saat itu (dari profile.timeline.birthDate) · BIDANG (area) · STATUS bila bukan bawaan jenisnya
+// (mis. Planning "Berjalan" / "Batal"); status Batal → judul dicoret.
+
 type Item = { e: TimelineEntry; index: number };
+
+const BIRTH = getProfile().timeline.birthDate;
 
 function groupByMonth(entries: Item[]): { month: number | null; items: Item[] }[] {
   const dated = entries.filter((x) => x.e.date).sort((a, b) => a.e.date!.localeCompare(b.e.date!) || a.index - b.index);
@@ -105,6 +111,10 @@ export function Timeline({
                     {g.items.map(({ e, index }) => {
                       const kind = kindOf(e.kind);
                       const level = levelOf(e.level, e.kind);
+                      const age = ageOn(e.date, BIRTH);
+                      const area = areaOf(e.area);
+                      const status = e.status && e.status !== defaultStatusFor(e.kind) ? statusOf(e.status, e.kind) : null;
+                      const cancelled = status?.id === "cancelled";
                       return (
                         <li key={index} data-tl-date={e.date} className="relative scroll-mt-24 pl-6 sm:pl-8 pb-5 last:pb-1">
                           <span
@@ -123,8 +133,20 @@ export function Timeline({
                                     <span className="font-display font-black text-brass tabular-nums w-7 shrink-0 text-right">
                                       {e.date ? Number(e.date.slice(8, 10)) : planned ? "◇" : "✦"}
                                     </span>
-                                    <span className="min-w-0 flex-1 break-words"><L v={e.title} /></span>
+                                    <span className={`min-w-0 flex-1 break-words ${cancelled ? "line-through decoration-umber/60" : ""}`}><L v={e.title} /></span>
                                   </p>
+                                  {(age != null || area || status) && (
+                                    <p className="mt-1 pl-10 flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.65rem] uppercase tracking-[0.14em] text-umber">
+                                      {age != null && <span className="tabular-nums">{DICT[lang]["tl.age"].replace("{n}", String(age))}</span>}
+                                      {age != null && area && <span aria-hidden>·</span>}
+                                      {area && <L v={area.name} />}
+                                      {status && (
+                                        <span className={`kind-tag ${cancelled ? "border-red-900/50 text-red-900/80" : "border-moss text-moss"}`}>
+                                          <L v={status.name} />
+                                        </span>
+                                      )}
+                                    </p>
+                                  )}
                                   {/* keterangan level: lebih kecil & redup dari judul */}
                                   <p className="mt-1.5 pl-10 text-xs italic leading-snug text-umber/70"><L v={level.description} /></p>
                                 </>
@@ -150,10 +172,10 @@ export function Timeline({
                             {/* di kanan: Tag (jenis di atas, level di bawah) | tombol edit (admin) */}
                             <div className="flex shrink-0 items-start gap-2">
                               <span className="mt-1 flex flex-col items-end gap-1 text-[0.6rem] font-normal uppercase tracking-[0.14em] leading-none">
-                                <span className={`border px-1.5 py-0.5 ${kind.tag}`}>
+                                <span className={`kind-tag ${kind.tag}`}>
                                   <L v={kind.name} />
                                 </span>
-                                <span className="border border-umber/50 px-1.5 py-0.5 text-umber">
+                                <span className="kind-tag border-umber/50 text-umber">
                                   <L v={level.name} />
                                 </span>
                               </span>

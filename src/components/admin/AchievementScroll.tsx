@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLang } from "@/components/i18n/lang-context";
 import { adminApi } from "@/lib/admin-api";
 import { DICT, LANGS, LANG_NAMES, LANG_SHORT, pick, type Lang, type Localized } from "@/lib/i18n";
-import { KINDS, defaultLevelFor, kindOf, levelOf, levelsFor } from "@/lib/timeline-levels";
+import { AREAS, KINDS, PHASES, STATUSES, defaultLevelFor, defaultStatusFor, kindOf, levelOf, levelsFor } from "@/lib/timeline-levels";
 import type { TimelineEntry } from "@/lib/types";
 
 // Pop-up berbentuk GULUNGAN KERTAS JADUL (.scroll-dialog / .scroll-sheet di globals.css) untuk menambah, mengedit,
@@ -37,6 +37,9 @@ export default function AchievementScroll({ year, index, initial, onClose }: Pro
   const [date, setDate] = useState(initial?.date ?? "");
   const [kind, setKind] = useState<string>(() => kindOf(initial?.kind).id); // tanpa jenis = achievement
   const [level, setLevel] = useState<string>(() => (initial ? levelOf(initial.level, initial.kind).id : defaultLevelFor("achievement"))); // lama tanpa level → Lesser / Origin
+  const [area, setArea] = useState(initial?.area ?? "");
+  const [phase, setPhase] = useState(initial?.phase != null ? String(initial.phase) : ""); // "" = menurut tahun
+  const [status, setStatus] = useState(initial?.status ?? defaultStatusFor(kindOf(initial?.kind).id));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
@@ -56,7 +59,7 @@ export default function AchievementScroll({ year, index, initial, onClose }: Pro
 
   const save = () => {
     if (!LANGS.some((l) => title[l].trim())) return setError(t["tl.errName"]);
-    const body = { year, title, description: desc, date: date || undefined, kind, level };
+    const body = { year, title, description: desc, date: date || undefined, kind, level, area: area || undefined, phase: phase === "" ? undefined : Number(phase), status };
     const newYear = date ? Number(date.slice(0, 4)) : year;
     // pesan sukses disusun di sini (sesuai bahasa situs), bukan memakai teks dari server
     const msg = editing ? (newYear !== year ? t["tl.msg.moved"].replace("{year}", String(newYear)) : t["tl.msg.updated"]) : t["tl.msg.added"];
@@ -107,21 +110,51 @@ export default function AchievementScroll({ year, index, initial, onClose }: Pro
                 onChange={(e) => {
                   setKind(e.target.value);
                   setLevel(defaultLevelFor(e.target.value)); // skala level beda per jenis → kembali ke level pertama yang sah
+                  if (status === defaultStatusFor(kind)) setStatus(defaultStatusFor(e.target.value)); // status bawaan ikut jenis
                 }}
               >
                 {KINDS.map((k) => (
                   <option key={k.id} value={k.id}>{pick(k.name, siteLang)}</option>
                 ))}
               </select>
-              {(kind === "canon" || kind === "volitional") && (
-                <p className="mt-1 text-xs italic text-umber">{t[kind === "canon" ? "tl.kind.canonNote" : "tl.kind.volitionalNote"]}</p>
-              )}
+              <p className="mt-1 text-xs italic text-umber">{pick(kindOf(kind).definition, siteLang)}</p>
             </div>
             <div className="min-w-[10rem] flex-1">
               <label className={label} htmlFor="as-level">{t["tl.level"]}</label>
               <select id="as-level" className={field} value={level} onChange={(e) => setLevel(e.target.value)}>
                 {levelsFor(kind).map((l) => (
                   <option key={l.id} value={l.id}>{pick(l.name, siteLang)}</option>
+                ))}
+              </select>
+              <p className="mt-1 text-xs italic text-umber">{pick(levelOf(level, kind).description, siteLang)}</p>
+            </div>
+          </div>
+
+          {/* kolom Life Plan: bidang · fase · status */}
+          <div className="flex flex-wrap gap-4">
+            <div className="min-w-[8rem] flex-1">
+              <label className={label} htmlFor="as-area">{t["tl.area"]}</label>
+              <select id="as-area" className={field} value={area} onChange={(e) => setArea(e.target.value)}>
+                <option value="">—</option>
+                {AREAS.map((a) => (
+                  <option key={a.id} value={a.id}>{pick(a.name, siteLang)}</option>
+                ))}
+              </select>
+            </div>
+            <div className="min-w-[8rem] flex-1">
+              <label className={label} htmlFor="as-phase">{t["tl.phase.label"]}</label>
+              <select id="as-phase" className={field} value={phase} onChange={(e) => setPhase(e.target.value)}>
+                <option value="">{t["tl.phase.auto"]}</option>
+                {PHASES.map((p) => (
+                  <option key={p.n} value={p.n}>{p.n} · {pick(p.name, siteLang)}</option>
+                ))}
+              </select>
+            </div>
+            <div className="min-w-[8rem] flex-1">
+              <label className={label} htmlFor="as-status">{t["tl.status"]}</label>
+              <select id="as-status" className={field} value={status} onChange={(e) => setStatus(e.target.value)}>
+                {STATUSES.map((st) => (
+                  <option key={st.id} value={st.id}>{pick(st.name, siteLang)}</option>
                 ))}
               </select>
             </div>
@@ -149,7 +182,7 @@ export default function AchievementScroll({ year, index, initial, onClose }: Pro
           </div>
           <div>
             <label className={label} htmlFor="as-desc">{t["tl.desc"].replace("{lang}", LANG_NAMES[tab])}</label>
-            <textarea id="as-desc" className={field + " min-h-[7rem] font-body"} value={desc[tab]} maxLength={2000} onChange={(e) => setDesc({ ...desc, [tab]: e.target.value })} />
+            <textarea id="as-desc" className={field + " min-h-[7rem] font-body"} value={desc[tab]} maxLength={4000} onChange={(e) => setDesc({ ...desc, [tab]: e.target.value })} />
           </div>
           <p className="text-xs italic text-umber">{t["tl.fallbackNote"]}</p>
 

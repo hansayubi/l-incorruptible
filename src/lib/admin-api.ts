@@ -5,6 +5,19 @@ import type { ActionResult, CalendarFeed, CalendarStatus, JournalEntry, Timeline
 // Hanya dipakai saat isAdmin; di website online endpoint ini tidak ada.
 const BASE = "/api/admin";
 
+/** Isi dialog "Publikasikan" jurnal (server/journal-publish.ts). */
+export type PublishPayload = {
+  id: string;
+  series?: string;
+  newSeries?: { en: string; id?: string; ja?: string; summary?: { id?: string; en?: string; ja?: string } };
+  title: { id?: string; en?: string; ja?: string };
+  text: { id?: string; en?: string; ja?: string };
+  home: boolean;
+};
+
+/** Kolom Life Plan opsional pada catatan timeline. */
+type TimelineExtra = { area?: string; phase?: number; status?: string };
+
 async function call<T>(path: string, method = "GET", body?: unknown): Promise<T> {
   const res = await fetch(BASE + path, {
     method,
@@ -27,9 +40,20 @@ async function action<T extends ActionResult>(path: string, method: string, body
 export const adminApi = {
   getJournal: () => call<JournalEntry[]>("/journal"),
   saveTimeline: (data: TimelineYear[]) => action<ActionResult>("/timeline", "PUT", data),
-  saveJournalEntry: (input: Pick<JournalEntry, "title" | "body" | "date"> & { id?: string }) =>
-    action<ActionResult & { id?: string }>("/journal", "POST", input),
+  saveJournalEntry: (input: Partial<JournalEntry> & Pick<JournalEntry, "body">) =>
+    action<ActionResult & { id?: string; updatedAt?: string }>("/journal", "POST", input),
+  /** Hapus lunak (bisa dipulihkan lewat restoreJournalEntry). */
   deleteJournalEntry: (id: string) => action<ActionResult>(`/journal/${encodeURIComponent(id)}`, "DELETE"),
+  restoreJournalEntry: (id: string) => action<ActionResult>(`/journal/${encodeURIComponent(id)}/restore`, "POST"),
+  importJournal: (entries: unknown[]) =>
+    action<ActionResult & { added?: number; skipped?: number }>("/journal/import", "POST", { entries }),
+  uploadJournalImage: (mime: string, data: string) =>
+    action<ActionResult & { name?: string }>("/journal/image", "POST", { mime, data }),
+  journalSeries: () => call<{ heading: string; label: string }[]>("/journal/series"),
+  publishJournal: (input: PublishPayload) => action<ActionResult & { slug?: string; series?: string }>("/journal/publish", "POST", input),
+  updateJournalPublication: (input: PublishPayload) => action<ActionResult & { slug?: string; series?: string }>("/journal/publish/update", "POST", input),
+  unpublishJournal: (id: string) => action<ActionResult>("/journal/unpublish", "POST", { id }),
+  journalImageUrl: (name: string) => `${BASE}/journal/image/${encodeURIComponent(name)}`,
   saveReading: (slug: string, data: { read: number[]; notes: Record<string, string> }) =>
     action<ActionResult>(`/reading/${encodeURIComponent(slug)}`, "PUT", data),
   addEntry: (input: { hobby: string; section: string; title: string; author: string; year?: number; source?: string; sourceLang: string; text: Record<string, string> }) =>
@@ -48,10 +72,12 @@ export const adminApi = {
   getActivity: () => call<{ ts: string; kind: "reading" | "learning" | "writing"; text: string }[]>("/activity"),
   saveQuranProgress: (data: { read: Record<string, number[]>; khatam: number; updatedAt: number; daily?: Record<string, number> }) =>
     action<ActionResult>("/quran-progress", "PUT", data),
-  addTimelineEntry: (input: { year: number; title: Record<string, string>; description: Record<string, string>; date?: string; level?: string; kind?: string }) =>
+  addTimelineEntry: (input: { year: number; title: Record<string, string>; description: Record<string, string>; date?: string; level?: string; kind?: string } & TimelineExtra) =>
     action<ActionResult>("/timeline/entry", "POST", input),
-  updateTimelineEntry: (input: { year: number; index: number; title: Localized; description: Localized; date?: string; level?: string; kind?: string }) =>
+  updateTimelineEntry: (input: { year: number; index: number; title: Localized; description: Localized; date?: string; level?: string; kind?: string } & TimelineExtra) =>
     action<ActionResult>("/timeline/entry/update", "POST", input),
+  importTimelineEntries: (entries: ({ year: number; title: Record<string, string>; description: Record<string, string>; date?: string; level?: string; kind?: string } & TimelineExtra)[]) =>
+    action<ActionResult & { added?: number; skipped?: number }>("/timeline/entry/import", "POST", { entries }),
   deleteTimelineEntry: (input: { year: number; index: number }) => action<ActionResult>("/timeline/entry/delete", "POST", input),
   publish: () => action<ActionResult>("/publish", "POST"),
   // Google Calendar & Tasks (server/google-calendar.ts)

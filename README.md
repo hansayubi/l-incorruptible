@@ -18,7 +18,7 @@ Buka http://localhost:411.
 | Profil | nama, alias, hobi, minat, dll | `content/profile.json` | ✅ |
 | Timeline | pencapaian per tahun | `content/timeline.json` | ✅ |
 | Rencana | rencana ke depan | `private/plans.json` | ❌ hanya laptop |
-| Jurnal | jurnal pribadi | `private/journal.json` | ❌ hanya laptop |
+| Jurnal | jurnal pribadi (`/journal`, dev saja) + gambar | `private/journal.json`, `private/journal-files/` | ❌ hanya laptop |
 
 - Tombol **Administrator** hanya muncul saat `npm run dev` (localhost).
 - Halaman admin dan API-nya (`/api/admin/*`) hanya ada di dev server. Di hasil build keduanya tidak ikut sama sekali: `/admin` jadi 404 dan data privat tidak pernah ikut.

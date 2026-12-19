@@ -4,7 +4,7 @@ import { useLang } from "@/components/i18n/lang-context";
 import { toHijri } from "@/lib/hijri";
 import { hijriFull, hijriName } from "@/lib/hijri-label";
 import { DICT, LANG_HTML } from "@/lib/i18n";
-import { KINDS, kindOf, levelOf, levelsFor, type KindId } from "@/lib/timeline-levels";
+import { KINDS, kindOf, levelOf, type KindId } from "@/lib/timeline-levels";
 import type { TimelineEntry } from "@/lib/types";
 
 // Kalender navigasi timeline, TEPAT di bawah tahun: Tahun (state `selected` milik YearTimeline — tidak ada state tahun ganda) →
@@ -12,16 +12,12 @@ import type { TimelineEntry } from "@/lib/types";
 // (YearTimeline.jumpToMonth/jumpToDay); menggulir catatan memperbarui bulan aktif di sini.
 // Setiap tanggal bergelar ganda: Masehi + Hijriah (toHijri di hijri.ts = Umm al-Qura + penetapan resmi Indonesia).
 // Marker memakai data & level yang sudah ada: Canon Event (bulat hitam) · Volitional Event (belah ketupat moss) · Achievement (bulat brass) · Planning (cincin putus-putus);
-// UKURAN titik mengikuti level tertinggi kategori itu pada tanggal/bulan tersebut (bobot 1–5 dari urutan level di timeline-levels.ts).
+// UKURAN titik mengikuti level tertinggi kategori itu pada tanggal/bulan tersebut (bobot `weight` di timeline-levels.ts).
 
 type Mark = Partial<Record<KindId, { n: number; w: number }>>;
 
-/** Bobot level 1–5: volitional/achievement/planning → Greater = 5 … Lesser = 1 · canon → Origin = 1 … Destiny = 5 (urutan tingkat di timeline-levels.ts). */
-function weight(e: TimelineEntry): number {
-  const list = levelsFor(e.kind);
-  const i = list.findIndex((l) => l.id === levelOf(e.level, e.kind).id);
-  return e.kind === "canon" ? i + 1 : list.length - i;
-}
+/** Bobot level 1–6 = `weight` tiap level di timeline-levels.ts (Crossroads of Fate = 6 · Greater = 5 … Lesser = 1 · canon: Origin 1 … Destiny 5). */
+const weight = (e: TimelineEntry): number => levelOf(e.level, e.kind).weight;
 
 function addMark(m: Mark, e: TimelineEntry) {
   const k = kindOf(e.kind).id;
@@ -31,7 +27,7 @@ function addMark(m: Mark, e: TimelineEntry) {
 }
 
 // bentuk + warna marker per jenis (belah ketupat = kotak diputar 45° dan sedikit diperkecil supaya seimbang dengan bulatan)
-const DOT: Record<KindId, string> = {
+const CAL_DOT: Record<KindId, string> = {
   canon: "rounded-full bg-ink",
   volitional: "rotate-45 scale-[0.85] bg-moss",
   achievement: "rounded-full bg-brass",
@@ -46,7 +42,7 @@ function Dots({ mark, big = false }: { mark: Mark | undefined; big?: boolean }) 
         const m = mark[k];
         if (!m) return null;
         const px = (big ? 6 : 5) + m.w * (big ? 1.4 : 1.2);
-        return <span key={k} aria-hidden className={`inline-block ${DOT[k]}`} style={{ width: px, height: px }} />;
+        return <span key={k} aria-hidden className={`inline-block ${CAL_DOT[k]}`} style={{ width: px, height: px }} />;
       })}
     </span>
   );
@@ -61,6 +57,7 @@ export function TimelineCalendar({
   day,
   onMonth,
   onDay,
+  compact = false,
 }: {
   year: number;
   entries: TimelineEntry[];
@@ -70,6 +67,8 @@ export function TimelineCalendar({
   day: string | null;
   onMonth: (m: number) => void;
   onDay: (iso: string) => void;
+  /** di dalam kertas melayang (MarginPaper): tanpa bingkai sendiri, sel & huruf lebih kecil */
+  compact?: boolean;
 }) {
   const { lang } = useLang();
   const t = DICT[lang];
@@ -118,9 +117,10 @@ export function TimelineCalendar({
       : "";
 
   return (
-    <nav aria-label={t["tl.cal"]} className="mx-auto mt-6 max-w-3xl border-y border-ink/25 py-4">
+    <nav aria-label={t["tl.cal"]} className={compact ? "" : "mx-auto mt-6 max-w-3xl border-y border-ink/25 py-4"}>
       {/* 12 bulan tahun aktif */}
-      <ol className="grid grid-cols-6 gap-y-1 sm:grid-cols-12">
+      {/* di kertas melayang (compact) 12 bulan dalam 2 baris */}
+      <ol className={`grid grid-cols-6 ${compact ? "" : "gap-y-1 sm:grid-cols-12"}`}>
         {Array.from({ length: 12 }, (_, i) => i + 1).map((m) => (
           <li key={m}>
             <button
@@ -128,11 +128,11 @@ export function TimelineCalendar({
               aria-current={m === month ? "true" : undefined}
               onClick={() => onMonth(m)}
               title={fmt.long.format(utc(year, m - 1, 1))}
-              className={`flex w-full flex-col items-center gap-0.5 border-b-2 px-0.5 pb-1 pt-1 text-xs uppercase tracking-[0.08em] transition-colors ${
+              className={`flex w-full flex-col items-center gap-0.5 border-b-2 px-0.5 pb-1 pt-1 uppercase transition-colors ${compact ? "text-[0.6rem] tracking-[0.04em]" : "text-xs tracking-[0.08em]"} ${
                 m === month ? "border-brass font-bold text-ink" : "border-transparent text-umber hover:border-brass/50 hover:text-ink"
               }`}
             >
-              <span className="capitalize sm:uppercase">{fmt.short.format(utc(year, m - 1, 1))}</span>
+              <span className={compact ? "" : "capitalize sm:uppercase"}>{fmt.short.format(utc(year, m - 1, 1))}</span>
               <Dots mark={byMonth.get(m)} big />
             </button>
           </li>
@@ -140,7 +140,7 @@ export function TimelineCalendar({
       </ol>
 
       {/* grid tanggal bulan aktif: angka Masehi + angka Hijriah kecil + marker */}
-      <div className="mx-auto mt-4 max-w-md">
+      <div className={compact ? "mt-3" : "mx-auto mt-4 max-w-md"}>
         <div className="grid grid-cols-7 text-center text-[0.62rem] uppercase text-umber">
           {Array.from({ length: 7 }, (_, i) => (
             <span key={i}>{fmt.wd.format(utc(2024, 0, 1 + i))}</span>
@@ -149,19 +149,19 @@ export function TimelineCalendar({
         <div className="mt-1 grid grid-cols-7 border-l border-t border-fog text-center tabular-nums">
           {cells.map((d, i) =>
             d == null ? (
-              <span key={`e${i}`} className="h-12 border-b border-r border-fog bg-fog/15" />
+              <span key={`e${i}`} className={`${compact ? "h-8" : "h-12"} border-b border-r border-fog bg-fog/15`} />
             ) : (
               <button
                 key={d}
                 type="button"
                 onClick={() => onDay(iso(d))}
                 title={fmt.full.format(utc(year, month - 1, d))}
-                className={`relative flex h-12 flex-col items-center justify-start border-b border-r border-fog pt-1 transition-colors hover:bg-brass/15 ${
+                className={`relative flex ${compact ? "h-8 pt-0.5" : "h-12 pt-1"} flex-col items-center justify-start border-b border-r border-fog transition-colors hover:bg-brass/15 ${
                   byDay.has(iso(d)) ? "bg-brass/10" : ""
                 } ${selDay === iso(d) ? "outline outline-2 -outline-offset-1 outline-brass" : ""}`}
               >
-                <span className="text-xs font-bold leading-none">{d}</span>
-                <span className="mt-0.5 h-2.5 text-[0.5rem] leading-none text-umber">{mounted ? toHijri(utc(year, month - 1, d)).d : ""}</span>
+                <span className={`${compact ? "text-[0.65rem]" : "text-xs"} font-bold leading-none`}>{d}</span>
+                <span className={`mt-0.5 leading-none text-umber ${compact ? "h-2 text-[0.45rem]" : "h-2.5 text-[0.5rem]"}`}>{mounted ? toHijri(utc(year, month - 1, d)).d : ""}</span>
                 <Dots mark={byDay.get(iso(d))} />
               </button>
             ),
@@ -173,32 +173,37 @@ export function TimelineCalendar({
       <div className="mt-3 min-h-[3.25rem] text-center">
         {selT != null ? (
           <>
-            <p className="font-display text-lg font-bold leading-tight">{fmt.full.format(selT)}</p>
-            <p className="text-sm italic text-umber">{mounted ? hijriFull(lang, toHijri(selT)) : " "}</p>
+            <p className={`font-display font-bold leading-tight ${compact ? "text-sm" : "text-lg"}`}>{fmt.full.format(selT)}</p>
+            <p className={`italic text-umber ${compact ? "text-xs" : "text-sm"}`}>{mounted ? hijriFull(lang, toHijri(selT)) : " "}</p>
             {!byDay.has(selDay!) && <p className="text-xs italic text-umber/80">{t["tl.cal.noDay"]}</p>}
           </>
         ) : (
           <>
-            <p className="font-display text-lg font-bold capitalize leading-tight">
+            <p className={`font-display font-bold capitalize leading-tight ${compact ? "text-sm" : "text-lg"}`}>
               {fmt.long.format(first)} {year}
             </p>
-            <p className="text-sm italic text-umber">{monthHijri || " "}</p>
+            <p className={`italic text-umber ${compact ? "text-xs" : "text-sm"}`}>{monthHijri || " "}</p>
           </>
         )}
       </div>
 
-      {/* legenda marker */}
-      <ul className="mt-2 flex flex-wrap justify-center gap-x-5 gap-y-1 text-[0.65rem] text-umber">
-        {KINDS.map((k) => (
-          <li key={k.id} className="flex items-center gap-1.5">
-            <span aria-hidden className={`inline-block size-2.5 ${DOT[k.id]}`} />
-            <L v={k.name} />
-          </li>
-        ))}
-        <li className="italic">
-          <T k="tl.cal.size" />
-        </li>
-      </ul>
     </nav>
+  );
+}
+
+/** Legenda marker kalender (jenis catatan + keterangan ukuran) — dipakai di panel gabungan "Cara membaca" (YearTimeline.tsx). */
+export function CalendarKey() {
+  return (
+    <>
+      {KINDS.map((k) => (
+        <li key={k.id} className="flex items-center gap-1.5">
+          <span aria-hidden className={`inline-block size-2.5 ${CAL_DOT[k.id]}`} />
+          <L v={k.name} />
+        </li>
+      ))}
+      <li className="italic">
+        <T k="tl.cal.size" />
+      </li>
+    </>
   );
 }

@@ -1,4 +1,5 @@
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmdirSync, unlinkSync, writeFileSync } from "node:fs";
+import { randomUUID } from "node:crypto";
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmdirSync, unlinkSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import type { JournalEntry, TimelineYear } from "../src/lib/types.ts";
 import { assertAdmin } from "./guard.ts";
@@ -29,14 +30,138 @@ export function writePlans(data: TimelineYear[]) {
   writePrivate("plans.json", data);
 }
 
+// ---- Jurnal pribadi (/journal, mode admin) ----
+// private/journal.json = JournalEntry[]; gambar di private/journal-files/. Tidak pernah ke git/online/log.
+// Penulisan ATOMIK (berkas sementara → rename) supaya jurnal tidak rusak bila proses mati di tengah tulis.
+const JOURNAL_FILE = "journal.json";
+const JOURNAL_FILES_DIR = path.join(PRIVATE_DIR, "journal-files");
+const JOURNAL_BODY_MAX = 500_000;
+const IMAGE_TYPES: Record<string, string> = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/gif": "gif" };
+const IMAGE_MAX = 8_000_000;
+
+function writeJournalFile(entries: JournalEntry[]) {
+  assertAdmin();
+  mkdirSync(PRIVATE_DIR, { recursive: true });
+  const full = path.join(PRIVATE_DIR, JOURNAL_FILE);
+  const tmp = full + ".tmp";
+  writeFileSync(tmp, JSON.stringify(entries, null, 2) + "\n");
+  renameSync(tmp, full);
+}
+
+/** Semua entri (termasuk yang dihapus lunak), terbaru dulu. */
 export function getJournal(): JournalEntry[] {
-  return [...readPrivate<JournalEntry[]>("journal.json", [])].sort((a, b) =>
-    a.date < b.date ? 1 : a.date > b.date ? -1 : 0,
+  return [...readPrivate<JournalEntry[]>(JOURNAL_FILE, [])].sort((a, b) =>
+    a.date !== b.date ? (a.date < b.date ? 1 : -1) : (b.createdAt ?? "") < (a.createdAt ?? "") ? -1 : 1,
   );
 }
 
-export function writeJournal(entries: JournalEntry[]) {
-  writePrivate("journal.json", entries);
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const ISO_RE = /^\d{4}-\d{2}-\d{2}T[\d:.]+Z$/;
+
+/** Bersihkan satu entri dari masukan tak tepercaya. `base` = entri lama (mempertahankan createdAt). */
+function cleanJournalEntry(raw: unknown, base?: JournalEntry): JournalEntry {
+  const i = (raw ?? {}) as Record<string, unknown>;
+  const now = new Date().toISOString();
+  const date = typeof i.date === "string" && DATE_RE.test(i.date.trim()) ? i.date.trim() : (base?.date ?? new Date().toLocaleDateString("sv-SE"));
+  const tags = Array.isArray(i.tags)
+    ? [...new Set(i.tags.map((t) => String(t).trim().slice(0, 40)).filter(Boolean))].slice(0, 20)
+    : base?.tags;
+  const mood = typeof i.mood === "string" ? i.mood.trim().slice(0, 40) : base?.mood;
+  const entry: JournalEntry = {
+    id: typeof i.id === "string" && /^[\w-]{1,64}$/.test(i.id) ? i.id : (base?.id ?? randomUUID()),
+    date,
+    title: String(i.title ?? "").trim().slice(0, 200),
+    body: String(i.body ?? "").slice(0, JOURNAL_BODY_MAX),
+    createdAt: base?.createdAt ?? (typeof i.createdAt === "string" && ISO_RE.test(i.createdAt) ? i.createdAt : now),
+    updatedAt: now,
+  };
+  if (mood) entry.mood = mood;
+  if (tags && tags.length) entry.tags = tags;
+  if (base?.deletedAt) entry.deletedAt = base.deletedAt;
+  if (base?.published) entry.published = base.published; // hanya server yang mengisi (lihat setJournalPublished)
+  return entry;
+}
+
+/** Simpan (buat atau ubah) SATU entri tanpa menyentuh entri lain. */
+export function upsertJournalEntry(raw: unknown): JournalEntry {
+  const all = getJournal();
+  const id = (raw as { id?: unknown } | null)?.id;
+  const base = typeof id === "string" ? all.find((e) => e.id === id) : undefined;
+  const entry = cleanJournalEntry(raw, base);
+  const next = base ? all.map((e) => (e.id === entry.id ? entry : e)) : [entry, ...all];
+  writeJournalFile(next);
+  return entry;
+}
+
+/** Catat (atau hapus, `null`) status publish sebuah entri tanpa mengubah `updatedAt`. */
+export function setJournalPublished(id: string, published: JournalEntry["published"] | null): void {
+  const all = getJournal();
+  const hit = all.find((e) => e.id === id);
+  if (!hit) throw new Error("Entri tidak ditemukan.");
+  const entry: JournalEntry = { ...hit };
+  if (published) entry.published = published;
+  else delete entry.published;
+  writeJournalFile(all.map((e) => (e.id === id ? entry : e)));
+}
+
+/** Hapus lunak (deleted=true) atau pulihkan (false). */
+export function setJournalDeleted(id: string, deleted: boolean): JournalEntry {
+  const all = getJournal();
+  const hit = all.find((e) => e.id === id);
+  if (!hit) throw new Error("Entri tidak ditemukan.");
+  const entry: JournalEntry = { ...hit };
+  if (deleted) entry.deletedAt = new Date().toISOString();
+  else delete entry.deletedAt;
+  writeJournalFile(all.map((e) => (e.id === id ? entry : e)));
+  return entry;
+}
+
+/** Impor dari JSON: id yang sudah ada dilewati (tidak menimpa). Tanggal dibuat/diubah asli dipertahankan. */
+export function importJournal(raw: unknown): { added: number; skipped: number } {
+  const list = Array.isArray(raw) ? raw : [];
+  const all = getJournal();
+  const ids = new Set(all.map((e) => e.id));
+  const fresh: JournalEntry[] = [];
+  let skipped = 0;
+  for (const r of list) {
+    const rid = (r as { id?: unknown } | null)?.id;
+    if (typeof rid !== "string" || ids.has(rid)) {
+      skipped++;
+      continue;
+    }
+    const e = cleanJournalEntry(r);
+    const src = r as Record<string, unknown>;
+    if (typeof src.updatedAt === "string" && ISO_RE.test(src.updatedAt)) e.updatedAt = src.updatedAt;
+    if (typeof src.deletedAt === "string" && ISO_RE.test(src.deletedAt)) e.deletedAt = src.deletedAt;
+    ids.add(e.id);
+    fresh.push(e);
+  }
+  if (fresh.length) writeJournalFile([...fresh, ...all]);
+  return { added: fresh.length, skipped };
+}
+
+/** Simpan gambar (base64) ke private/journal-files/; mengembalikan nama berkas acak. */
+export function saveJournalImage(mime: string, base64: string): string {
+  assertAdmin();
+  const ext = IMAGE_TYPES[mime];
+  if (!ext) throw new Error("Format gambar tidak didukung (PNG, JPEG, WebP, GIF).");
+  const buf = Buffer.from(base64, "base64");
+  if (!buf.length || buf.length > IMAGE_MAX) throw new Error("Gambar kosong atau lebih dari 8 MB.");
+  mkdirSync(JOURNAL_FILES_DIR, { recursive: true });
+  const name = `${randomUUID()}.${ext}`;
+  writeFileSync(path.join(JOURNAL_FILES_DIR, name), buf);
+  return name;
+}
+
+/** Baca gambar jurnal; null bila nama tidak valid/tidak ada (nama divalidasi ketat: tanpa jalur). */
+export function readJournalImage(name: string): { data: Buffer; mime: string } | null {
+  assertAdmin();
+  const m = name.match(/^[\w-]{1,64}\.(png|jpg|webp|gif)$/);
+  if (!m) return null;
+  const full = path.join(JOURNAL_FILES_DIR, name);
+  if (!existsSync(full)) return null;
+  const mime = Object.entries(IMAGE_TYPES).find(([, e]) => e === m[1])![0];
+  return { data: readFileSync(full), mime };
 }
 
 // Progres baca Al-Qur'an (cadangan dari localStorage browser). updatedAt = penentu mana yang lebih baru saat sinkron.

@@ -1,20 +1,20 @@
-import { cleanKind, levelOf } from "../src/lib/timeline-levels.ts";
+import { AREAS, PHASES, STATUSES, cleanKind, levelOf } from "../src/lib/timeline-levels.ts";
 import { execFile } from "node:child_process";
-import { randomUUID } from "node:crypto";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import path from "node:path";
 import { promisify } from "node:util";
 import type { Plugin } from "vite";
 import { LANGS, type Lang, type Localized } from "../src/lib/i18n.ts";
-import type { ActionResult, JournalEntry, TimelineYear } from "../src/lib/types.ts";
+import type { ActionResult, TimelineYear } from "../src/lib/types.ts";
 import { assertAdmin, enableAdmin } from "./guard.ts";
 import { authUrl, calendarFeed, calendarStatus, handleCallback } from "./google-calendar.ts";
 import { deleteBrowserFile, getBrowserFile, getBrowserState, putBrowserFile, putBrowserLocal } from "./browser-state.ts";
-import { getGamma, getHabits, getJournal, getPlans, writeHabits, getQuranProgress, writeJournal, writePlans, writeQuranProgress } from "./private-data.ts";
+import { getGamma, getHabits, getJournal, getPlans, writeHabits, getQuranProgress, writePlans, writeQuranProgress, upsertJournalEntry, setJournalDeleted, importJournal, saveJournalImage, readJournalImage } from "./private-data.ts";
 import { ACTIVITY_FILES, getActivity, refreshActivity } from "./activity.ts";
 import { launchApp } from "./launch.ts";
+import { listJournalSeries, publishJournalEntry, unpublishJournalEntry, updateJournalPublication, type Loc3, type PublishInput } from "./journal-publish.ts";
 import { createMindFolder, getMindPalace, removeMindFolder, removeMindNote, saveMindNote } from "./mind-palace.ts";
-import { addEntry, addTimelineEntry, deleteTimelineEntry, updateTimelineEntry, readReadingNotes, writeReadingNotes, writeTimeline } from "./public-content.ts";
+import { addEntry, addTimelineEntry, addTimelineEntries, deleteTimelineEntry, updateTimelineEntry, readReadingNotes, writeReadingNotes, writeTimeline } from "./public-content.ts";
 
 // API admin. Hanya terpasang di `vite dev` (apply: "serve"):
 // tidak ada di hasil build maupun `vite preview`, jadi tidak pernah online.
@@ -55,10 +55,11 @@ function cleanTimeline(input: unknown): TimelineYear[] {
             const entry = e as Partial<Record<string, unknown>>;
             return {
               title: cleanLocalized(entry?.title, 200),
-              description: cleanLocalized(entry?.description, 2000),
+              description: cleanLocalized(entry?.description, 4000),
               ...(typeof entry?.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(entry.date) ? { date: entry.date } : {}),
               kind: cleanKind(entry?.kind),
               level: levelOf(entry?.level, entry?.kind).id,
+              ...cleanExtra(entry ?? {}),
             };
           })
           .filter((e) => !isEmpty(e.title) || !isEmpty(e.description)),
@@ -88,13 +89,21 @@ function cleanDate(v: unknown): string | undefined {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(s) || Number.isNaN(Date.parse(s + "T00:00:00Z"))) throw new Error(`Tanggal tidak valid: ${s}`);
   return s;
 }
+/** Kolom Life Plan (opsional): area · fase (0–5) · status. Nilai tak dikenal dibuang (bukan galat). */
+function cleanExtra(i: Partial<Record<string, unknown>>) {
+  const area = AREAS.find((a) => a.id === i.area)?.id;
+  const phase = PHASES.find((p) => p.n === Number(i.phase) && i.phase !== "" && i.phase != null)?.n;
+  const status = STATUSES.find((s) => s.id === i.status)?.id;
+  return { ...(area ? { area } : {}), ...(phase != null ? { phase } : {}), ...(status ? { status } : {}) };
+}
+
 function cleanEntry(i: Record<string, unknown>) {
   const title = cleanLocalized(i.title, 200);
   if (isEmpty(title)) throw new Error("Judul pencapaian wajib diisi.");
   const date = cleanDate(i.date);
   const kind = cleanKind(i.kind);
   const level = levelOf(i.level, kind).id; // belum diisi / tak dikenal → default jenisnya (Lesser / Origin)
-  return { title, description: cleanLocalized(i.description, 2000), ...(date ? { date } : {}), kind, level };
+  return { title, description: cleanLocalized(i.description, 4000), ...(date ? { date } : {}), kind, level, ...cleanExtra(i) };
 }
 
 /** Tambah: tahun = tahun tanggal bila diisi, selain itu tahun yang sedang dipilih. */
@@ -105,6 +114,25 @@ function saveTimelineEntry(raw: unknown): ActionResult {
   const year = validYear(entry.date ? Number(entry.date.slice(0, 4)) : i.year);
   addTimelineEntry(year, entry);
   return { ok: true, message: `Pencapaian tahun ${year} tersimpan. Klik Publish agar tampil online.` };
+}
+
+/** Impor CSV: divalidasi SEMUA dulu (galat di satu baris → tidak ada yang disimpan), lalu ditulis sekaligus. */
+function importTimelineEntries(raw: unknown): ActionResult & { added?: number; skipped?: number } {
+  assertAdmin();
+  const list = (raw as { entries?: unknown } | null)?.entries;
+  if (!Array.isArray(list) || list.length === 0) throw new Error("Tidak ada catatan untuk diimpor.");
+  if (list.length > 2000) throw new Error("Maksimal 2000 catatan per impor.");
+  const items = list.map((x, n) => {
+    try {
+      const i = (x ?? {}) as Record<string, unknown>;
+      const entry = cleanEntry(i);
+      return { year: validYear(entry.date ? Number(entry.date.slice(0, 4)) : i.year), entry };
+    } catch (e) {
+      throw new Error(`Catatan ke-${n + 1}: ${e instanceof Error ? e.message : String(e)}`);
+    }
+  });
+  const { added, skipped } = addTimelineEntries(items);
+  return { ok: true, message: `${added} catatan diimpor, ${skipped} duplikat dilewati.`, added, skipped };
 }
 
 /** Ubah: tanggal di tahun lain → entri pindah tahun. */
@@ -211,33 +239,51 @@ function savePlans(data: unknown): ActionResult {
   return { ok: true, message: "Rencana privat tersimpan (hanya di laptop ini)." };
 }
 
-function saveJournalEntry(raw: unknown): ActionResult & { id?: string } {
+function saveJournalEntry(raw: unknown): ActionResult & { id?: string; updatedAt?: string } {
   assertAdmin();
-  const input = (raw ?? {}) as Partial<Record<keyof JournalEntry, unknown>>;
-  const title = String(input.title ?? "").trim().slice(0, 200);
-  const body = String(input.body ?? "").slice(0, 100_000);
-  let date = String(input.date ?? "").trim();
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
-    date = new Date().toLocaleDateString("sv-SE"); // YYYY-MM-DD, zona waktu lokal
-  }
-  if (!title && !body.trim()) throw new Error("Jurnal masih kosong.");
-
-  const entries = getJournal();
-  const inputId = typeof input.id === "string" ? input.id : undefined;
-  const id = inputId && entries.some((e) => e.id === inputId) ? inputId : randomUUID();
-  const entry: JournalEntry = { id, date, title: title || "Tanpa judul", body };
-  const next = entries.some((e) => e.id === id)
-    ? entries.map((e) => (e.id === id ? entry : e))
-    : [entry, ...entries];
-
-  writeJournal(next);
-  return { ok: true, message: "Jurnal tersimpan.", id };
+  const e = upsertJournalEntry(raw);
+  return { ok: true, message: "Jurnal tersimpan.", id: e.id, updatedAt: e.updatedAt };
 }
 
-function deleteJournalEntry(id: string): ActionResult {
+function deleteJournalEntry(id: string, deleted: boolean): ActionResult {
   assertAdmin();
-  writeJournal(getJournal().filter((e) => e.id !== id));
-  return { ok: true, message: "Jurnal dihapus." };
+  setJournalDeleted(id, deleted);
+  return { ok: true, message: deleted ? "Jurnal dihapus." : "Jurnal dipulihkan." };
+}
+
+// ---------- Publish jurnal ke seri di halaman Journaling (server/journal-publish.ts) ----------
+
+function cleanLoc3(v: unknown, max: number): Loc3 {
+  const o = (v ?? {}) as Record<string, unknown>;
+  const out: Loc3 = {};
+  for (const l of ["id", "en", "ja"] as const) if (typeof o[l] === "string") out[l] = (o[l] as string).slice(0, max);
+  return out;
+}
+
+function cleanPublishInput(raw: unknown): PublishInput {
+  const i = (raw ?? {}) as Record<string, unknown>;
+  const id = String(i.id ?? "");
+  if (!/^[\w-]{1,64}$/.test(id)) throw new Error("Entri tidak valid.");
+  const ns = i.newSeries as Record<string, unknown> | undefined;
+  return {
+    id,
+    series: typeof i.series === "string" ? i.series.slice(0, 200) : undefined,
+    newSeries: ns && typeof ns === "object" ? { en: String(ns.en ?? "").slice(0, 120), id: ns.id ? String(ns.id).slice(0, 120) : undefined, ja: ns.ja ? String(ns.ja).slice(0, 120) : undefined, summary: cleanLoc3(ns.summary, 1000) } : undefined,
+    title: cleanLoc3(i.title, 300),
+    text: cleanLoc3(i.text, 500_000),
+    home: i.home === true,
+  };
+}
+
+function describePublish(r: { slug: string; series: string; counts: Partial<Record<string, number>> }, verb: string) {
+  const c = r.counts;
+  const diff = Object.entries(c).some(([, n]) => n !== c.id);
+  return {
+    ok: true,
+    message: `${verb} di seri "${r.series}". Tampil online setelah tombol Publish di masthead ditekan.${diff ? " Catatan: jumlah blok antarbahasa berbeda, blok yang kurang memakai teks Indonesia." : ""}`,
+    slug: r.slug,
+    series: r.series,
+  };
 }
 
 // Commit + push konten publik (folder content/) ke GitHub.
@@ -334,6 +380,7 @@ async function route(req: IncomingMessage, root: string): Promise<[number, unkno
   if (p === "/habits" && m === "GET") return [200, getHabits()];
   if (p === "/habits" && m === "PUT") return [200, saveHabits(await readJson(req))];
   if (p === "/timeline/entry" && m === "POST") return [200, saveTimelineEntry(await readJson(req))];
+  if (p === "/timeline/entry/import" && m === "POST") return [200, importTimelineEntries(await readJson(req, 8_000_000))];
   if (p === "/timeline/entry/update" && m === "POST") return [200, editTimelineEntry(await readJson(req))];
   if (p === "/timeline/entry/delete" && m === "POST") return [200, removeTimelineEntry(await readJson(req))];
   if (p === "/entry" && m === "POST") return [200, saveEntry(await readJson(req))];
@@ -348,9 +395,27 @@ async function route(req: IncomingMessage, root: string): Promise<[number, unkno
   if (p === "/activity" && m === "GET") return [200, getActivity()];
   if (p === "/quran-progress" && m === "PUT") return [200, saveQuranProgress(await readJson(req))];
   if (p === "/journal" && m === "GET") return [200, getJournal()];
-  if (p === "/journal" && m === "POST") return [200, saveJournalEntry(await readJson(req))];
+  if (p === "/journal" && m === "POST") return [200, saveJournalEntry(await readJson(req, 2_000_000))];
+  if (p === "/journal/import" && m === "POST") {
+    const r = importJournal(((await readJson(req, 50_000_000)) as { entries?: unknown } | null)?.entries);
+    return [200, { ok: true, message: `Diimpor ${r.added} entri, ${r.skipped} dilewati.`, ...r }];
+  }
+  if (p === "/journal/image" && m === "POST") {
+    const b = (await readJson(req, 12_000_000)) as { mime?: string; data?: string } | null;
+    const name = saveJournalImage(String(b?.mime ?? ""), String(b?.data ?? ""));
+    return [200, { ok: true, message: "Gambar tersimpan.", name }];
+  }
+  if (p === "/journal/series" && m === "GET") return [200, listJournalSeries()];
+  if (p === "/journal/publish" && m === "POST") return [200, describePublish(publishJournalEntry(cleanPublishInput(await readJson(req, 2_000_000))), "Dipublish")];
+  if (p === "/journal/publish/update" && m === "POST") return [200, describePublish(updateJournalPublication(cleanPublishInput(await readJson(req, 2_000_000))), "Versi publik diperbarui")];
+  if (p === "/journal/unpublish" && m === "POST") {
+    unpublishJournalEntry(String(((await readJson(req)) as { id?: unknown } | null)?.id ?? ""));
+    return [200, { ok: true, message: "Ditarik dari publik. Hilang dari website setelah tombol Publish ditekan." }];
+  }
   const del = p.match(/^\/journal\/([\w-]{1,64})$/);
-  if (del && m === "DELETE") return [200, deleteJournalEntry(del[1])];
+  if (del && m === "DELETE") return [200, deleteJournalEntry(del[1], true)];
+  const restore = p.match(/^\/journal\/([\w-]{1,64})\/restore$/);
+  if (restore && m === "POST") return [200, deleteJournalEntry(restore[1], false)];
   if (p === "/publish" && m === "POST") return [200, await publish(root)];
   if (p === "/calendar/status" && m === "GET") return [200, calendarStatus()];
   if (p === "/calendar/feed" && m === "GET") {
@@ -383,6 +448,28 @@ async function googleOAuth(req: IncomingMessage, res: ServerResponse): Promise<b
     }
   } catch (e) {
     redirect(`/calendar?google_error=${encodeURIComponent(e instanceof Error ? e.message : String(e))}`);
+  }
+  return true;
+}
+
+// GET /journal/image/<nama> → berkas gambar mentah (untuk <img>), bukan JSON.
+function journalImage(req: IncomingMessage, res: ServerResponse): boolean {
+  const url = new URL(req.url ?? "/", "http://localhost");
+  const m = url.pathname.slice(API_PREFIX.length).match(/^\/journal\/image\/([\w.-]{1,80})$/);
+  if (req.method !== "GET" || !m) return false;
+  try {
+    const img = readJournalImage(m[1]);
+    if (!img) {
+      send(res, 404, { ok: false, message: "Gambar tidak ada." });
+    } else {
+      res.statusCode = 200;
+      res.setHeader("Content-Type", img.mime);
+      res.setHeader("Cache-Control", "private, max-age=3600");
+      res.setHeader("X-Content-Type-Options", "nosniff");
+      res.end(img.data);
+    }
+  } catch {
+    send(res, 404, { ok: false, message: "Gambar tidak ada." });
   }
   return true;
 }
@@ -428,6 +515,7 @@ export function adminApi(): Plugin {
         }
         // Login Google Tasks: navigasi biasa (redirect), bukan JSON.
         if (await googleOAuth(req, res)) return;
+        if (journalImage(req, res)) return;
         try {
           const [status, data] = await route(req, root);
           send(res, status, data);

@@ -657,7 +657,8 @@
               "fr": "Un journal personnel, tenu en privé.",
               "ja": "非公開でつけている個人的な日記。",
               "shk": "A private journal, kept close."
-            }
+            },
+            "to": "/hobbies/journal"
           }
         ],
         "summary": {
@@ -703,6 +704,44 @@
             }
           }
         ]
+      }
+    ]
+  },
+  {
+    "slug": "journal",
+    "title": {
+      "en": "Journaling",
+      "id": "Menulis Jurnal",
+      "fr": "Journal intime",
+      "ja": "日記",
+      "shk": "The keeping of a journal"
+    },
+    "intro": {
+      "en": "A personal journal, kept privately.",
+      "id": "Jurnal pribadi, disimpan untuk diri sendiri.",
+      "fr": "Un journal personnel, tenu en privé.",
+      "ja": "非公開でつけている個人的な日記。",
+      "shk": "A private journal, kept close."
+    },
+    "sections": [
+      {
+        "heading": {
+          "en": "Refracted Light",
+          "id": "Cahaya yang Terbiaskan",
+          "fr": "Lumière réfractée",
+          "ja": "屈折する光",
+          "shk": "Refracted Light"
+        },
+        "summary": {
+          "en": "The world, as I perceive it",
+          "id": "Dunia, sebagaimana aku memandangnya",
+          "fr": "Le monde, tel que je le perçois",
+          "ja": "私の目に映る世界",
+          "shk": "The world, as mine eye perceiveth it"
+        },
+        "layout": "list",
+        "placeholders": 0,
+        "entries": []
       }
     ]
   },

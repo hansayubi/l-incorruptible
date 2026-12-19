@@ -1370,5 +1370,110 @@
         "shk": "The names are now parted into two lesser chapters, Sons and Daughters, each numbered anew and set after the order of the alphabet."
       }
     ]
+  },
+  {
+    "volume": 1,
+    "number": 34,
+    "date": "2026-12-10",
+    "headline": {
+      "en": "Calendar and Countdown Take to the Margins",
+      "id": "Kalender dan Hitung Mundur Pindah ke Margin",
+      "fr": "Calendrier et compte à rebours gagnent les marges",
+      "ja": "カレンダーとカウントダウン、余白へ移る",
+      "shk": "Calendar and Countdown Take to the Margins"
+    },
+    "items": [
+      {
+        "en": "The Timeline calendar now sits on a small sheet of its own in the right margin, in the manner of the papers on the front page, and stays in view while the records are read. On narrower screens it opens from a “Calendar” tab at the edge of the page. The year is now turned with the arrows at the head of that sheet.",
+        "id": "Kalender Lini Masa kini berada di lembar kertas kecil tersendiri di margin kanan, serupa kertas-kertas di halaman depan, dan tetap terlihat selama catatan dibaca. Di layar yang lebih sempit, kalender dibuka dari tab “Kalender” di tepi halaman. Tahun kini digeser dengan panah di kepala lembar tersebut.",
+        "fr": "Le calendrier de la Chronologie occupe désormais sa propre petite feuille dans la marge droite, à la manière des feuillets de la une, et reste visible pendant la lecture des notes. Sur écran plus étroit, il s’ouvre depuis un onglet « Calendrier » au bord de la page. L’année se change désormais avec les flèches en tête de cette feuille.",
+        "ja": "年表のカレンダーは、一面の小紙と同じく右余白の小さな一枚に収まり、記録を読む間も画面に残るようになった。狭い画面では、ページ端の「カレンダー」の見出しから開く。年の切り替えは、その一枚の上部の矢印で行う。",
+        "shk": "The calendar of the Chronicle now resteth upon a small sheet of its own in the right margin, after the manner of the papers upon the front page, and abideth in sight whilst the records are read. Upon narrower screens it openeth from a “Calendar” tab at the page’s edge. The year is now turned by the arrows at the head of that sheet."
+      },
+      {
+        "en": "The countdown takes the opposite margin: a matching sheet on the left keeps the time remaining in view, and on narrower screens opens from a “Countdown” tab.",
+        "id": "Hitung mundur menempati margin seberangnya: lembar serupa di sebelah kiri menjaga sisa waktu tetap terlihat, dan di layar yang lebih sempit dibuka dari tab “Hitung Mundur”.",
+        "fr": "Le compte à rebours occupe la marge opposée : une feuille assortie, à gauche, garde le temps restant en vue et, sur écran plus étroit, s’ouvre depuis un onglet « Compte à rebours ».",
+        "ja": "カウントダウンは反対側の余白に移った。左側の揃いの一枚が残り時間を常に示し、狭い画面では「カウントダウン」の見出しから開く。",
+        "shk": "The countdown taketh the margin opposite: a matching sheet upon the left keepeth the time remaining in sight, and upon narrower screens openeth from a “Countdown” tab."
+      },
+      {
+        "en": "Choosing a month in the calendar now briefly highlights that month among the records.",
+        "id": "Memilih bulan di kalender kini menyorot sejenak bulan tersebut di antara catatan.",
+        "fr": "Choisir un mois dans le calendrier met désormais brièvement ce mois en évidence parmi les notes.",
+        "ja": "カレンダーで月を選ぶと、記録の中のその月が一瞬強調されるようになった。",
+        "shk": "To choose a month in the calendar doth now briefly light that month among the records."
+      },
+      {
+        "en": "The keys to the line of years and to the calendar are gathered into a single folding panel, “How to read”.",
+        "id": "Keterangan simbol garis tahun dan kalender kini dihimpun dalam satu panel lipat, “Cara membaca”.",
+        "fr": "Les légendes de la ligne des années et du calendrier sont réunies dans un seul panneau repliable, « Comment lire ».",
+        "ja": "年の線とカレンダーの凡例は、折りたためる一つの欄「読み方」にまとめた。",
+        "shk": "The keys unto the line of years and unto the calendar are gathered in one folding panel, “How it may be read”."
+      },
+      {
+        "en": "A year with nothing recorded now shows a single line and leads to the nearest recorded years. Sections that cannot apply are set aside: plans for years gone by, and lived events for years still to come.",
+        "id": "Tahun tanpa catatan kini cukup menampilkan satu baris keterangan dan menautkan ke tahun bercatatan terdekat. Bagian yang tidak relevan disisihkan, yakni rencana untuk tahun yang telah lewat dan peristiwa yang dijalani untuk tahun yang belum tiba.",
+        "fr": "Une année sans notes n’affiche plus qu’une ligne et renvoie aux années consignées les plus proches. Les sections sans objet sont écartées : les projets des années passées et les événements vécus des années à venir.",
+        "ja": "記録のない年は一行の説明だけを示し、最も近い記録のある年へ導くようになった。過ぎた年の計画、まだ来ない年の出来事といった、当てはまらない欄は省く。",
+        "shk": "A year wherein naught is recorded now showeth but one line, and leadeth unto the nearest recorded years. Such parts as cannot apply are set aside: plans for years gone by, and things lived for years yet to come."
+      },
+      {
+        "en": "The labels for each kind and level of record now sit squarely in the middle of their frames.",
+        "id": "Label jenis dan level catatan kini tepat berada di tengah bingkainya.",
+        "fr": "Les étiquettes de genre et de niveau des notes sont désormais exactement centrées dans leur cadre.",
+        "ja": "記録の種類とレベルの札は、枠のちょうど中央に収まるようになった。",
+        "shk": "The labels for each kind and level of record now sit squarely in the midst of their frames."
+      },
+      {
+        "en": "On the line of years, the dot nearest the pointer now leaps up and grows, lifting the line into a gentle arch with it, its neighbours swelling a little beside it, while the rest of the line makes room — in place of the former magnifying effect.",
+        "id": "Pada garis tahun, titik yang paling dekat dengan kursor kini melompat ke atas dan membesar sambil mengangkat garis menjadi lengkungan halus, diikuti tetangganya yang sedikit membesar, sementara titik lainnya bergeser memberi ruang. Efek ini menggantikan efek kaca pembesar sebelumnya.",
+        "fr": "Sur la ligne des années, le point le plus proche du curseur bondit désormais et grandit, soulevant la ligne en une douce arche, ses voisins s’élargissant un peu à ses côtés, tandis que le reste de la ligne lui fait place ; cet effet remplace l’ancienne loupe.",
+        "ja": "年の線では、カーソルに最も近い点が跳ね上がって大きくなり、線もなだらかな弧を描いて持ち上がる。両隣もわずかに膨らみ、残りの点は場所を譲るようになった。従来の拡大鏡の効果に代わるものである。",
+        "shk": "Upon the line of years, the dot nearest the pointer now leapeth up and groweth, raising the line with it in a gentle arch, its neighbours swelling somewhat beside it, whilst the rest of the line maketh room — in place of the magnifying glass of old."
+      },
+      {
+        "en": "The Timeline is filled anew from the life plan: some 350 records from 2002 to 2067, lived and intended alike, readable in all five languages.",
+        "id": "Lini Masa diisi ulang dari rencana hidup: sekitar 350 catatan dari tahun 2002 hingga 2067, baik yang telah dijalani maupun yang direncanakan, dan dapat dibaca dalam kelima bahasa.",
+        "fr": "La frise est entièrement remplie à partir du plan de vie : quelque 350 entrées de 2002 à 2067, vécues comme projetées, lisibles dans les cinq langues.",
+        "ja": "タイムラインを人生計画にもとづいて全面的に記し直した。2002年から2067年まで、歩んだ道と志す道を合わせて約350件であり、五つの言語すべてで読める。",
+        "shk": "The Timeline is filled anew from the plan of life: some three hundred and fifty records from 2002 unto 2067, things lived and things intended alike, to be read in all five tongues."
+      },
+      {
+        "en": "New rules of rank: Canon Events now count nine levels (among them Acquainted Fate, Intertwined Fate, Parting and Inevitable); Volitional Events take a scale of their own, from Lesser Will up to Crossroads of Fate, which Planning may also bear.",
+        "id": "Aturan level baru: Peristiwa Niscaya kini memiliki sembilan level (antara lain Takdir Perkenalan, Takdir Bertaut, Perpisahan, dan Keniscayaan); Peristiwa Pilihan memiliki skala sendiri, dari Kehendak Awal hingga Persimpangan Takdir, yang juga dapat dipakai Perencanaan.",
+        "fr": "Nouvelles règles de rang : les Événements inéluctables comptent désormais neuf niveaux (dont Destin croisé, Destin entrelacé, Séparation et Inéluctable) ; les Événements choisis ont leur propre échelle, de Volonté modeste à Carrefour du destin, que la Planification peut aussi porter.",
+        "ja": "レベルの規則を改めた。「宿命の出来事」は九段階となり（「知り合う縁」「結ばれた縁」「別離」「不可避」など）、「選択の出来事」は「ささやかな決断」から「運命の岐路」までの独自の尺度をもつ。「運命の岐路」は計画にも用いる。",
+        "shk": "New rules of rank: Events Fore-ordained now number nine degrees (Acquainted Fate, Intertwined Fate, Parting and Inevitable among them); Volitional Events bear a scale of their own, from Lesser Will unto Crossroads of Fate, which Planning too may bear."
+      },
+      {
+        "en": "Each record now shows the age at which it fell and its area of life, with its status where it differs; the record’s own sheet also names its phase.",
+        "id": "Setiap catatan kini menampilkan usia saat itu dan bidang kehidupannya, beserta statusnya bila berbeda; lembar catatan juga menyebutkan fasenya.",
+        "fr": "Chaque entrée indique désormais l’âge auquel elle survint et son domaine de vie, ainsi que son statut lorsqu’il diffère ; la fiche de l’entrée en précise aussi la phase.",
+        "ja": "各記録に、その時の年齢と人生の領域を示し、通常と異なる場合は状態も添える。記録の詳細には段階も記す。",
+        "shk": "Each record now showeth the age at which it fell and its sphere of life, with its estate where that differeth; the record’s own sheet nameth its phase besides."
+      },
+      {
+        "en": "Beneath the chosen year stand the phase or phases of life it belongs to — from Origins to Legacy — with their span of years and their chief focus. “How to read” now also sets out each kind of record, the phases, and a note on the estimated dates of Ramadan and the two Eids.",
+        "id": "Di bawah tahun terpilih kini tercantum fase hidup tahun itu — dari Asal hingga Legacy — beserta rentang tahun dan fokus utamanya. Panel “Cara membaca” juga memuat definisi tiap jenis catatan, daftar fase, serta catatan tentang perkiraan tanggal Ramadan dan kedua hari raya.",
+        "fr": "Sous l’année choisie figurent la ou les phases de vie auxquelles elle appartient — des Origines à l’Héritage — avec leurs années et leurs priorités. « Comment lire » présente aussi chaque type d’entrée, les phases et une note sur les dates estimées du ramadan et des deux Aïd.",
+        "ja": "選んだ年の下に、その年が属する人生の段階（「起源」から「遺産」まで）を、年の範囲と重点とともに示す。「読み方」には各記録の種類の定義、段階の一覧、ラマダンと二つの祭日の日付が推定である旨の注記も加えた。",
+        "shk": "Beneath the chosen year stand the phase or phases of life whereto it belongeth — from Origins unto Legacy — with their span of years and chief concern. “How it may be read” now setteth forth each kind of record, the phases, and a note upon the reckoned days of Ramadan and the two Eids."
+      },
+      {
+        "en": "The Writing page now carries a navigation panel on a sheet of its own in the left margin: an overview, a button for each section of the page (the Writing Desk and the Inquiry Desk), and a list of the other leisure pages. The button for the section being read is marked as the page is scrolled. Beneath the heading of every leisure page there is now a row of buttons to all the leisure pages, and the journal has been given a page of its own, Journaling, whose pages remain private.",
+        "id": "Halaman Writing kini memiliki panel navigasi pada kertas tersendiri di margin kiri: ikhtisar, satu tombol untuk tiap bagian halaman (Meja Tulis dan Meja Riset), serta daftar halaman senggang lainnya. Tombol bagian yang sedang dibaca ditandai saat halaman digulir. Di bawah judul setiap halaman senggang kini ada deretan tombol ke seluruh halaman senggang, dan jurnal mendapat halaman tersendiri, Menulis Jurnal, yang isinya tetap pribadi.",
+        "fr": "La page Écriture s’orne désormais d’un panneau de navigation sur une feuille à part, dans la marge gauche : un aperçu, un bouton pour chaque section (le Bureau et le Bureau des Enquêtes) et la liste des autres pages de loisirs ; le bouton de la section lue est signalé au fil du défilement. Sous le titre de chaque page de loisirs figure en outre une rangée de boutons vers toutes ces pages, et le journal a désormais sa propre page, Journal intime, dont les feuillets demeurent privés.",
+        "ja": "「執筆」のページの左の余白に、独立した紙面として案内パネルを設けた。概要、各項目（机の上・調査デスク）へのボタン、ほかの余暇のページの一覧から成り、読み進めるにつれ、いま読んでいる項目のボタンが印される。各余暇ページの見出しの下には、すべての余暇ページへのボタンの列を加え、日記には独立したページ「日記」を設けた。その中身は引き続き非公開である。",
+        "shk": "The page of Writing now beareth a guiding panel upon a sheet of its own in the left margin: an overview, a button for each part (the Writing Desk and the Desk of Inquiry), and a roll of the other pages of leisure; the button of the part thou readest is marked as thou scrollest. Beneath the heading of every page of leisure standeth a row of buttons unto them all, and the journal hath a page of its own, The keeping of a journal, whose leaves remain private."
+      },
+      {
+        "en": "The Journaling page now keeps its writings in series: each series has its own heading, and the pieces the author sees fit to publish are listed beneath it, each with its date. Article pages now also set quotations, dividers and pictures.",
+        "id": "Halaman Journaling kini menyimpan tulisannya dalam seri: tiap seri memiliki judul sendiri, dan tulisan yang berkenan diterbitkan penulis dicantumkan di bawahnya beserta tanggalnya. Halaman artikel kini juga memuat kutipan, pemisah, dan gambar.",
+        "fr": "La page Journal range désormais ses écrits par séries : chacune a son titre, et les textes que l’auteur juge bon de publier y sont listés, datés. Les pages d’article accueillent aussi citations, filets séparateurs et illustrations.",
+        "ja": "「日記」のページは、文章をシリーズごとに収めるようになった。各シリーズに見出しを置き、筆者が公開に値すると見た文章を、日付とともにその下に並べる。記事のページも、引用・区切り線・画像を組めるようになった。",
+        "shk": "The page of the journal now keepeth its writings in series: each series hath its own heading, and such pieces as the author deemeth fit for publication are listed beneath, each with its date. The pages of articles now bear quotations, dividers and pictures withal."
+      }
+    ]
   }
 ]
