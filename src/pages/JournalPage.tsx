@@ -5,9 +5,15 @@ import { usePageTitle } from "@/lib/meta";
 import type { JournalEntry } from "@/lib/types";
 import { SaveQueue, type Draft, type SaveStatus } from "@/components/journal/save-queue";
 import JournalList from "@/components/journal/JournalList";
+import JournalNav from "@/components/journal/JournalNav";
+import { useJournalFilter } from "@/components/journal/journal-filter";
 import { Link } from "@/components/SiteLink";
+import { useNavigate } from "react-router";
 import Screen from "@/components/journal/Screen";
 import DatePicker from "@/components/journal/DatePicker";
+import { hardReload } from "@/lib/page-boot";
+import TranslationPanel from "@/components/journal/TranslationPanel";
+import { langText, type TrLang } from "@/components/journal/tr-langs";
 import { useDarkTheme } from "@/components/journal/screen-theme";
 import PublishDialog from "@/components/journal/PublishDialog";
 import { exportJson, exportMarkdown, isBlank, longDate, todayKey, wordCount } from "@/components/journal/journal-utils";
@@ -54,6 +60,11 @@ export default function JournalPage() {
   const [dark, toggleDark] = useDarkTheme();
   const [toast, setToast] = useState<{ text: string; undo?: () => void } | null>(CARRIED_TOAST ? { text: CARRIED_TOAST } : null);
   const [metaOpen, setMetaOpen] = useState(false);
+  const [trOpen, setTrOpen] = useState(false);
+  const [filter, patchFilter, clearFilter] = useJournalFilter();
+  const navigate = useNavigate();
+  const [lang, setLang] = useState<TrLang>("id"); // bahasa yang sedang ditulis di editor utama
+  const langRef = useRef<TrLang>("id");
   const [publishFor, setPublishFor] = useState<JournalEntry | null>(null);
   const [tagInput, setTagInput] = useState("");
   const importRef = useRef<HTMLInputElement>(null);
@@ -96,8 +107,10 @@ export default function JournalPage() {
       });
       setEntries(list);
       if (openToday) {
-        const first = list.find((e) => !e.deletedAt);
-        setCur(first && first.date === todayKey() ? first : blankEntry());
+        // "Tulis Jurnal" selalu membuka halaman KOSONG; hanya muat ulang (alamat memuat ?id=) yang kembali ke tulisan yang sedang dibuka.
+        const wanted = new URLSearchParams(window.location.search).get("id");
+        const hit = wanted ? list.find((e) => e.id === wanted && !e.deletedAt) : undefined;
+        setCur(hit ?? blankEntry());
       }
     } catch {
       setLoadError(true);
@@ -107,6 +120,14 @@ export default function JournalPage() {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- muat data awal sekali saat halaman dibuka
     void load(true);
   }, [load]);
+
+  // alamat memuat ?id=<tulisan> selama tulisan itu sudah tersimpan → muat ulang (mis. setelah publish) kembali ke tulisan yang sama
+  useEffect(() => {
+    if (!entries) return;
+    const saved = entries.some((e) => e.id === cur.id && !e.deletedAt && !isBlank(e));
+    const url = saved ? `${window.location.pathname}?id=${encodeURIComponent(cur.id)}` : window.location.pathname;
+    if (window.location.pathname + window.location.search !== url) window.history.replaceState(window.history.state, "", url);
+  }, [entries, cur.id]);
 
   // ---- navigasi meredup saat mengetik, muncul lagi saat mouse bergerak / layar disentuh ----
   useEffect(() => {
@@ -186,11 +207,29 @@ export default function JournalPage() {
         const l = list ?? [];
         return l.some((e) => e.id === next.id) ? l.map((e) => (e.id === next.id ? { ...e, ...next } : e)) : [next, ...l];
       });
-      queue.set(next.id, { date: next.date, title: next.title, body: next.body, mood: next.mood, tags: next.tags });
+      queue.set(next.id, { date: next.date, title: next.title, body: next.body, mood: next.mood, tags: next.tags, done: next.done === true, drafts: next.drafts ?? {} });
     }
   }, []);
 
-  const onBody = useCallback((body: string) => change({ body }), [change]);
+  /** Ubah judul/isi pada bahasa yang aktif: Indonesia = kolom entri, bahasa lain = `drafts`. */
+  const writeLang = useCallback(
+    (patch: { title?: string; text?: string }) => {
+      const l = langRef.current;
+      if (l === "id") {
+        change({ ...(patch.title !== undefined ? { title: patch.title } : {}), ...(patch.text !== undefined ? { body: patch.text } : {}) });
+        return;
+      }
+      const d = curRef.current.drafts ?? {};
+      change({ drafts: { ...d, [l]: { title: d[l]?.title ?? "", text: d[l]?.text ?? "", ...patch } } });
+    },
+    [change],
+  );
+  const onBody = useCallback((text: string) => writeLang({ text }), [writeLang]);
+  const switchLang = (l: TrLang) => {
+    langRef.current = l;
+    setLang(l);
+  };
+  const shown = langText(cur, lang);
 
   const openEntry = useCallback(
     (id: string) => {
@@ -278,7 +317,7 @@ export default function JournalPage() {
   const reloadSoon = async (message: string) => {
     await queue.flush();
     sessionStorage.setItem(TOAST_KEY, message);
-    setTimeout(() => window.location.reload(), 1400);
+    hardReload(700); // layar loading menutup dulu, lalu muat ulang (tanpa kedip)
   };
   const afterPublish = async (message: string, reload: boolean) => {
     setPublishFor(null);
@@ -370,6 +409,7 @@ export default function JournalPage() {
             )}
           </div>
           <div className="jr-bar-right">
+            <TranslationPanel entry={cur} lang={lang} onLang={switchLang} open={trOpen} onToggle={setTrOpen} />
             <button type="button" className="jr-publish" onClick={() => void openPublish()}>
               {cur.published ? "Perbarui" : "Publikasikan"}
             </button>
@@ -398,6 +438,11 @@ export default function JournalPage() {
                   </button>
                   {cur.published && (
                     <button role="menuitem" type="button" onClick={() => void unpublish()}>Tarik dari publik</button>
+                  )}
+                  {!cur.published && (
+                    <button role="menuitem" type="button" onClick={() => { change({ done: !cur.done }); setMenuOpen(false); notify(cur.done ? "Dikembalikan ke draf." : "Ditandai selesai."); }}>
+                      {cur.done ? "Kembalikan ke draf" : "Tandai selesai"}
+                    </button>
                   )}
                   <button role="menuitem" type="button" onClick={() => void doExport("md")}>Ekspor Markdown</button>
                   <button role="menuitem" type="button" onClick={() => void doExport("json")}>Ekspor JSON</button>
@@ -435,6 +480,16 @@ export default function JournalPage() {
         onRestore={(id) => void restore(id, false)}
         onClose={() => setListOpen(false)}
         open={listOpen}
+        filter={filter}
+        onFilter={patchFilter}
+        onClear={clearFilter}
+      />
+      <JournalNav
+        entries={entries}
+        filter={filter}
+        onFilter={patchFilter}
+        onClear={clearFilter}
+        onGo={(path) => void queue.flush().then(() => navigate(path))}
       />
 
       <article className="jr-col">
@@ -454,21 +509,22 @@ export default function JournalPage() {
         </div>
         <input
           type="text"
-          value={cur.title}
-          onChange={(e) => change({ title: e.target.value })}
+          value={shown.title}
+          lang={lang === "id" ? undefined : lang}
+          onChange={(e) => writeLang({ title: e.target.value })}
           onKeyDown={(e) => {
             if (e.key === "Enter") {
               e.preventDefault();
               document.querySelector<HTMLElement>(".jr-prose")?.focus();
             }
           }}
-          placeholder="Judul (boleh dikosongin)"
+          placeholder={lang === "id" ? "Judul (boleh dikosongin)" : lang === "en" ? "Title (English)" : "タイトル（日本語）"}
           aria-label="Judul"
           className="jr-title"
           maxLength={200}
         />
         <Suspense fallback={<p className="jr-muted">Menyiapkan halaman tulis…</p>}>
-          <JournalEditor key={cur.id} initialBody={cur.body} onBody={onBody} onNotice={notify} />
+          <JournalEditor key={`${cur.id}-${lang}`} initialBody={shown.text} onBody={onBody} onNotice={notify} />
         </Suspense>
 
         <div className="jr-meta">

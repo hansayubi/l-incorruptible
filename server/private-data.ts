@@ -59,6 +59,18 @@ const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const ISO_RE = /^\d{4}-\d{2}-\d{2}T[\d:.]+Z$/;
 
 /** Bersihkan satu entri dari masukan tak tepercaya. `base` = entri lama (mempertahankan createdAt). */
+function cleanDrafts(raw: unknown): JournalEntry["drafts"] {
+  if (!raw || typeof raw !== "object") return undefined;
+  const out: NonNullable<JournalEntry["drafts"]> = {};
+  for (const l of ["en", "ja"] as const) {
+    const d = (raw as Record<string, unknown>)[l] as { title?: unknown; text?: unknown } | undefined;
+    const title = String(d?.title ?? "").trim().slice(0, 200);
+    const text = String(d?.text ?? "").slice(0, JOURNAL_BODY_MAX);
+    if (title || text.trim()) out[l] = { title, text };
+  }
+  return Object.keys(out).length ? out : undefined;
+}
+
 function cleanJournalEntry(raw: unknown, base?: JournalEntry): JournalEntry {
   const i = (raw ?? {}) as Record<string, unknown>;
   const now = new Date().toISOString();
@@ -75,8 +87,12 @@ function cleanJournalEntry(raw: unknown, base?: JournalEntry): JournalEntry {
     createdAt: base?.createdAt ?? (typeof i.createdAt === "string" && ISO_RE.test(i.createdAt) ? i.createdAt : now),
     updatedAt: now,
   };
+  const done = "done" in i ? i.done === true : base?.done; // tak dikirim → pertahankan
+  if (done) entry.done = true;
   if (mood) entry.mood = mood;
   if (tags && tags.length) entry.tags = tags;
+  const drafts = "drafts" in i ? cleanDrafts(i.drafts) : base?.drafts; // tak dikirim → pertahankan yang lama
+  if (drafts) entry.drafts = drafts;
   if (base?.deletedAt) entry.deletedAt = base.deletedAt;
   if (base?.published) entry.published = base.published; // hanya server yang mengisi (lihat setJournalPublished)
   return entry;

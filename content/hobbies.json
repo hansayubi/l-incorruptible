@@ -622,9 +622,11 @@
           "shk": "Upon the Writing Desk"
         },
         "layout": "list",
+        "feed": true,
         "entries": [
           {
             "title": "Ascendant",
+            "href": "https://ascendant-project.github.io/ascendant-landing/",
             "note": {
               "en": "Novel",
               "id": "Novel",
@@ -685,6 +687,7 @@
           "shk": "Whensoever a marvel or a question goeth unexplained, here is it searched out. Each report setteth forth the question, the sources consulted, and what was found."
         },
         "layout": "list",
+        "feed": true,
         "expandable": true,
         "entries": [
           {
@@ -740,8 +743,30 @@
           "shk": "The world, as mine eye perceiveth it"
         },
         "layout": "list",
+        "feed": true,
         "placeholders": 0,
-        "entries": []
+        "entries": [
+          {
+            "title": {
+              "id": "Gus dur, perusak makna keyakinan? Dan Kata Mama, Gus Dur Salah?",
+              "en": "Gus Dur: A Destroyer of the Meaning of Faith? And Mama Said Gus Dur Was Wrong?",
+              "ja": "グス・ドゥルは信仰の意味を壊す者なのか? そして、ママが言うには、グス・ドゥルは間違っている?"
+            },
+            "note": {
+              "id": "19 Desember 2026",
+              "en": "19 December 2026",
+              "ja": "2026年12月19日"
+            },
+            "to": "/articles/gus-dur-perusak-makna-keyakinan-dan-kata-mama-gus-dur-salah",
+            "read": "/articles/gus-dur-perusak-makna-keyakinan-dan-kata-mama-gus-dur-salah",
+            "body": {
+              "id": "Jadi ada sesuatu yang bikin gue sadar, kalau gak semua hal yang gue pelajari lewat orang tua gue itu kebenaran. Waktu kecil, gue liat salah satu presiden Indonesia di saluran TV nasional, presiden ke-3 yaitu Abdurahman Wahid sering dengan nama panggilan 'Gus dur'. Gue sendiri…",
+              "en": "Something made me realize that not everything I learned from my parents is the truth. When I was little, I saw one of Indonesia's presidents on national TV: the fourth president, Abdurrahman Wahid, often known by his nickname, \"Gus Dur.\" I've forgotten exactly what I said to…",
+              "ja": "親から学んだことのすべてが真実とは限らない。そう気づかせてくれる出来事があった。 子どもの頃、国営テレビでインドネシアの大統領の一人を見た。第4代大統領のアブドゥルラフマン・ワヒド、「グス・ドゥル」の愛称で呼ばれることの多い人だ。テレビで彼を見たとき、母に何と言ったのかはもう忘れてしまったが、だいたいこんな感じだった。 「ママ、あれ誰?」と、気になって母に聞いた。…"
+            }
+          }
+        ],
+        "expandable": true
       }
     ]
   },

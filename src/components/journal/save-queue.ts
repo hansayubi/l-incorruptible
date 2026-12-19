@@ -1,3 +1,4 @@
+import type { JournalEntry } from "@/lib/types";
 // Antrean simpan otomatis jurnal. Murni TypeScript (tanpa React/DOM) supaya mudah diuji.
 // Aturan keselamatan data:
 //  - Tiap entri punya draf TERBARU sendiri (kunci = id). Pindah entri tidak pernah menimpa draf entri lain.
@@ -5,7 +6,7 @@
 //  - Draf baru dihapus dari antrean HANYA setelah server menjawab ok DAN drafnya tidak berubah selama menyimpan.
 //  - Gagal → draf tetap di antrean, status "error", dicoba lagi otomatis berkala atau lewat retry().
 
-export type Draft = { date: string; title: string; body: string; mood?: string; tags?: string[] };
+export type Draft = { date: string; title: string; body: string; mood?: string; tags?: string[]; done?: boolean; drafts?: JournalEntry["drafts"] };
 export type SaveStatus = "idle" | "pending" | "saving" | "saved" | "error";
 export type SaveFn<D = Draft> = (id: string, draft: D) => Promise<boolean>;
 

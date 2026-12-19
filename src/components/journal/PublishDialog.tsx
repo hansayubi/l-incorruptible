@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { blockCount } from "@/components/journal/tr-langs";
 import { adminApi } from "@/lib/admin-api";
 import { pick } from "@/lib/i18n";
 import { KINDS, defaultLevelFor, levelsFor } from "@/lib/timeline-levels";
@@ -19,7 +20,6 @@ const NEW = "__new__";
 // Jenis yang masuk akal untuk tulisan yang sudah terjadi (Planning = rencana, tidak ditawarkan).
 const TL_KINDS = KINDS.filter((k) => k.id !== "planning");
 // Perkiraan jumlah blok (dipisah baris kosong; daftar & kutipan beruntun = satu blok) — hanya untuk peringatan, server yang menghitung pasti.
-const blockCount = (md: string) => md.split(/\n\s*\n/).filter((x) => x.trim()).length;
 const field = "w-full border border-ink bg-paper px-2 py-1.5 text-base";
 const label = "block text-xs uppercase tracking-[0.14em] text-umber mb-1";
 
@@ -41,8 +41,8 @@ export default function PublishDialog({
   const [nId, setNId] = useState("");
   const [nJa, setNJa] = useState("");
   const [tab, setTab] = useState<Tab>("id");
-  const [title, setTitle] = useState<Record<Tab, string>>({ id: entry.title, en: pub?.tr?.en?.title ?? "", ja: pub?.tr?.ja?.title ?? "" });
-  const [text, setText] = useState<Record<Tab, string>>({ id: entry.body, en: pub?.tr?.en?.text ?? "", ja: pub?.tr?.ja?.text ?? "" });
+  const [title, setTitle] = useState<Record<Tab, string>>({ id: entry.title, en: entry.drafts?.en?.title ?? pub?.tr?.en?.title ?? "", ja: entry.drafts?.ja?.title ?? pub?.tr?.ja?.title ?? "" });
+  const [text, setText] = useState<Record<Tab, string>>({ id: entry.body, en: entry.drafts?.en?.text ?? pub?.tr?.en?.text ?? "", ja: entry.drafts?.ja?.text ?? pub?.tr?.ja?.text ?? "" });
   const [home, setHome] = useState(pub?.home ?? false);
   const [tlOn, setTlOn] = useState(!!pub?.timeline);
   const [tlKind, setTlKind] = useState<string>(pub?.timeline?.kind ?? "volitional");

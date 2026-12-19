@@ -70,6 +70,8 @@ export type Project = {
   title: Localized;
   /** Judul jadi tautan ke halaman lain (mis. "/ayubinata"). */
   to?: string;
+  /** Judul jadi tautan ke situs luar (tab baru), mis. halaman proyek. */
+  href?: string;
   /** Induk/organisasi (opsional), tampil kecil di atas judul: "AYUBI Group ›". */
   org?: Localized;
   /** Keterangan singkat di bawah judul (selalu tampil), mis. "Novel". */
@@ -98,6 +100,8 @@ export type HobbySection = {
   /** list = daftar bernomor; books = rak buku bersampul; gallery = kisi foto; roadmap = tahapan belajar berstatus;
    *  tree = silsilah keluarga (entri dengan id/parent). */
   layout: "list" | "books" | "gallery" | "roadmap" | "tree";
+  /** layout list: tampil sebagai kartu umpan (feed) ala Medium — meta, judul, cuplikan, gambar, label bahasa. Tanpa ini = baris bernomor biasa. */
+  feed?: boolean;
   /** Baris bisa diklik untuk membuka `body`/`points` (kosong → "Rincian menyusul"). Hanya layout list. */
   expandable?: boolean;
   entries: HobbyEntry[];
@@ -237,7 +241,11 @@ export type JournalEntry = {
   updatedAt?: string; // ISO — terakhir diubah (terpisah dari createdAt)
   mood?: string; // opsional
   tags?: string[]; // opsional
+  /** Ditandai SELESAI ditulis (belum tentu terbit). Status tampil: terbit > selesai > draf. */
+  done?: boolean;
   deletedAt?: string; // ISO — hapus lunak (bisa dipulihkan)
+  /** Draf versi bahasa lain (EN/JP) yang diketik di panel kanan editor jurnal; mengisi dialog Publikasikan. */
+  drafts?: Partial<Record<"en" | "ja", { title: string; text: string }>>;
   /** Terisi bila entri ini sudah dipublish ke halaman publik (seri di /hobbies/journal). */
   published?: {
     series: string;

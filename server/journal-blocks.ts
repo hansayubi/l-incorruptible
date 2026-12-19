@@ -37,19 +37,22 @@ export function parseMarkdown(md: string): ParsedBlock[] {
   let i = 0;
   const flushPara = (buf: string[]) => {
     if (!buf.length) return;
-    const raw = buf.join("\n");
-    // gambar di dalam paragraf → blok gambar sendiri; sisa teks tetap paragraf
-    let last = 0;
     const text = (s: string) => {
       const t = stripInline(s);
       if (t) out.push({ t: "p", text: t });
     };
-    for (const m of raw.matchAll(IMG)) {
-      text(raw.slice(last, m.index));
-      out.push({ t: "image", src: m[2], alt: stripInline(m[1]) });
-      last = (m.index ?? 0) + m[0].length;
+    // PEMECAH BARIS KERAS (dua spasi / "\" di akhir baris = Shift+Enter di editor) → tiap bagian jadi paragraf sendiri,
+    // seperti saat terjemahan ditulis sebagai paragraf terpisah (supaya blok sejajar menurut indeks).
+    for (const raw of buf.join("\n").split(/(?: {2,}|\\)\n/)) {
+      // gambar di dalam paragraf → blok gambar sendiri; sisa teks tetap paragraf
+      let last = 0;
+      for (const m of raw.matchAll(IMG)) {
+        text(raw.slice(last, m.index));
+        out.push({ t: "image", src: m[2], alt: stripInline(m[1]) });
+        last = (m.index ?? 0) + m[0].length;
+      }
+      text(raw.slice(last));
     }
-    text(raw.slice(last));
   };
   while (i < lines.length) {
     const line = lines[i];
@@ -115,7 +118,7 @@ const hasText = (v: string | undefined): v is string => !!v && !!v.trim();
 
 /**
  * Gabungkan blok per bahasa menjadi `ArticleBlock[]`. Struktur & jenis blok mengikuti bahasa sumber (`id`);
- * bahasa lain disejajarkan menurut indeks (jenis harus sama, kalau tidak dipakai teks sumber saja).
+ * bahasa lain disejajarkan menurut indeks (jenis harus sama — paragraf/subjudul/kutipan dianggap sejenis — kalau tidak dipakai teks sumber saja).
  * `mapImage` mengubah src privat → src publik (atau null = gambar dibuang).
  */
 export function mergeBlocks(
@@ -141,7 +144,9 @@ export function mergeBlocks(
   const blocks: ArticleBlock[] = [];
   base.forEach((b, idx) => {
     cursorIndex = idx;
-    const sameKind = (x: ParsedBlock | undefined) => (x && x.t === b.t ? x : undefined);
+    // paragraf, subjudul & kutipan saling menerima teksnya (terjemahan sering tak menandai subjudul/kutipan yang sama); daftar & gambar harus sejenis
+    const TEXTY = new Set(["p", "h", "quote"]);
+    const sameKind = (x: ParsedBlock | undefined) => (x && (x.t === b.t || (TEXTY.has(x.t) && TEXTY.has(b.t))) ? x : undefined);
     if (b.t === "p") blocks.push({ p: loc((x) => (sameKind(x) as { text?: string } | undefined)?.text) });
     else if (b.t === "h") blocks.push({ h: loc((x) => (sameKind(x) as { text?: string } | undefined)?.text) });
     else if (b.t === "quote") blocks.push({ quote: loc((x) => (sameKind(x) as { text?: string } | undefined)?.text) });

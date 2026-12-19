@@ -84,6 +84,17 @@ function Groups({ groups }: { groups: ProjectGroup[] }) {
                             <L v={p.title} />
                             <span aria-hidden className="ml-1 text-brass">›</span>
                           </Link>
+                        ) : p.href ? (
+                          <a
+                            href={p.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="underline decoration-brass/40 decoration-1 underline-offset-4 hover:text-brass hover:decoration-brass"
+                          >
+                            <L v={p.title} />
+                            <span aria-hidden className="ml-1 text-brass">↗</span>
+                          </a>
                         ) : (
                           <L v={p.title} />
                         )}

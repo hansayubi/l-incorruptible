@@ -6825,5 +6825,210 @@
         ]
       }
     ]
+  },
+  {
+    "slug": "gus-dur-perusak-makna-keyakinan-dan-kata-mama-gus-dur-salah",
+    "kind": "own",
+    "sourceLang": "id",
+    "translatedNote": {
+      "id": "Ditulis penulis dalam bahasa Indonesia; versi bahasa lain adalah terjemahan penulis sendiri. Bila ada perbedaan, teks bahasa Indonesia yang berlaku.",
+      "en": "Written by the author in Indonesian; other versions are the author’s own translations. Where they differ, the Indonesian text prevails.",
+      "fr": "Écrit par l’auteur en indonésien ; les autres versions sont des traductions de l’auteur. En cas de divergence, le texte indonésien fait foi.",
+      "ja": "著者がインドネシア語で書いた。ほかの言語版は著者自身による翻訳であり、相違がある場合はインドネシア語版を正とする。",
+      "shk": "Writ by the author in Indonesian; the other renderings are the author’s own. Where they differ, the Indonesian text shall prevail."
+    },
+    "kicker": {
+      "en": "Refracted Light",
+      "id": "Cahaya yang Terbiaskan",
+      "fr": "Lumière réfractée",
+      "ja": "屈折する光",
+      "shk": "Refracted Light"
+    },
+    "back": {
+      "to": "/hobbies/journal",
+      "label": {
+        "id": "Kembali ke Journaling",
+        "en": "Back to Journaling",
+        "fr": "Retour au journal",
+        "ja": "日記に戻る",
+        "shk": "Back unto the journal"
+      }
+    },
+    "title": {
+      "id": "Gus dur, perusak makna keyakinan? Dan Kata Mama, Gus Dur Salah?",
+      "en": "Gus Dur: A Destroyer of the Meaning of Faith? And Mama Said Gus Dur Was Wrong?",
+      "ja": "グス・ドゥルは信仰の意味を壊す者なのか? そして、ママが言うには、グス・ドゥルは間違っている?"
+    },
+    "author": "Nurhanif Shiddiq Agustian Ayubinata",
+    "date": "2026-12-19",
+    "summary": {
+      "id": "Jadi ada sesuatu yang bikin gue sadar, kalau gak semua hal yang gue pelajari lewat orang tua gue itu kebenaran. Waktu kecil, gue liat salah satu presiden Indonesia di saluran TV nasional, presiden ke-3 yaitu Abdurahman Wahid sering dengan nama panggilan 'Gus dur'. Gue sendiri…",
+      "en": "Something made me realize that not everything I learned from my parents is the truth. When I was little, I saw one of Indonesia's presidents on national TV: the fourth president, Abdurrahman Wahid, often known by his nickname, \"Gus Dur.\" I've forgotten exactly what I said to…",
+      "ja": "親から学んだことのすべてが真実とは限らない。そう気づかせてくれる出来事があった。 子どもの頃、国営テレビでインドネシアの大統領の一人を見た。第4代大統領のアブドゥルラフマン・ワヒド、「グス・ドゥル」の愛称で呼ばれることの多い人だ。テレビで彼を見たとき、母に何と言ったのかはもう忘れてしまったが、だいたいこんな感じだった。 「ママ、あれ誰?」と、気になって母に聞いた。…"
+    },
+    "category": "journal",
+    "sections": [
+      {
+        "blocks": [
+          {
+            "p": {
+              "id": "Jadi ada sesuatu yang bikin gue sadar, kalau gak semua hal yang gue pelajari lewat orang tua gue itu kebenaran.",
+              "en": "Something made me realize that not everything I learned from my parents is the truth.",
+              "ja": "親から学んだことのすべてが真実とは限らない。そう気づかせてくれる出来事があった。"
+            }
+          },
+          {
+            "p": {
+              "id": "Waktu kecil, gue liat salah satu presiden Indonesia di saluran TV nasional, presiden ke-3 yaitu Abdurahman Wahid sering dengan nama panggilan 'Gus dur'. Gue sendiri lupa apa yang gue bilang ke mama gue waktu gue lihat Gus dur di TV itu, tapi kurang lebih kayak gini.",
+              "en": "When I was little, I saw one of Indonesia's presidents on national TV: the fourth president, Abdurrahman Wahid, often known by his nickname, \"Gus Dur.\" I've forgotten exactly what I said to my mom when I saw him, but it went more or less like this.",
+              "ja": "子どもの頃、国営テレビでインドネシアの大統領の一人を見た。第4代大統領のアブドゥルラフマン・ワヒド、「グス・ドゥル」の愛称で呼ばれることの多い人だ。テレビで彼を見たとき、母に何と言ったのかはもう忘れてしまったが、だいたいこんな感じだった。"
+            }
+          },
+          {
+            "p": {
+              "id": "\"Mah itu siapa?\" Tanya gue penasaran ke mama.",
+              "en": "\"Mom, who's that?\" I asked, curious.",
+              "ja": "「ママ、あれ誰?」と、気になって母に聞いた。"
+            }
+          },
+          {
+            "p": {
+              "id": "\"Oh itu Gus dur, presiden ke-4 Indonesia, Han.\" Jawab dia. \"Tapi dia bukan orang yang baik, dia menyebut kalau semua agama itu benar, padahal dia Islam. Harusnya dia tau kalau gak semua agama itu benar, tapi setiap agama itu mengajarkan yang benar.\" Lanjutnya dengan nada kecewa.",
+              "en": "\"Oh, that's Gus Dur, Indonesia's fourth president, Han,\" she answered. \"But he's not a good person. He says all religions are true, even though he's Muslim. He should know that not all religions are true, but every religion teaches what is right,\" she went on, sounding disappointed.",
+              "ja": "「ああ、あれはグス・ドゥル。インドネシアの第4代大統領よ、ハン」と母は答えた。「でも、いい人じゃないの。イスラム教徒なのに、すべての宗教は正しいなんて言うのよ。すべての宗教が正しいわけじゃない、でもどの宗教も正しいことを教えている。それくらい分かっているはずなのに」と、がっかりした口調で続けた。"
+            }
+          },
+          {
+            "p": {
+              "id": "Gue yang waktu kecil gak ngerti apa-apa ya cuma mengangguk aja, dan ikut percaya kalau apa yang mama gue bilang itu bener, tanpa mempertanyakan dari mana asal keyakinan itu datang sehingga mamah gue bisa ambil kesimpulan kayak gitu.",
+              "en": "I was a kid who didn't understand anything, so I just nodded and believed that what my mom said was right, without questioning where that belief came from or how she had reached that conclusion.",
+              "ja": "何も分からない子どもだった僕は、ただうなずいて、母の言うことは正しいのだと信じた。その考えがどこから来たのか、母がなぜそういう結論に至ったのか、疑問に思うこともなかった。"
+            }
+          },
+          {
+            "p": {
+              "id": "Lalu di suatu hari, di pagi hari. Mama gue itu punya kebiasaan buat ngedengerin ceramah dari seorang penceramah yang akrab di sapa 'Pak Aam', tapi ingatan gue agak buyar disini, waktu itu mama gue dengerin pak Aam atau Aa Gym. Karena dua-duanya sering kali melakukan siaran di jam setelah subuh. Gue denger hal yang sama dari isi ceramahnya, \"Ucapan Gus dur itu salah, gak semua agama itu benar, tapi memang semua agama mengajarkan kebaikan\". Gue yang masih kecil disitu sadar, \"oh ternyata dari sini mama gue dapet kesimpulan itu tuh\". Tapi jujur, dampak dari ucapan mama gue ini kuat banget, hingga sampai sekarang, setelah gue lulus kuliah Oktober 2025 lalu, tapi tepat saat jurnal ini ditulis sudah tahun 2026, berarti selama belasan tahun hidup gue menganggap kalau ucapan Gus dur juga salah.",
+              "en": "Then, one morning, something else happened. My mom had a habit of listening to sermons by a preacher known as \"Pak Aam,\" though my memory is a bit hazy here: it was either Pak Aam or Aa Gym, since both often broadcast in the hour after the dawn prayer. I heard the same thing in the sermon: \"What Gus Dur said is wrong. Not all religions are true, but all religions do teach goodness.\" Young as I was, I realized, \"Oh, so this is where Mom got that conclusion.\" But honestly, the impact of my mom's words was so strong that it has lasted until now. I graduated from university in October 2025, and it's already 2026 as I write this journal, which means that for well over a decade of my life, I also believed that what Gus Dur said was wrong.",
+              "ja": "そして、ある日の朝のこと。母には、「パク・アアム」の名で親しまれている説教師の話を聞く習慣があった。ただ、ここは記憶が少しあいまいで、そのとき聞いていたのはパク・アアムか、アア・ギムのどちらかだ。二人とも、夜明けの礼拝のあとの時間によく放送していたからだ。その説教で、同じ内容を耳にした。「グス・ドゥルの発言は間違っている。すべての宗教が正しいわけではない。ただ、どの宗教も善いことを教えているのは確かだ」。幼いながらに、「ああ、ママのあの結論はここから来ていたのか」と気づいた。でも正直に言うと、母の言葉の影響はとても強く、今まで続いていた。大学を卒業したのが2025年10月、この日記を書いている今はもう2026年。つまり僕は十数年もの間、グス・ドゥルの発言は間違いだと思い続けてきたことになる。"
+            }
+          },
+          {
+            "p": {
+              "id": "Lalu apa trigger-nya? Trigger yang bikin gue paham kalau ucapan Gus dur ini gak sepenuhnya salah.",
+              "en": "So what was the trigger? What made me understand that Gus Dur's words weren't entirely wrong?",
+              "ja": "では、きっかけは何だったのか。グス・ドゥルの発言が完全に間違いとは言えないと気づかせてくれたきっかけは。"
+            }
+          },
+          {
+            "p": {
+              "id": "Awal mulanya, gue lihat sebuah video hasil generasi AI, yang menceritakan tentang Gus dur, bagaimana Gus dur memerangi DPR dan berkata kalau DPR itu harus dibubarkan saja. Lalu, Gusdur yang menghapus Inpres 14/1967 pelarangan hari raya ras Cina di Indonesia. Dari video itu gue teringat dengan sebuah pernyataan, kalau realitas yang ditangkap oleh manusia itu sebenarnya bukan realitas sebenarnya, melainkan seperti tangkapan kejadian yang kemudian ditafsirkan oleh persepsi, kurang lebih begitu kalimatnya, gue lupa juga kalimat aslinya bagaimana.",
+              "en": "It started when I saw an AI-generated video about Gus Dur: how he fought the DPR (Indonesia's parliament) and said it should just be dissolved, and how he scrapped Presidential Instruction No. 14/1967, which banned Chinese holidays in Indonesia. That video reminded me of a statement: the reality humans perceive isn't actually reality itself, but more like a capture of events that is then interpreted by perception. It went something like that; I've forgotten the original wording.",
+              "ja": "始まりは、AIで生成された一本の動画だった。グス・ドゥルが国会(DPR)と闘い、国会など解散すべきだと言ったこと。そして、インドネシアで華人の祝祭を禁じていた大統領訓令1967年第14号を廃止したこと。そんな内容だった。その動画を見て、ある言葉を思い出した。人間が捉えている現実は、実は本当の現実ではなく、切り取られた出来事が知覚によって解釈されたものにすぎない。 だいたいそんな言葉だったが、元の文がどうだったかは忘れてしまった。"
+            }
+          },
+          {
+            "p": {
+              "id": "Gue berpikir setelahnya, apa jangan-jangan sebenarnya ucapan Gusdur ini gak salah, tapi realitas yang ditangkap Gusdur, realitas yang ditangkap oleh pak Aam/Aa Gym, lalu diterima oleh mama gue itu hanya persepsi semata bukan kebenarannya?",
+              "en": "Afterward I thought: what if Gus Dur's words weren't actually wrong? What if the reality Gus Dur perceived, and the reality Pak Aam or Aa Gym perceived and my mom then accepted, were all just perception, not the truth?",
+              "ja": "そのあと、こう考えた。もしかすると、グス・ドゥルの発言は間違いではなかったのではないか。グス・ドゥルが捉えた現実も、パク・アアムかアア・ギムが捉え、母が受け入れた現実も、どれもただの知覚であって、真実ではなかったのではないか。"
+            }
+          },
+          {
+            "p": {
+              "id": "Karena ini, coba deh bayangin ada diposisi Gus dur gimana? Dia terpilih sebagai pemimpin diera dimana rasisme masih melekat kuat di Indonesia, pasca tragedi 1998. Gue bisa memahami, seandaikan kalimat itu benar diucapkan oleh Gus dur, berarti dia saat itu berbicara sebagai seorang pemimpin, yang harus memimpin banyak orang dari agama, ras dan latar belakang yang berbeda, dan dia harus membuat mereka bersatu dalam satu nama. Menurut persepsi gue, ucapan Gusdur itu gak salah kalau melihat dari peran dia sebagai apa. Walau katanya kutipan Gus dur yang populer itu kurang pas, yang tepat adalah 'semua warga negara harus dilindungi, apa pun agamanya'. Berarti substansinya lebih luas jika dibandingkan hanya soal masalah keagamaan saja.",
+              "en": "So try imagining yourself in Gus Dur's position. He was chosen as leader in an era when racism still ran deep in Indonesia, after the tragedy of 1998. If he really did say those words, I can understand it: he was speaking as a leader, someone who had to lead many people of different religions, races, and backgrounds, and unite them under one name. In my perception, what he said wasn't wrong, considering the role he held. That said, the popular Gus Dur quote is apparently not quite accurate, and the correct one is \"all citizens must be protected, whatever their religion.\" That makes its substance broader than religious matters alone.",
+              "ja": "だから、グス・ドゥルの立場を想像してみてほしい。彼が指導者に選ばれたのは、1998年の悲劇のあと、人種差別がまだ根強く残っていた時代だ。もし本当に彼があの言葉を口にしたのだとしても、僕には理解できる。彼は、宗教も人種も背景も異なる大勢の人々を率い、一つの名のもとにまとめなければならない指導者として語っていたのだ。その役割を踏まえれば、彼の発言は間違っていない、というのが僕の捉え方だ。もっとも、広く知られているグス・ドゥルのあの言葉は少し不正確で、正しくは「すべての国民は、どの宗教であっても守られなければならない」だという。だとすれば、その中身は宗教だけの問題よりもずっと広い。"
+            }
+          },
+          {
+            "p": {
+              "id": "Nah hal ini bikin gue lebih sadar juga, kalau setiap orang itu memang wajib untuk cross check fakta dulu sebelum sepenuhnya menerima. Kembali ke dalil kalau manusia itu menangkap realitas sesuai dengan persepsinya, dan informasi yang kita terima itu sering kali bukan informasi mentah, tapi informasi yang sudah diolah dari 'persepsi' si penyedia informasi.",
+              "en": "This also made me more aware that everyone really does have a duty to cross-check the facts before fully accepting something. It comes back to the principle that humans grasp reality according to their perception, and that the information we receive is often not raw, but already processed through the \"perception\" of whoever provides it.",
+              "ja": "このことで、もう一つ強く感じたことがある。誰もが、何かを全面的に受け入れる前に、まず事実を照らし合わせて確かめるべきだということだ。人間は自分の知覚に従って現実を捉える、という原則に戻ってくる。そして僕たちが受け取る情報は、多くの場合、生の情報ではなく、情報を伝える側の「知覚」によってすでに加工されたものなのだ。"
+            }
+          },
+          {
+            "p": {
+              "id": "Dan yang menarik adalah, gue butuh waktu belasan tahun untuk sadar soal hal ini.",
+              "en": "And the interesting thing is, it took me well over a decade to realize this.",
+              "ja": "そして面白いのは、このことに気づくまでに十数年もかかったということだ。"
+            }
+          },
+          {
+            "hr": true
+          },
+          {
+            "h": {
+              "id": "Cek Fakta:",
+              "en": "Fact Check",
+              "ja": "ファクトチェック"
+            }
+          },
+          {
+            "p": {
+              "id": "(ditambahkan 19 Desember 2026, setelah jurnal selesai ditulis)",
+              "en": "(added December 19, 2026, after the journal was finished)",
+              "ja": "(2026年12月19日、日記を書き終えたあとに追記)"
+            }
+          },
+          {
+            "list": [
+              {
+                "id": "Waktu gue lihat dia di TV. Gus Dur lengser pada 23 Juli 2001. Melihat umur gue, kemungkinan besar yang gue lihat waktu itu sudah mantan presiden, atau recall berita pelengseran dia.",
+                "en": "When I saw him on TV. Gus Dur was removed from office on July 23, 2001. Given my age, the person I saw was most likely already a former president, or it was a news segment looking back on his removal.",
+                "ja": "テレビで彼を見た時期。 グス・ドゥルは2001年7月23日に失脚した。僕の年齢を考えると、あのとき見たのはすでに元大統領だったか、失脚を振り返るニュースだった可能性が高い。"
+              },
+              {
+                "id": "Aturan soal Imlek. Yang dicabut itu Inpres No. 14 Tahun 1967, lewat Keppres No. 6 Tahun 2000. Inpres itu membatasi perayaan Tionghoa di ruang publik, jadi harus dirayakan tertutup di lingkungan keluarga. Imlek jadi libur fakultatif di era Gus Dur (2001), lalu ditetapkan sebagai libur nasional oleh Megawati (2002).",
+                "en": "The rule on Chinese New Year. What was revoked was Presidential Instruction No. 14 of 1967, through Presidential Decree No. 6 of 2000. The instruction restricted Chinese celebrations in public, so they had to be held privately within the family. Chinese New Year became an optional holiday under Gus Dur (2001), and was then made a national holiday by Megawati (2002).",
+                "ja": "旧正月に関する規則。 廃止されたのは大統領訓令1967年第14号で、大統領決定2000年第6号によるものだった。この訓令は公の場での華人の祝祭を制限しており、家庭内で非公開で祝わなければならなかった。旧正月はグス・ドゥル時代の2001年に任意の休日となり、2002年にメガワティ大統領が国民の祝日に定めた。"
+              },
+              {
+                "id": "Gus Dur dan DPR. Dia nggak cuma bilang DPR harus dibubarkan. Pada 23 Juli 2001 dia mengeluarkan dekrit yang membekukan MPR/DPR. Fatwa MA menyatakan dekrit itu bertentangan dengan hukum, MPR menolaknya, dan dia diberhentikan di hari yang sama. Sah atau tidaknya pemberhentian itu masih diperdebatkan.",
+                "en": "Gus Dur and the DPR. He didn't just say the DPR should be dissolved. On July 23, 2001, he issued a decree freezing the MPR (People's Consultative Assembly) and the DPR. A Supreme Court opinion stated that the decree was against the law, the MPR rejected it, and he was dismissed the same day. Whether that dismissal was legitimate is still debated.",
+                "ja": "グス・ドゥルと国会。 彼は国会を解散すべきだと言っただけではない。2001年7月23日、国民協議会(MPR)と国会(DPR)を凍結する布告を出した。最高裁の意見書はこの布告を違法とし、国民協議会も拒否、彼は同じ日に罷免された。この罷免が正当だったかどうかは、今も議論が分かれている。"
+              },
+              {
+                "id": "Ucapan \"semua agama benar\". Sumber aslinya belum ketemu, jadi belum bisa dipastikan dia pernah bilang persis begitu. Menurut tulisan di NU Online, pluralisme Gus Dur bukan berarti menyamaratakan kebenaran semua keyakinan. NU dekat dengan Gus Dur, jadi sumber ini nggak sepenuhnya netral.",
+                "en": "The statement \"all religions are true.\" The original source hasn't been found, so it can't be confirmed that he ever said exactly that. According to an article on NU Online, Gus Dur's pluralism did not mean treating all beliefs as equally true. NU (Nahdlatul Ulama) is close to Gus Dur, so this source isn't fully neutral.",
+                "ja": "「すべての宗教は正しい」という発言。 元の出典はまだ見つかっていないため、彼が本当にそのとおりに言ったのかは確認できない。NU Onlineの記事によれば、グス・ドゥルの多元主義は、あらゆる信仰の正しさを同列に扱うという意味ではない。NU(ナフダトゥル・ウラマー)はグス・ドゥルに近い団体なので、この情報源は完全に中立とは言えない。"
+              },
+              {
+                "id": "Kutipan \"semua warga negara harus dilindungi, apa pun agamanya\". Sumber aslinya juga belum ketemu. Untuk sekarang, anggap ini rangkuman gagasannya, bukan kutipan langsung.",
+                "en": "The quote \"all citizens must be protected, whatever their religion.\" The original source hasn't been found either. For now, treat it as a summary of his ideas, not a direct quote.",
+                "ja": "「すべての国民は、どの宗教であっても守られなければならない」という引用。 こちらも元の出典は見つかっていない。今のところ、直接の引用ではなく、彼の考えの要約として扱う。"
+              }
+            ],
+            "ordered": true
+          },
+          {
+            "p": {
+              "id": "Sumber:",
+              "en": "Sources:",
+              "ja": "出典:"
+            }
+          },
+          {
+            "list": [
+              {
+                "id": "Imlek: NU Online, detikEdu",
+                "en": "Chinese New Year: NU Online, detikEdu",
+                "ja": "旧正月:NU Online、detikEdu"
+              },
+              {
+                "id": "Dekrit: Hukumonline, Liputan6",
+                "en": "Decree: Hukumonline, Liputan6",
+                "ja": "布告:Hukumonline、Liputan6"
+              },
+              {
+                "id": "Pluralisme: NU Online",
+                "en": "Pluralism: NU Online",
+                "ja": "多元主義:NU Online"
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 ]

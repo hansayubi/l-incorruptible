@@ -121,6 +121,7 @@ function build(entry: JournalEntry, input: PublishInput, slug: string, hobbies: 
       heading: loc({ en, id: input.newSeries.id, ja: input.newSeries.ja }),
       ...(Object.keys(summary).length ? { summary } : {}),
       layout: "list",
+      feed: true,
       expandable: true,
       placeholders: 0,
       entries: [],

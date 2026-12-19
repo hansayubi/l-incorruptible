@@ -26,6 +26,7 @@ import { isAdmin } from "@/lib/admin";
 import { usePageTitle } from "@/lib/meta";
 import type { Hobby, HobbyEntry, HobbySection } from "@/lib/types";
 import WritingSidebar from "@/components/WritingSidebar";
+import { FeedCards } from "@/components/FeedCards";
 import NotFoundPage from "./NotFoundPage";
 
 // Tombol "+ Tambah" (mode admin saja): di build online bernilai null → kode admin terbuang dari bundle.
@@ -206,6 +207,7 @@ const NO = "w-14 sm:w-28 shrink-0 text-[0.68rem] uppercase tracking-[0.18em] tex
 
 // Entri ber-`group` → sub-bab (h3) per kelompok berurutan, penomoran mulai lagi di tiap sub-bab.
 function ListLayout({ section }: { section: HobbySection }) {
+  if (section.feed && section.entries.length > 0 && !section.entries.some((e) => e.group)) return <FeedCards section={section} />;
   if (!section.entries.some((e) => e.group)) return <ListRows section={section} entries={section.entries} />;
   const groups: { label: HobbyEntry["group"]; entries: HobbyEntry[] }[] = [];
   for (const e of section.entries) {

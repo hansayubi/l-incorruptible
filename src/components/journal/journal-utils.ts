@@ -47,6 +47,10 @@ export function groupByMonth(entries: JournalEntry[]): { label: string; items: J
   return out;
 }
 
+export type JournalStatus = "draft" | "done" | "published";
+/** Status tampil sebuah tulisan: terbit > selesai > draf. */
+export const statusOf = (e: Pick<JournalEntry, "published" | "done">): JournalStatus => (e.published ? "published" : e.done ? "done" : "draft");
+
 /** Entri kosong (tanpa judul & isi) tidak disimpan. */
 export const isBlank = (e: Pick<JournalEntry, "title" | "body">) => !e.title.trim() && !e.body.trim();
 

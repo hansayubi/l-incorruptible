@@ -1524,5 +1524,33 @@
         "shk": "An entry of the Timeline may now point unto the journal leaf whence it was drawn: its scroll showeth a link to read that leaf in full."
       }
     ]
+  },
+  {
+    "volume": 1,
+    "number": 36,
+    "date": "2026-12-19",
+    "headline": {
+      "en": "A Door Opens onto the Novel Ascendant",
+      "id": "Sebuah Pintu Terbuka ke Novel Ascendant",
+      "fr": "Une porte s’ouvre sur le roman Ascendant",
+      "ja": "小説『Ascendant』への扉が開く",
+      "shk": "A Door Openeth Upon the Novel Ascendant"
+    },
+    "items": [
+      {
+        "en": "The project Ascendant, listed among the personal works, now carries a link to its own landing page, opening in a new tab.",
+        "id": "Proyek Ascendant, yang tercantum di antara karya pribadi, kini memuat tautan ke halaman perkenalannya sendiri, terbuka di tab baru.",
+        "fr": "Le projet Ascendant, inscrit parmi les travaux personnels, porte désormais un lien vers sa propre page de présentation, qui s’ouvre dans un nouvel onglet.",
+        "ja": "個人プロジェクトに載る『Ascendant』に、専用の紹介ページへのリンクが付いた。新しいタブで開く。",
+        "shk": "The project Ascendant, set down among the works of mine own hand, now beareth a link unto its own landing page, opening in a new tab."
+      },
+      {
+        "en": "The Writing and Journaling pages now present their pieces as feed cards: dateline, reading time, headline, a short excerpt, a small plate on the right, language labels and a button to copy the link.",
+        "id": "Halaman Writing dan Journaling kini menampilkan tulisannya sebagai kartu umpan: baris tanggal, waktu baca, judul, cuplikan singkat, gambar kecil di kanan, label bahasa, dan tombol salin tautan.",
+        "fr": "Les pages Writing et Journaling présentent désormais leurs textes en cartes de flux : date, temps de lecture, titre, court extrait, petite vignette à droite, étiquettes de langue et bouton pour copier le lien.",
+        "ja": "WritingとJournalingのページは、各作品をフィード形式のカードで見せるようになった。日付、読了時間、見出し、短い抜粋、右の小さな図版、言語ラベル、リンクのコピーボタンが並ぶ。",
+        "shk": "The pages Writing and Journaling now set forth their pieces as cards of a feed: dateline, time of reading, headline, a brief excerpt, a small plate upon the right, tongue-labels, and a button to copy the link."
+      }
+    ]
   }
 ]
