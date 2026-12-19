@@ -1,11 +1,13 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from "node:fs";
+import { randomUUID } from "node:crypto";
 import path from "node:path";
 import type { Lang, Localized } from "../src/lib/i18n.ts";
 import type { Article, ArticleBlock, Hobby, HobbySection, JournalEntry } from "../src/lib/types.ts";
 import { assertAdmin } from "./guard.ts";
 import { journalImageName, mergeBlocks, parseMarkdown, plainOf, type ParsedBlock } from "./journal-blocks.ts";
 import { getJournal, readJournalImage, setJournalPublished } from "./private-data.ts";
-import { excerpt, slugify } from "./public-content.ts";
+import { deleteTimelineEntryById, excerpt, getTimelineEntryById, slugify, upsertTimelineEntryById } from "./public-content.ts";
+import { cleanKind, levelOf } from "../src/lib/timeline-levels.ts";
 
 // Publish entri jurnal PRIBADI → halaman publik Journaling (/hobbies/journal): satu SERI = satu bagian (section) di
 // content/hobbies.json; tiap entri terbit = artikel `kind:"own"` di content/articles.json + satu baris di seri itu.
@@ -29,6 +31,8 @@ export type PublishInput = {
   title: Loc3;
   text: Loc3; // Markdown; `id` boleh kosong → dipakai isi tersimpan di server
   home: boolean; // tampil juga di "Publikasi Terbaru" halaman depan
+  /** Catat juga di Timeline (canon | volitional | achievement + level menurut jenisnya); null/tanpa = tidak. */
+  timeline?: { kind: string; level?: string } | null;
 };
 
 const TRANSLATED_NOTE: Localized = {
@@ -201,7 +205,40 @@ function translations(input: PublishInput): NonNullable<JournalEntry["published"
   return Object.keys(tr).length ? tr : undefined;
 }
 
-export function publishJournalEntry(input: PublishInput): { slug: string; series: string; counts: Partial<Record<Lang, number>> } {
+type PublishResult = { slug: string; series: string; counts: Partial<Record<Lang, number>>; timeline?: boolean };
+
+/** Samakan catatan Timeline dengan pilihan di dialog. Baru → dibuat (judul + kutipan artikel, tautan ke artikel). Sudah ada → hanya
+ *  jenis, level, tanggal, tautan yang disegarkan (judul/cerita yang mungkin sudah disunting di editor Timeline tidak ditimpa).
+ *  Tanpa pilihan → catatan lama dicabut. Mengembalikan data yang disimpan di entri jurnal. */
+function syncTimeline(entry: JournalEntry, input: PublishInput, article: Article): NonNullable<JournalEntry["published"]>["timeline"] {
+  const old = entry.published?.timeline;
+  if (!input.timeline) {
+    if (old) {
+      try {
+        deleteTimelineEntryById(old.id);
+      } catch {
+        /* sudah dihapus dari Timeline → tak ada yang dicabut */
+      }
+    }
+    return undefined;
+  }
+  const kind = input.timeline.kind === "canon" || input.timeline.kind === "achievement" ? input.timeline.kind : "volitional"; // planning tak masuk akal untuk tulisan yang sudah terjadi
+  const level = levelOf(input.timeline.level, cleanKind(kind)).id;
+  const id = old?.id ?? randomUUID();
+  const year = Number(entry.date.slice(0, 4));
+  const link = `/articles/${article.slug}`;
+  const existing = old ? getTimelineEntryById(id)?.entry : undefined;
+  upsertTimelineEntryById(
+    id,
+    existing
+      ? { ...existing, kind, level, date: entry.date, link }
+      : { title: article.title, description: article.summary ?? {}, date: entry.date, kind, level, link },
+    year,
+  );
+  return { id, kind, level };
+}
+
+export function publishJournalEntry(input: PublishInput): PublishResult {
   assertAdmin();
   const entry = getEntry(input.id);
   if (entry.published) throw new Error("Entri ini sudah dipublish. Pakai Perbarui versi publik.");
@@ -212,11 +249,12 @@ export function publishJournalEntry(input: PublishInput): { slug: string; series
   b.section.entries.push(b.row);
   commit([...articles, b.article], hobbies);
   const series = headingEn(b.section.heading);
-  setJournalPublished(entry.id, { series, slug, at: new Date().toISOString(), home: input.home, tr: translations(input) });
-  return { slug, series, counts: b.counts };
+  const timeline = syncTimeline(entry, input, b.article);
+  setJournalPublished(entry.id, { series, slug, at: new Date().toISOString(), home: input.home, tr: translations(input), ...(timeline ? { timeline } : {}) });
+  return { slug, series, counts: b.counts, timeline: !!timeline };
 }
 
-export function updateJournalPublication(input: PublishInput): { slug: string; series: string; counts: Partial<Record<Lang, number>> } {
+export function updateJournalPublication(input: PublishInput): PublishResult {
   assertAdmin();
   const entry = getEntry(input.id);
   const pub = entry.published;
@@ -228,8 +266,9 @@ export function updateJournalPublication(input: PublishInput): { slug: string; s
   commit([...articles, b.article], hobbies);
   pruneImages(pub.slug, b.images);
   const series = headingEn(b.section.heading);
-  setJournalPublished(entry.id, { series, slug: pub.slug, at: new Date().toISOString(), home: input.home, tr: translations(input) });
-  return { slug: pub.slug, series, counts: b.counts };
+  const timeline = syncTimeline(entry, input, b.article);
+  setJournalPublished(entry.id, { series, slug: pub.slug, at: new Date().toISOString(), home: input.home, tr: translations(input), ...(timeline ? { timeline } : {}) });
+  return { slug: pub.slug, series, counts: b.counts, timeline: !!timeline };
 }
 
 export function unpublishJournalEntry(id: string): void {
@@ -240,5 +279,12 @@ export function unpublishJournalEntry(id: string): void {
   const articles = detach(readJson<Article[]>(ARTICLES()), hobbies, entry.published.slug);
   commit(articles, hobbies);
   pruneImages(entry.published.slug, new Set());
+  if (entry.published.timeline) {
+    try {
+      deleteTimelineEntryById(entry.published.timeline.id); // tautannya ke artikel yang ditarik → ikut dicabut
+    } catch {
+      /* sudah tak ada */
+    }
+  }
   setJournalPublished(id, null);
 }

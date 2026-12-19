@@ -77,3 +77,4 @@ export function exportMarkdown(entries: JournalEntry[]) {
 export function exportJson(entries: JournalEntry[]) {
   download(`jurnal-${todayKey()}.json`, JSON.stringify(entries, null, 2) + "\n", "application/json;charset=utf-8");
 }
+

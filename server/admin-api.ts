@@ -14,7 +14,7 @@ import { ACTIVITY_FILES, getActivity, refreshActivity } from "./activity.ts";
 import { launchApp } from "./launch.ts";
 import { listJournalSeries, publishJournalEntry, unpublishJournalEntry, updateJournalPublication, type Loc3, type PublishInput } from "./journal-publish.ts";
 import { createMindFolder, getMindPalace, removeMindFolder, removeMindNote, saveMindNote } from "./mind-palace.ts";
-import { addEntry, addTimelineEntry, addTimelineEntries, deleteTimelineEntry, updateTimelineEntry, readReadingNotes, writeReadingNotes, writeTimeline } from "./public-content.ts";
+import { addEntry, addTimelineEntry, addTimelineEntries, deleteTimelineEntry, updateTimelineEntry, readReadingNotes, writeReadingNotes, writeTimeline, deleteTimelineEntryById, getTimelineEntryById, listTimelineEntries, openTimelineEntry, saveTimelineImage, upsertTimelineEntryById } from "./public-content.ts";
 
 // API admin. Hanya terpasang di `vite dev` (apply: "serve"):
 // tidak ada di hasil build maupun `vite preview`, jadi tidak pernah online.
@@ -114,6 +114,23 @@ function saveTimelineEntry(raw: unknown): ActionResult {
   const year = validYear(entry.date ? Number(entry.date.slice(0, 4)) : i.year);
   addTimelineEntry(year, entry);
   return { ok: true, message: `Pencapaian tahun ${year} tersimpan. Klik Publish agar tampil online.` };
+}
+
+/** Editor halaman penuh (/timeline/write): simpan (upsert) menurut id stabil. */
+const cleanId = (v: unknown): string => {
+  const id = String(v ?? "");
+  if (!/^[\w-]{8,64}$/.test(id)) throw new Error("ID pencapaian tidak valid.");
+  return id;
+};
+function saveEntryById(raw: unknown): ActionResult & { year?: number } {
+  assertAdmin();
+  const i = (raw ?? {}) as Record<string, unknown>;
+  const id = cleanId(i.id);
+  const link = getTimelineEntryById(id)?.entry.link; // tautan ke artikel jurnal bukan bagian formulir → jangan hilang saat disimpan
+  const entry = { ...cleanEntry(i), ...(link ? { link } : {}) };
+  quietUntil = Date.now() + 5000;
+  const year = upsertTimelineEntryById(id, entry, validYear(i.year));
+  return { ok: true, message: "Tersimpan.", year };
 }
 
 /** Impor CSV: divalidasi SEMUA dulu (galat di satu baris → tidak ada yang disimpan), lalu ditulis sekaligus. */
@@ -272,15 +289,16 @@ function cleanPublishInput(raw: unknown): PublishInput {
     title: cleanLoc3(i.title, 300),
     text: cleanLoc3(i.text, 500_000),
     home: i.home === true,
+    timeline: i.timeline && typeof i.timeline === "object" ? { kind: String((i.timeline as Record<string, unknown>).kind ?? "").slice(0, 20), level: String((i.timeline as Record<string, unknown>).level ?? "").slice(0, 40) } : null,
   };
 }
 
-function describePublish(r: { slug: string; series: string; counts: Partial<Record<string, number>> }, verb: string) {
+function describePublish(r: { slug: string; series: string; counts: Partial<Record<string, number>>; timeline?: boolean }, verb: string) {
   const c = r.counts;
   const diff = Object.entries(c).some(([, n]) => n !== c.id);
   return {
     ok: true,
-    message: `${verb} di seri "${r.series}". Tampil online setelah tombol Publish di masthead ditekan.${diff ? " Catatan: jumlah blok antarbahasa berbeda, blok yang kurang memakai teks Indonesia." : ""}`,
+    message: `${verb} di seri "${r.series}".${r.timeline ? " Dicatat juga di Timeline." : ""} Tampil online setelah tombol Publish di masthead ditekan.${diff ? " Catatan: jumlah blok antarbahasa berbeda, blok yang kurang memakai teks Indonesia." : ""}`,
     slug: r.slug,
     series: r.series,
   };
@@ -381,6 +399,24 @@ async function route(req: IncomingMessage, root: string): Promise<[number, unkno
   if (p === "/habits" && m === "PUT") return [200, saveHabits(await readJson(req))];
   if (p === "/timeline/entry" && m === "POST") return [200, saveTimelineEntry(await readJson(req))];
   if (p === "/timeline/entry/import" && m === "POST") return [200, importTimelineEntries(await readJson(req, 8_000_000))];
+  if (p === "/timeline/entries" && m === "GET") return [200, listTimelineEntries()];
+  if (p === "/timeline/entry/open" && m === "POST") {
+    quietUntil = Date.now() + 5000; // membuka entri lama menulis id ke timeline.json → jangan memicu HMR/muat ulang halaman tulis
+    const i = (await readJson(req)) as Record<string, unknown> | null;
+    const hit = i?.id ? getTimelineEntryById(cleanId(i.id)) : openTimelineEntry(validYear(i?.year), Number(i?.index));
+    if (!hit) throw new Error("Pencapaian tidak ditemukan.");
+    return [200, { ok: true, message: "", ...hit }];
+  }
+  if (p === "/timeline/entry/save" && m === "POST") return [200, saveEntryById(await readJson(req, 3_000_000))];
+  if (p === "/timeline/entry/remove" && m === "POST") {
+    quietUntil = Date.now() + 5000;
+    deleteTimelineEntryById(cleanId(((await readJson(req)) as { id?: unknown } | null)?.id));
+    return [200, { ok: true, message: "Pencapaian dihapus." }];
+  }
+  if (p === "/timeline/image" && m === "POST") {
+    const b = (await readJson(req, 12_000_000)) as { mime?: string; data?: string } | null;
+    return [200, { ok: true, message: "Gambar tersimpan.", src: saveTimelineImage(String(b?.mime ?? ""), String(b?.data ?? "")) }];
+  }
   if (p === "/timeline/entry/update" && m === "POST") return [200, editTimelineEntry(await readJson(req))];
   if (p === "/timeline/entry/delete" && m === "POST") return [200, removeTimelineEntry(await readJson(req))];
   if (p === "/entry" && m === "POST") return [200, saveEntry(await readJson(req))];
@@ -406,6 +442,7 @@ async function route(req: IncomingMessage, root: string): Promise<[number, unkno
     return [200, { ok: true, message: "Gambar tersimpan.", name }];
   }
   if (p === "/journal/series" && m === "GET") return [200, listJournalSeries()];
+  if (p.startsWith("/journal/publish") || p === "/journal/unpublish") quietUntil = Date.now() + 5000; // Timeline ikut tertulis → klien yang memuat ulang sendiri (lihat JournalPage.afterPublish)
   if (p === "/journal/publish" && m === "POST") return [200, describePublish(publishJournalEntry(cleanPublishInput(await readJson(req, 2_000_000))), "Dipublish")];
   if (p === "/journal/publish/update" && m === "POST") return [200, describePublish(updateJournalPublication(cleanPublishInput(await readJson(req, 2_000_000))), "Versi publik diperbarui")];
   if (p === "/journal/unpublish" && m === "POST") {
@@ -474,10 +511,18 @@ function journalImage(req: IncomingMessage, res: ServerResponse): boolean {
   return true;
 }
 
+// Autosimpan editor /timeline/write menulis content/timeline.json ±tiap detik; tanpa ini Vite memuat ulang halaman (HMR penuh) dan
+// editor ikut reload. Selama jeda singkat setelah simpan-otomatis, pembaruan HMR berkas itu ditahan (modul tetap di-invalidasi,
+// jadi muat ulang/navigasi keras berikutnya mendapat isi terbaru).
+let quietUntil = 0;
+
 export function adminApi(): Plugin {
   return {
     name: "lincorruptible-admin-api",
     apply: "serve",
+    handleHotUpdate(ctx) {
+      if (Date.now() < quietUntil && ctx.file.replace(/\\/g, "/").endsWith("/content/timeline.json")) return [];
+    },
     configureServer(server) {
       if (server.config.mode !== "development") return;
       enableAdmin();

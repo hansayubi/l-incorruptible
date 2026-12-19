@@ -1,5 +1,5 @@
 import type { Localized } from "./i18n";
-import type { ActionResult, CalendarFeed, CalendarStatus, JournalEntry, TimelineYear } from "./types";
+import type { ActionResult, CalendarFeed, CalendarStatus, JournalEntry, TimelineEntry, TimelineYear } from "./types";
 
 // Pemanggil API admin di dev server (server/admin-api.ts).
 // Hanya dipakai saat isAdmin; di website online endpoint ini tidak ada.
@@ -13,9 +13,13 @@ export type PublishPayload = {
   title: { id?: string; en?: string; ja?: string };
   text: { id?: string; en?: string; ja?: string };
   home: boolean;
+  /** Catat juga di Timeline (jenis + level); null/tanpa = tidak (atau cabut catatan yang sudah ada). */
+  timeline?: { kind: string; level: string } | null;
 };
 
 /** Kolom Life Plan opsional pada catatan timeline. */
+export type TimelineListItem = { id?: string; year: number; index: number; date?: string; kind?: string; title: Localized; story: boolean };
+export type TimelineSaveInput = { id: string; year: number; title: Localized; description: Localized; date?: string; level?: string; kind?: string } & TimelineExtra;
 type TimelineExtra = { area?: string; phase?: number; status?: string };
 
 async function call<T>(path: string, method = "GET", body?: unknown): Promise<T> {
@@ -79,6 +83,13 @@ export const adminApi = {
   importTimelineEntries: (entries: ({ year: number; title: Record<string, string>; description: Record<string, string>; date?: string; level?: string; kind?: string } & TimelineExtra)[]) =>
     action<ActionResult & { added?: number; skipped?: number }>("/timeline/entry/import", "POST", { entries }),
   deleteTimelineEntry: (input: { year: number; index: number }) => action<ActionResult>("/timeline/entry/delete", "POST", input),
+  // Editor halaman penuh /timeline/write (menurut id stabil)
+  timelineList: () => call<TimelineListItem[]>("/timeline/entries"),
+  openTimelineEntry: (ref: { id: string } | { year: number; index: number }) =>
+    action<ActionResult & { year?: number; entry?: TimelineEntry }>("/timeline/entry/open", "POST", ref),
+  saveTimelineById: (input: TimelineSaveInput) => action<ActionResult & { year?: number }>("/timeline/entry/save", "POST", input),
+  removeTimelineById: (id: string) => action<ActionResult>("/timeline/entry/remove", "POST", { id }),
+  uploadTimelineImage: (mime: string, data: string) => action<ActionResult & { src?: string }>("/timeline/image", "POST", { mime, data }),
   publish: () => action<ActionResult>("/publish", "POST"),
   // Google Calendar & Tasks (server/google-calendar.ts)
   calendarStatus: () => call<CalendarStatus>("/calendar/status"),

@@ -98,17 +98,20 @@ function Panel({ hobby, others, base }: { hobby: Hobby; others: Hobby[]; base: s
           <PeopleIcon />
           <T k="wsb.elsewhere" />
         </p>
-        {others.length > 0 && (
-          <ul className="mt-2 ml-9 space-y-1.5 text-sm">
-            {others.map((h) => (
-              <li key={h.slug}>
-                <Link to={`${base}/${h.slug}`} className="text-paper/70 no-underline hover:text-paper hover:underline underline-offset-4">
-                  <L v={h.title} />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
+        <ul className="mt-2 ml-9 space-y-1.5 text-sm">
+          {others.map((h) => (
+            <li key={h.slug}>
+              <Link to={`${base}/${h.slug}`} className="text-paper/70 no-underline hover:text-paper hover:underline underline-offset-4">
+                <L v={h.title} />
+              </Link>
+            </li>
+          ))}
+          <li>
+            <Link to="/timeline" className="text-paper/70 no-underline hover:text-paper hover:underline underline-offset-4">
+              <T k="timeline.title" />
+            </Link>
+          </li>
+        </ul>
         {hobby.slug !== "reading" && (
           <>
             <p className="mt-4 ml-9 text-sm text-paper/80 leading-snug">

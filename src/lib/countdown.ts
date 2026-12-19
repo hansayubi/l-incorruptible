@@ -44,3 +44,15 @@ export function remainingUntilEnd(nowMs: number): Remaining {
     seconds: rest - minutes * 60,
   };
 }
+
+/** Tanggal lahir bawaan (dipakai bila profil tak memuatnya) — awal rentang hidup untuk jam pasir. */
+export const DEFAULT_BIRTH = "2002-11-04";
+
+/** Sisa pasir 0–1 untuk jam pasir: (akhir − sekarang) / (akhir − lahir), dalam bingkai WIB yang sama. 1 = baru lahir, 0 = habis. */
+export function sandFraction(nowMs: number, birth: string = DEFAULT_BIRTH): number {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(birth) ?? /^(\d{4})-(\d{2})-(\d{2})$/.exec(DEFAULT_BIRTH)!;
+  const start = Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  const end = Date.UTC(LIFE_END.year, LIFE_END.month - 1, LIFE_END.day);
+  const cur = nowMs + WIB_OFFSET;
+  return Math.min(1, Math.max(0, (end - cur) / (end - start)));
+}

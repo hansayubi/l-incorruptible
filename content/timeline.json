@@ -365,7 +365,8 @@
         "level": "parting",
         "area": "relations",
         "phase": 0,
-        "status": "done"
+        "status": "done",
+        "id": "08a97539-d59c-434d-a77c-2d430c339a1e"
       },
       {
         "title": {
@@ -2496,7 +2497,8 @@
         "level": "significant-will",
         "area": "relations",
         "phase": 0,
-        "status": "done"
+        "status": "done",
+        "id": "6bb16c77-d1fc-40e9-803a-2c63e654a0c4"
       },
       {
         "title": {
@@ -2518,7 +2520,8 @@
         "level": "significant-will",
         "area": "self",
         "phase": 1,
-        "status": "done"
+        "status": "done",
+        "id": "4f2010df-8d14-498f-8857-24978dccbb61"
       },
       {
         "title": {
@@ -2540,7 +2543,8 @@
         "level": "major-will",
         "area": "relations",
         "phase": 1,
-        "status": "done"
+        "status": "done",
+        "id": "744877b9-ba20-4e2d-98c9-e56ae3df5411"
       },
       {
         "title": {
@@ -2562,7 +2566,8 @@
         "level": "encounter",
         "area": "self",
         "phase": 1,
-        "status": "done"
+        "status": "done",
+        "id": "94096449-dd42-44df-949d-dab334f93d91"
       },
       {
         "title": {
@@ -2584,7 +2589,8 @@
         "level": "crossroads",
         "area": "relations",
         "phase": 1,
-        "status": "done"
+        "status": "done",
+        "id": "db6fcb5d-c3cf-482d-ba0c-2d0b2f9cf444"
       },
       {
         "title": {
@@ -2606,7 +2612,8 @@
         "level": "lesser-will",
         "area": "works",
         "phase": 1,
-        "status": "done"
+        "status": "done",
+        "id": "f725ad53-67fa-48be-9260-32f4783445d5"
       },
       {
         "title": {
@@ -2628,7 +2635,8 @@
         "level": "minor-will",
         "area": "finance",
         "phase": 1,
-        "status": "done"
+        "status": "done",
+        "id": "e457b6e4-950e-4a1a-ba8f-4373731e3e17"
       },
       {
         "title": {
@@ -2684,7 +2692,8 @@
         "level": "lesser-will",
         "area": "works",
         "phase": 1,
-        "status": "done"
+        "status": "done",
+        "id": "745ee762-f1a3-4f7e-ac1a-d7419f4ee2a5"
       },
       {
         "title": {
@@ -2695,7 +2704,8 @@
         "kind": "planning",
         "level": "lesser",
         "area": "self",
-        "status": "planned"
+        "status": "planned",
+        "id": "a85c734b-fd7b-4c3f-a518-cd31498a8d67"
       },
       {
         "title": {
@@ -2717,7 +2727,8 @@
         "level": "minor",
         "area": "self",
         "phase": 1,
-        "status": "planned"
+        "status": "planned",
+        "id": "8cdf8cb2-69cd-4829-bc7b-c629e30a05c9"
       },
       {
         "title": {
@@ -4287,7 +4298,8 @@
         "level": "greater",
         "area": "family",
         "phase": 2,
-        "status": "planned"
+        "status": "planned",
+        "id": "02e175ec-0ca3-410f-b3db-96f7d06e1300"
       },
       {
         "title": {
@@ -5251,7 +5263,8 @@
         "level": "minor",
         "area": "spiritual",
         "phase": 3,
-        "status": "planned"
+        "status": "planned",
+        "id": "d0487409-ddf8-4fab-9593-3bafb76782b4"
       },
       {
         "title": {
@@ -6083,7 +6096,8 @@
         "level": "notable",
         "area": "spiritual",
         "phase": 4,
-        "status": "planned"
+        "status": "planned",
+        "id": "23d4970a-0465-4c47-a180-ca2bf1bb6bc8"
       },
       {
         "title": {
@@ -7287,7 +7301,8 @@
         "level": "major",
         "area": "finance",
         "phase": 5,
-        "status": "planned"
+        "status": "planned",
+        "id": "9d2bee06-96a9-4979-b8ee-bbd6d1c6134e"
       },
       {
         "title": {
@@ -7331,7 +7346,8 @@
         "level": "minor",
         "area": "spiritual",
         "phase": 5,
-        "status": "planned"
+        "status": "planned",
+        "id": "49dad45d-b004-43df-a8d5-39619ca48cb9"
       },
       {
         "title": {
@@ -7375,7 +7391,8 @@
         "level": "minor",
         "area": "self",
         "phase": 5,
-        "status": "planned"
+        "status": "planned",
+        "id": "15083ea3-d35c-487c-adbb-b0dfcbe4b132"
       },
       {
         "title": {
@@ -7698,7 +7715,8 @@
         "level": "minor",
         "area": "spiritual",
         "phase": 5,
-        "status": "planned"
+        "status": "planned",
+        "id": "cdd84689-2d72-4a61-ac17-2156ffc3345c"
       },
       {
         "title": {
@@ -7977,7 +7995,8 @@
         "level": "minor",
         "area": "spiritual",
         "phase": 5,
-        "status": "planned"
+        "status": "planned",
+        "id": "ab60b8ba-e4fd-4720-b075-62671d24f73b"
       },
       {
         "title": {
@@ -7999,7 +8018,8 @@
         "level": "minor",
         "area": "self",
         "phase": 5,
-        "status": "planned"
+        "status": "planned",
+        "id": "02d73363-0249-498d-abe9-42bde7aff3bc"
       },
       {
         "title": {
@@ -8021,7 +8041,8 @@
         "level": "notable",
         "area": "spiritual",
         "phase": 5,
-        "status": "planned"
+        "status": "planned",
+        "id": "a5d17fc7-86e1-4203-9ed8-1e155ea42a2a"
       },
       {
         "title": {
@@ -8043,7 +8064,8 @@
         "level": "minor",
         "area": "spiritual",
         "phase": 5,
-        "status": "planned"
+        "status": "planned",
+        "id": "0b040cbf-0bfb-48cd-b771-9b6904d06b58"
       }
     ]
   },
@@ -8070,7 +8092,8 @@
         "level": "minor",
         "area": "spiritual",
         "phase": 5,
-        "status": "planned"
+        "status": "planned",
+        "id": "6c2e86cf-0249-4bc9-8ceb-91c05d0b0182"
       },
       {
         "title": {

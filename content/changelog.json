@@ -1475,5 +1475,54 @@
         "shk": "The page of the journal now keepeth its writings in series: each series hath its own heading, and such pieces as the author deemeth fit for publication are listed beneath, each with its date. The pages of articles now bear quotations, dividers and pictures withal."
       }
     ]
+  },
+  {
+    "volume": 1,
+    "number": 35,
+    "date": "2026-12-19",
+    "headline": {
+      "en": "Stories Behind the Timeline Gain Richer Type",
+      "id": "Cerita di Balik Lini Masa Tampil Lebih Kaya",
+      "fr": "Les récits de la frise gagnent en typographie",
+      "ja": "年表の物語、装いを新たに",
+      "shk": "The Tales Behind the Timeline Are Richer Set"
+    },
+    "items": [
+      {
+        "en": "The story behind each Timeline entry may now be set with small headings, quotations, lists, dividers, bold and italic type, links and pictures, rather than plain paragraphs alone. Entries already written read exactly as before.",
+        "id": "Cerita di balik setiap catatan Lini Masa kini dapat disusun dengan judul kecil, kutipan, daftar, pemisah, huruf tebal dan miring, tautan, serta gambar, tidak lagi sekadar paragraf polos. Catatan yang sudah ada tampil persis seperti sebelumnya.",
+        "fr": "Le récit de chaque entrée de la frise peut désormais s’orner de sous-titres, de citations, de listes, de filets, de gras et d’italique, de liens et d’images, et non plus seulement de paragraphes simples. Les entrées déjà écrites se lisent exactement comme avant.",
+        "ja": "年表の各項目の物語は、これまでの平文の段落に加えて、小見出し・引用・箇条書き・区切り線・太字と斜体・リンク・画像で組めるようになった。すでに書かれた項目は従来どおりに読める。",
+        "shk": "The tale behind each entry of the timeline may now be set with small headings, quotations, lists, dividers, bold and italic letters, links and pictures, and not plain paragraphs alone. Entries already writ read even as before."
+      },
+      {
+        "en": "The side panel on the leisure pages now also points the way to The Vanishing Hourglass, beneath “Elsewhere”.",
+        "id": "Panel samping di halaman-halaman senggang kini juga menunjukkan jalan ke The Vanishing Hourglass, di bawah “Halaman lain”.",
+        "fr": "Le panneau latéral des pages de loisirs indique désormais aussi le chemin vers The Vanishing Hourglass, sous « Ailleurs ».",
+        "ja": "余暇ページの脇のパネルに、「ほかのページ」の下から The Vanishing Hourglass へ通じる道を加えた。",
+        "shk": "The side panel of the pages of leisure now pointeth also unto The Vanishing Hourglass, beneath “Elsewhere”."
+      },
+      {
+        "en": "The Countdown sheet beside the Timeline has been redrawn: an hourglass now crowns it, its sand running down as the years of life run out, and the years and months stand large while the lesser measures sit quietly beneath.",
+        "id": "Kertas Hitung Mundur di samping Lini Masa digambar ulang: kini dimahkotai jam pasir yang pasirnya turun seiring berkurangnya tahun kehidupan, dengan tahun dan bulan ditampilkan besar sementara satuan yang lebih kecil duduk tenang di bawahnya.",
+        "fr": "La feuille du compte à rebours, près de la frise, a été redessinée : un sablier la couronne, son sable s’écoulant à mesure que s’épuisent les années de vie ; les années et les mois s’affichent en grand, les mesures moindres se tenant discrètement dessous.",
+        "ja": "年表の脇のカウントダウンの紙面を描き改めた。上に砂時計を戴き、人生の年月が減るにつれて砂が落ちる。年と月は大きく掲げ、細かな単位はその下に静かに並べた。",
+        "shk": "The sheet of the Countdown beside the Timeline is drawn anew: an hourglass crowneth it, its sand running down as the years of life run out, and the years and months stand large whilst the lesser measures sit quietly beneath."
+      },
+      {
+        "en": "Moving between pages now draws a full sheet of parchment, marked with a small hourglass, over the screen until the new page, its type and its pictures are in place, so that nothing appears half-set.",
+        "id": "Berpindah halaman kini menurunkan selembar penuh kertas perkamen berhias jam pasir kecil di atas layar hingga halaman baru, hurufnya, dan gambarnya siap, sehingga tak ada yang tampil setengah jadi.",
+        "fr": "Passer d’une page à l’autre étend désormais une pleine feuille de parchemin, ornée d’un petit sablier, sur l’écran jusqu’à ce que la nouvelle page, ses caractères et ses images soient en place, afin que rien n’apparaisse à demi composé.",
+        "ja": "ページを移るたび、小さな砂時計を添えた羊皮紙一枚が画面全体を覆い、新しいページとその文字・画像が整うまで待つようにした。中途半端な表示が見えることはない。",
+        "shk": "To pass from page to page now spreadeth a full sheet of parchment, marked with a small hourglass, across the screen until the new page, its letters and its pictures are in place, that naught appear half-set."
+      },
+      {
+        "en": "A Timeline entry may now point to the journal page it was drawn from: its scroll shows a link to read that page in full.",
+        "id": "Catatan di Timeline kini dapat menaut ke halaman jurnal asalnya: gulungannya menampilkan tautan untuk membaca halaman itu selengkapnya.",
+        "fr": "Une entrée de la frise peut désormais renvoyer à la page de journal dont elle est issue : son rouleau offre un lien pour lire cette page en entier.",
+        "ja": "年表の記録から、その元となった日記のページへ飛べるようになった。巻物に、そのページを全文で読むためのリンクが現れる。",
+        "shk": "An entry of the Timeline may now point unto the journal leaf whence it was drawn: its scroll showeth a link to read that leaf in full."
+      }
+    ]
   }
 ]

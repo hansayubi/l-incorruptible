@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { adminApi } from "@/lib/admin-api";
+import { pick } from "@/lib/i18n";
+import { KINDS, defaultLevelFor, levelsFor } from "@/lib/timeline-levels";
 import type { JournalEntry } from "@/lib/types";
 import { entryName } from "./journal-utils";
 
@@ -14,6 +16,8 @@ const TABS: { id: Tab; label: string }[] = [
   { id: "ja", label: "日本語" },
 ];
 const NEW = "__new__";
+// Jenis yang masuk akal untuk tulisan yang sudah terjadi (Planning = rencana, tidak ditawarkan).
+const TL_KINDS = KINDS.filter((k) => k.id !== "planning");
 // Perkiraan jumlah blok (dipisah baris kosong; daftar & kutipan beruntun = satu blok) — hanya untuk peringatan, server yang menghitung pasti.
 const blockCount = (md: string) => md.split(/\n\s*\n/).filter((x) => x.trim()).length;
 const field = "w-full border border-ink bg-paper px-2 py-1.5 text-base";
@@ -26,7 +30,8 @@ export default function PublishDialog({
 }: {
   entry: JournalEntry;
   onClose: () => void;
-  onDone: (message: string) => void;
+  /** `reload` = Timeline ikut berubah → halaman perlu dimuat ulang agar data Timeline di bundel segar. */
+  onDone: (message: string, reload: boolean) => void;
 }) {
   const dlg = useRef<HTMLDialogElement>(null);
   const pub = entry.published;
@@ -39,6 +44,9 @@ export default function PublishDialog({
   const [title, setTitle] = useState<Record<Tab, string>>({ id: entry.title, en: pub?.tr?.en?.title ?? "", ja: pub?.tr?.ja?.title ?? "" });
   const [text, setText] = useState<Record<Tab, string>>({ id: entry.body, en: pub?.tr?.en?.text ?? "", ja: pub?.tr?.ja?.text ?? "" });
   const [home, setHome] = useState(pub?.home ?? false);
+  const [tlOn, setTlOn] = useState(!!pub?.timeline);
+  const [tlKind, setTlKind] = useState<string>(pub?.timeline?.kind ?? "volitional");
+  const [tlLevel, setTlLevel] = useState<string>(pub?.timeline?.level ?? defaultLevelFor("volitional"));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
@@ -75,6 +83,7 @@ export default function PublishDialog({
       title: { id: title.id, en: title.en, ja: title.ja },
       text: { en: text.en, ja: text.ja },
       home,
+      timeline: tlOn ? { kind: tlKind, level: tlLevel } : null,
     };
     const res = pub ? await adminApi.updateJournalPublication(payload) : await adminApi.publishJournal(payload);
     setBusy(false);
@@ -83,7 +92,7 @@ export default function PublishDialog({
       return;
     }
     dlg.current?.close();
-    onDone(res.message);
+    onDone(res.message, tlOn || !!pub?.timeline);
   }
 
   return (
@@ -200,6 +209,49 @@ export default function PublishDialog({
           <input type="checkbox" checked={home} onChange={(e) => setHome(e.target.checked)} className="mt-1" />
           <span>Tampilkan juga di “Latest Publications” (halaman depan, kategori Journal)</span>
         </label>
+
+        <div className="space-y-2">
+          <label className="flex items-start gap-2 text-sm">
+            <input type="checkbox" checked={tlOn} onChange={(e) => setTlOn(e.target.checked)} className="mt-1" />
+            <span>Catat juga di Timeline (tanggal tulisan ini; kartunya menaut ke tulisan yang dipublish)</span>
+          </label>
+          {tlOn && (
+            <fieldset className="grid gap-3 sm:grid-cols-2 border border-fog p-3">
+              <legend className="px-1 text-xs uppercase tracking-[0.14em] text-umber">Catatan Timeline</legend>
+              <div>
+                <label className={label} htmlFor="tl-kind">Sebagai</label>
+                <select
+                  id="tl-kind"
+                  className={field}
+                  value={tlKind}
+                  onChange={(e) => {
+                    setTlKind(e.target.value);
+                    setTlLevel(defaultLevelFor(e.target.value)); // skala level beda per jenis
+                  }}
+                >
+                  {TL_KINDS.map((k) => (
+                    <option key={k.id} value={k.id}>
+                      {pick(k.name, "id")}
+                    </option>
+                  ))}
+                </select>
+                <p className="mt-1 text-xs italic text-umber">{pick(TL_KINDS.find((k) => k.id === tlKind)?.tagline, "id")}</p>
+              </div>
+              <div>
+                <label className={label} htmlFor="tl-level">Level</label>
+                <select id="tl-level" className={field} value={tlLevel} onChange={(e) => setTlLevel(e.target.value)}>
+                  {levelsFor(tlKind).map((l) => (
+                    <option key={l.id} value={l.id}>
+                      {pick(l.name, "id")}
+                    </option>
+                  ))}
+                </select>
+                <p className="mt-1 text-xs italic text-umber">{pick(levelsFor(tlKind).find((l) => l.id === tlLevel)?.description, "id")}</p>
+              </div>
+            </fieldset>
+          )}
+          {!tlOn && pub?.timeline && <p className="text-sm text-[#8a4b12]">Catatan di Timeline yang dibuat dari tulisan ini akan dihapus.</p>}
+        </div>
 
         {error && <p role="alert" className="text-sm font-bold text-[#9b2c1f]">{error}</p>}
 

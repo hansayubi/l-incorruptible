@@ -72,7 +72,22 @@ function fileToBase64(file: File): Promise<string> {
   });
 }
 
-async function uploadImage(file: File): Promise<string> {
+/** Teks antarmuka editor. Bawaan Indonesia (Jurnal); halaman lain (mis. /timeline/write) menimpa lewat prop `ui` sesuai bahasa situs. */
+export type EditorUi = {
+  bold: string; italic: string; link: string; linkShort: string; h2: string; h3: string; quote: string;
+  selectFirst: string; linkBad: string; linkPh: string; linkAria: string; apply: string; remove: string;
+  image: string; imageLabel: string; divider: string; dividerLabel: string; bullets: string; bulletsLabel: string; numberedLabel: string;
+  add: string; insertLabel: string; insertBtn: string; close: string; fmtBar: string; fmtInsertBar: string; uploadFail: string;
+};
+const UI_ID: EditorUi = {
+  bold: "Tebal (Ctrl+B)", italic: "Miring (Ctrl+I)", link: "Tautan (Ctrl+K)", linkShort: "Tautan", h2: "Judul besar", h3: "Judul kecil", quote: "Kutipan",
+  selectFirst: "Blok dulu teks yang mau ditautkan.", linkBad: "Tautan harus diawali http://, https://, atau mailto:.", linkPh: "Tempel tautan lalu Enter",
+  linkAria: "Alamat tautan", apply: "Pasang", remove: "Lepas", image: "Gambar", imageLabel: "Sisipkan gambar", divider: "Pemisah",
+  dividerLabel: "Sisipkan pemisah (Ctrl+Enter)", bullets: "Daftar", bulletsLabel: "Daftar berpoin", numberedLabel: "Daftar bernomor", add: "Tambah isi",
+  insertLabel: "Sisipkan", insertBtn: "+ Tambah", close: "Tutup", fmtBar: "Format teks", fmtInsertBar: "Format dan sisipkan", uploadFail: "Gambar gagal diunggah.",
+};
+
+async function uploadJournalImage(file: File): Promise<string> {
   const res = await adminApi.uploadJournalImage(file.type, await fileToBase64(file));
   if (!res.ok || !res.name) throw new Error(res.message || "Gambar gagal diunggah.");
   return adminApi.journalImageUrl(res.name);
@@ -131,9 +146,18 @@ type Props = {
   initialBody: string;
   onBody: (markdown: string) => void;
   onNotice: (message: string) => void;
+  /** Unggah gambar → URL untuk disisipkan. Bawaan: gambar privat jurnal. */
+  uploadImage?: (file: File) => Promise<string>;
+  /** Tombol "Pertanyaan pemantik" (khusus jurnal). Bawaan nyala. */
+  prompts?: boolean;
+  placeholder?: string;
+  label?: string;
+  /** Teks antarmuka (bawaan Indonesia). */
+  ui?: Partial<EditorUi>;
 };
 
-export default function JournalEditor({ initialBody, onBody, onNotice }: Props) {
+export default function JournalEditor({ initialBody, onBody, onNotice, uploadImage = uploadJournalImage, prompts = true, placeholder = "Hari ini gimana?", label = "Tulisan jurnal", ui: uiOverride }: Props) {
+  const ui: EditorUi = { ...UI_ID, ...uiOverride };
   const coarse = useCoarse();
   const kbInset = useKeyboardInset(coarse);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -155,7 +179,7 @@ export default function JournalEditor({ initialBody, onBody, onNotice }: Props) 
         link: { openOnClick: false, autolink: true, HTMLAttributes: { rel: "noopener noreferrer nofollow", target: "_blank" } },
       }),
       Image.configure({ inline: false, allowBase64: false }),
-      Placeholder.configure({ placeholder: ({ editor: e }) => (e.isEmpty ? "Hari ini gimana?" : "") }),
+      Placeholder.configure({ placeholder: ({ editor: e }) => (e.isEmpty ? placeholder : "") }),
       Markdown,
       JournalMarks,
       Extension.create({
@@ -175,7 +199,7 @@ export default function JournalEditor({ initialBody, onBody, onNotice }: Props) 
     contentType: "markdown",
     autofocus: "end",
     editorProps: {
-      attributes: { class: "jr-prose", "aria-label": "Tulisan jurnal", spellcheck: "true" },
+      attributes: { class: "jr-prose", "aria-label": label, spellcheck: "true" },
       handlePaste: (_v, event) => {
         const files = Array.from(event.clipboardData?.files ?? []).filter((f) => f.type.startsWith("image/"));
         if (!files.length) return false;
@@ -223,7 +247,7 @@ export default function JournalEditor({ initialBody, onBody, onNotice }: Props) 
     openLinkRef.current = () => {
       if (!editor) return;
       if (editor.state.selection.empty && !editor.isActive("link")) {
-        onNotice("Blok dulu teks yang mau ditautkan.");
+        onNotice(ui.selectFirst);
         return;
       }
       setLinkValue(String(editor.getAttributes("link").href ?? ""));
@@ -237,12 +261,12 @@ export default function JournalEditor({ initialBody, onBody, onNotice }: Props) 
             const src = await uploadImage(f);
             editor.chain().focus().setImage({ src, alt: f.name.replace(/\.[^.]+$/, "") }).run();
           } catch (e) {
-            onNotice(e instanceof Error ? e.message : "Gambar gagal diunggah.");
+            onNotice(e instanceof Error ? e.message : ui.uploadFail);
           }
         }
       })();
     };
-  }, [editor, onNotice]);
+  }, [editor, onNotice, uploadImage, ui.selectFirst, ui.uploadFail]);
 
   if (!editor) return null;
 
@@ -259,7 +283,7 @@ export default function JournalEditor({ initialBody, onBody, onNotice }: Props) 
     }
     const url = normalizeUrl(raw);
     if (!url) {
-      onNotice("Tautan harus diawali http://, https://, atau mailto:.");
+      onNotice(ui.linkBad);
       return;
     }
     editor.chain().focus().extendMarkRange("link").setLink({ href: url }).run();
@@ -281,12 +305,12 @@ export default function JournalEditor({ initialBody, onBody, onNotice }: Props) 
 
   const formatButtons = (
     <>
-      <Btn on={st?.bold} label="Tebal (Ctrl+B)" onClick={() => editor.chain().focus().toggleBold().run()}><b>B</b></Btn>
-      <Btn on={st?.italic} label="Miring (Ctrl+I)" onClick={() => editor.chain().focus().toggleItalic().run()}><i>I</i></Btn>
-      <Btn on={st?.link} label="Tautan (Ctrl+K)" onClick={() => openLinkRef.current()}>Tautan</Btn>
-      <Btn on={st?.h2} label="Judul besar" onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}>T</Btn>
-      <Btn on={st?.h3} label="Judul kecil" onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()}><span className="text-[0.8em]">T</span></Btn>
-      <Btn on={st?.quote} label="Kutipan" onClick={() => editor.chain().focus().toggleBlockquote().run()}>“</Btn>
+      <Btn on={st?.bold} label={ui.bold} onClick={() => editor.chain().focus().toggleBold().run()}><b>B</b></Btn>
+      <Btn on={st?.italic} label={ui.italic} onClick={() => editor.chain().focus().toggleItalic().run()}><i>I</i></Btn>
+      <Btn on={st?.link} label={ui.link} onClick={() => openLinkRef.current()}>{ui.linkShort}</Btn>
+      <Btn on={st?.h2} label={ui.h2} onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}>T</Btn>
+      <Btn on={st?.h3} label={ui.h3} onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()}><span className="text-[0.8em]">T</span></Btn>
+      <Btn on={st?.quote} label={ui.quote} onClick={() => editor.chain().focus().toggleBlockquote().run()}>“</Btn>
     </>
   );
 
@@ -309,14 +333,14 @@ export default function JournalEditor({ initialBody, onBody, onNotice }: Props) 
             closeLink();
           }
         }}
-        placeholder="Tempel tautan lalu Enter"
-        aria-label="Alamat tautan"
+        placeholder={ui.linkPh}
+        aria-label={ui.linkAria}
         inputMode="url"
       />
-      <button type="submit" className="jr-btn jr-btn-wide">Pasang</button>
+      <button type="submit" className="jr-btn jr-btn-wide">{ui.apply}</button>
       {st?.link && (
         <button type="button" className="jr-btn jr-btn-wide" onClick={() => { setLinkValue(""); editor.chain().focus().extendMarkRange("link").unsetLink().run(); setLinkOpen(false); }}>
-          Lepas
+          {ui.remove}
         </button>
       )}
     </form>
@@ -324,11 +348,11 @@ export default function JournalEditor({ initialBody, onBody, onNotice }: Props) 
 
   const plusActions = (
     <>
-      <Btn wide label="Sisipkan gambar" onClick={() => { fileRef.current?.click(); setPlusOpen(false); }}>Gambar</Btn>
-      <Btn wide label="Sisipkan pemisah (Ctrl+Enter)" onClick={() => { editor.chain().focus().setHorizontalRule().run(); setPlusOpen(false); }}>Pemisah</Btn>
-      <Btn wide label="Daftar berpoin" onClick={() => { editor.chain().focus().toggleBulletList().run(); setPlusOpen(false); }}>Daftar</Btn>
-      <Btn wide label="Daftar bernomor" onClick={() => { editor.chain().focus().toggleOrderedList().run(); setPlusOpen(false); }}>1. 2. 3.</Btn>
-      <Btn wide label="Minta satu pertanyaan pemantik" onClick={insertPrompt}>Pertanyaan</Btn>
+      <Btn wide label={ui.imageLabel} onClick={() => { fileRef.current?.click(); setPlusOpen(false); }}>{ui.image}</Btn>
+      <Btn wide label={ui.dividerLabel} onClick={() => { editor.chain().focus().setHorizontalRule().run(); setPlusOpen(false); }}>{ui.divider}</Btn>
+      <Btn wide label={ui.bulletsLabel} onClick={() => { editor.chain().focus().toggleBulletList().run(); setPlusOpen(false); }}>{ui.bullets}</Btn>
+      <Btn wide label={ui.numberedLabel} onClick={() => { editor.chain().focus().toggleOrderedList().run(); setPlusOpen(false); }}>1. 2. 3.</Btn>
+      {prompts && <Btn wide label="Minta satu pertanyaan pemantik" onClick={insertPrompt}>Pertanyaan</Btn>}
     </>
   );
 
@@ -355,14 +379,14 @@ export default function JournalEditor({ initialBody, onBody, onNotice }: Props) 
             options={{ placement: "top", offset: 8 }}
             shouldShow={({ editor: e, state }) => (linkOpen ? true : e.isEditable && !state.selection.empty && !e.isActive("image"))}
           >
-            <div className="jr-bubble" role="toolbar" aria-label="Format teks">{linkOpen ? linkForm : formatButtons}</div>
+            <div className="jr-bubble" role="toolbar" aria-label={ui.fmtBar}>{linkOpen ? linkForm : formatButtons}</div>
           </BubbleMenu>
           <FloatingMenu editor={editor} options={{ placement: "left-start", offset: 12, flip: false, shift: false }}>
             <div className="jr-plus" onMouseLeave={() => setPlusOpen(false)}>
               <button
                 type="button"
                 className="jr-plus-btn"
-                aria-label="Tambah isi"
+                aria-label={ui.add}
                 aria-expanded={plusOpen}
                 onMouseDown={keep}
                 onClick={() => setPlusOpen((v) => !v)}
@@ -370,25 +394,25 @@ export default function JournalEditor({ initialBody, onBody, onNotice }: Props) 
               >
                 +
               </button>
-              {plusOpen && <div className="jr-plus-row" role="toolbar" aria-label="Sisipkan">{plusActions}</div>}
+              {plusOpen && <div className="jr-plus-row" role="toolbar" aria-label={ui.insertLabel}>{plusActions}</div>}
             </div>
           </FloatingMenu>
         </>
       )}
 
       {coarse && (
-        <div className="jr-mobilebar" style={{ bottom: kbInset }} role="toolbar" aria-label="Format dan sisipkan">
+        <div className="jr-mobilebar" style={{ bottom: kbInset }} role="toolbar" aria-label={ui.fmtInsertBar}>
           {linkOpen ? (
             linkForm
           ) : plusOpen ? (
             <>
               {plusActions}
-              <Btn label="Tutup" onClick={() => setPlusOpen(false)}>✕</Btn>
+              <Btn label={ui.close} onClick={() => setPlusOpen(false)}>✕</Btn>
             </>
           ) : (
             <>
               {formatButtons}
-              <Btn wide label="Sisipkan" onClick={() => setPlusOpen(true)}>+ Tambah</Btn>
+              <Btn wide label={ui.insertLabel} onClick={() => setPlusOpen(true)}>{ui.insertBtn}</Btn>
             </>
           )}
         </div>

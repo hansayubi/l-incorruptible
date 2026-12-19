@@ -5,12 +5,20 @@ import { usePageTitle } from "@/lib/meta";
 import type { JournalEntry } from "@/lib/types";
 import { SaveQueue, type Draft, type SaveStatus } from "@/components/journal/save-queue";
 import JournalList from "@/components/journal/JournalList";
+import { Link } from "@/components/SiteLink";
+import Screen from "@/components/journal/Screen";
+import DatePicker from "@/components/journal/DatePicker";
+import { useDarkTheme } from "@/components/journal/screen-theme";
 import PublishDialog from "@/components/journal/PublishDialog";
 import { exportJson, exportMarkdown, isBlank, longDate, todayKey, wordCount } from "@/components/journal/journal-utils";
 
 // /journal — jurnal pribadi (PRIVAT, dev saja; data di private/journal.json). Dokumentasi: CLAUDE.md → "Jurnal pribadi".
 const JournalEditor = lazy(() => import("@/components/journal/JournalEditor"));
 
+const TOAST_KEY = "jr-toast";
+// Pesan yang dibawa muat ulang setelah publish yang mengubah Timeline. Dibaca TANPA menghapus: modul ini bisa dievaluasi ulang HMR
+// (artikel/seri ikut berubah) dan komponen bisa dipasang dua kali; kuncinya baru dibersihkan setelah toast sempat tampil.
+const CARRIED_TOAST = typeof window === "undefined" ? null : sessionStorage.getItem(TOAST_KEY);
 const MOODS = ["Tenang", "Senang", "Biasa saja", "Capek", "Cemas", "Sedih", "Kesal"];
 
 // Antrean simpan hidup di level modul → tetap berjalan (dan mengulang bila gagal) meski halaman ditinggalkan.
@@ -43,7 +51,8 @@ export default function JournalPage() {
   const [listOpen, setListOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [focusMode, setFocusMode] = useState(() => readPref("jr-focus"));
-  const [toast, setToast] = useState<{ text: string; undo?: () => void } | null>(null);
+  const [dark, toggleDark] = useDarkTheme();
+  const [toast, setToast] = useState<{ text: string; undo?: () => void } | null>(CARRIED_TOAST ? { text: CARRIED_TOAST } : null);
   const [metaOpen, setMetaOpen] = useState(false);
   const [publishFor, setPublishFor] = useState<JournalEntry | null>(null);
   const [tagInput, setTagInput] = useState("");
@@ -59,6 +68,14 @@ export default function JournalPage() {
     setToast({ text, undo });
     clearTimeout(toastTimer.current);
     toastTimer.current = setTimeout(() => setToast(null), undo ? 9000 : 5000);
+  }, []);
+
+  useEffect(() => {
+    if (!CARRIED_TOAST) return;
+    toastTimer.current = setTimeout(() => {
+      sessionStorage.removeItem(TOAST_KEY);
+      setToast(null);
+    }, 5000); // pesan sudah tampil (state awal) → jadwalkan hilangnya + bersihkan kunci
   }, []);
 
   useEffect(() => {
@@ -256,19 +273,29 @@ export default function JournalPage() {
     }
     setPublishFor(fresh);
   };
-  const afterPublish = async (message: string) => {
+  // Catatan Timeline ikut ditulis/dicabut → data Timeline di bundel sudah lama; server menahan HMR-nya (supaya toast ini tidak hilang),
+  // jadi halaman dimuat ulang sendiri sesaat kemudian (pesannya dibawa lewat sessionStorage).
+  const reloadSoon = async (message: string) => {
+    await queue.flush();
+    sessionStorage.setItem(TOAST_KEY, message);
+    setTimeout(() => window.location.reload(), 1400);
+  };
+  const afterPublish = async (message: string, reload: boolean) => {
     setPublishFor(null);
     const fresh = await adminApi.getJournal();
     setEntries(fresh);
     const hit = fresh.find((x) => x.id === curRef.current.id);
     if (hit) setCur((c) => ({ ...c, published: hit.published }));
     notify(message);
+    if (reload) await reloadSoon(message);
   };
   const unpublish = async () => {
     setMenuOpen(false);
+    const hadTimeline = !!curRef.current.published?.timeline;
     const r = await adminApi.unpublishJournal(curRef.current.id);
     notify(r.message);
     if (r.ok) setCur((c) => ({ ...c, published: undefined }));
+    if (r.ok && hadTimeline) await reloadSoon(r.message);
   };
 
   // ---- ekspor / impor ----
@@ -311,49 +338,60 @@ export default function JournalPage() {
 
   if (loadError) {
     return (
-      <div className="jr-page">
-        <p className="jr-muted">Jurnal belum bisa dimuat. Pastikan dev server nyala.</p>
-        <button type="button" className="jr-ghost" onClick={() => void load(true)}>
-          Coba lagi
-        </button>
-      </div>
+      <Screen>
+        <div className="jr-page">
+          <p className="jr-muted">Jurnal belum bisa dimuat. Pastikan dev server nyala.</p>
+          <button type="button" className="jr-ghost" onClick={() => void load(true)}>
+            Coba lagi
+          </button>
+        </div>
+      </Screen>
     );
   }
-  if (!entries) return <div className="jr-page"><p className="jr-muted">Membuka jurnal…</p></div>;
+  if (!entries) return <Screen><div className="jr-page"><p className="jr-muted">Membuka jurnal…</p></div></Screen>;
 
   return (
-    <div className={`jr-page ${focusMode ? "jr-focus" : ""}`}>
-      <div className="jr-bar">
-        <button type="button" className="jr-ghost" aria-expanded={listOpen} onClick={() => setListOpen((v) => !v)}>
-          <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden>
-            <path d="M3 5h14M3 10h14M3 15h9" />
-          </svg>
-          <span>Jurnal</span>
-        </button>
-        <div className="jr-bar-right">
-          <span className="jr-status" role="status" aria-live="polite" data-state={status}>
-            {STATUS_TEXT[status]}
-          </span>
-          {status === "error" && (
-            <button type="button" className="jr-ghost" onClick={() => void queue.retry()}>
-              Coba lagi
+    <Screen dark={dark}>
+      <header className="jr-bar">
+        <div className="jr-bar-in">
+          <div className="jr-bar-left">
+            <Link to="/hobbies/journal" className="jr-ghost" onClick={() => void queue.flush()}>
+              <span aria-hidden>←</span>
+              <span>Kembali</span>
+            </Link>
+            <span className="jr-brand font-masthead" aria-hidden>L’Incorruptible</span>
+            <span className="jr-status" role="status" aria-live="polite" data-state={status}>
+              {STATUS_TEXT[status]}
+            </span>
+            {status === "error" && (
+              <button type="button" className="jr-ghost" onClick={() => void queue.retry()}>
+                Coba lagi
+              </button>
+            )}
+          </div>
+          <div className="jr-bar-right">
+            <button type="button" className="jr-publish" onClick={() => void openPublish()}>
+              {cur.published ? "Perbarui" : "Publikasikan"}
             </button>
-          )}
-          <div className="relative">
-            <button type="button" className="jr-ghost jr-dots" aria-label="Menu" aria-haspopup="menu" aria-expanded={menuOpen} onClick={() => setMenuOpen((v) => !v)}>
-              <svg viewBox="0 0 20 20" className="h-5 w-5" fill="currentColor" aria-hidden>
-                <circle cx="4.5" cy="10" r="1.5" />
-                <circle cx="10" cy="10" r="1.5" />
-                <circle cx="15.5" cy="10" r="1.5" />
-              </svg>
-            </button>
+            <div className="relative">
+              <button type="button" className="jr-ghost jr-dots" aria-label="Menu" aria-haspopup="menu" aria-expanded={menuOpen} onClick={() => setMenuOpen((v) => !v)}>
+                <svg viewBox="0 0 20 20" className="h-5 w-5" fill="currentColor" aria-hidden>
+                  <circle cx="4.5" cy="10" r="1.5" />
+                  <circle cx="10" cy="10" r="1.5" />
+                  <circle cx="15.5" cy="10" r="1.5" />
+                </svg>
+              </button>
             {menuOpen && (
               <>
                 <div className="fixed inset-0 z-40" onClick={() => setMenuOpen(false)} aria-hidden />
                 <div className="jr-menu" role="menu">
                   <button role="menuitem" type="button" onClick={newEntry}>Tulisan baru</button>
+                  <button role="menuitem" type="button" className="jr-narrow-only" onClick={() => { setMenuOpen(false); setListOpen(true); }}>Daftar tulisan</button>
                   <button role="menuitemcheckbox" aria-checked={focusMode} type="button" onClick={() => { setFocusMode((v) => !v); setMenuOpen(false); }}>
                     Mode fokus {focusMode ? "· nyala" : ""}
+                  </button>
+                  <button role="menuitemcheckbox" aria-checked={dark} type="button" onClick={() => { toggleDark(); setMenuOpen(false); }}>
+                    Tema gelap {dark ? "· nyala" : ""}
                   </button>
                   <button role="menuitem" type="button" onClick={() => void openPublish()}>
                     {cur.published ? "Perbarui versi publik…" : "Publikasikan…"}
@@ -370,9 +408,11 @@ export default function JournalPage() {
                 </div>
               </>
             )}
+            </div>
           </div>
         </div>
-      </div>
+      </header>
+      <div className={`jr-page ${focusMode ? "jr-focus" : ""}`}>
       <input
         ref={importRef}
         type="file"
@@ -386,37 +426,32 @@ export default function JournalPage() {
         }}
       />
 
-      {listOpen &&
-        createPortal(
-        <>
-          <div className="jr-backdrop" onClick={() => setListOpen(false)} aria-hidden />
-          <JournalList
-            entries={entries}
-            currentId={cur.id}
-            onOpen={openEntry}
-            onRestore={(id) => void restore(id, false)}
-            onClose={() => setListOpen(false)}
-          />
-        </>,
-        document.body,
-        )}
+      {/* Daftar = sidebar permanen (layar lebar) / laci (layar sempit); di DALAM lembar layar penuh, bukan portal ke body */}
+      {listOpen && <div className="jr-backdrop" onClick={() => setListOpen(false)} aria-hidden />}
+      <JournalList
+        entries={entries}
+        currentId={cur.id}
+        onOpen={openEntry}
+        onRestore={(id) => void restore(id, false)}
+        onClose={() => setListOpen(false)}
+        open={listOpen}
+      />
 
       <article className="jr-col">
-        <p className="jr-date">
-          <label>
-            <span className="sr-only">Tanggal tulisan</span>
-            <input
-              type="date"
-              value={cur.date}
-              max={todayKey()}
-              onChange={(e) => e.target.value && change({ date: e.target.value })}
-              className="jr-date-input"
-              aria-label="Tanggal tulisan"
-              title="Ganti tanggal"
-            />
-            <span aria-hidden>{longDate(cur.date)}</span>
-          </label>
-        </p>
+        <div className="jr-date">
+          <DatePicker
+            value={cur.date}
+            onChange={(v) => v && change({ date: v })}
+            max={todayKey()}
+            locale="id-ID"
+            labels={{ today: "Hari ini", typeHint: "Ketik tanggal, mis. 14/09/2026", prev: "Sebelumnya", next: "Berikutnya" }}
+            loadMarks={() => adminApi.getJournal().then((l) => l.filter((e) => !e.deletedAt).map((e) => e.date))}
+            triggerLabel="Tanggal tulisan"
+            triggerTitle="Ganti tanggal"
+          >
+            {longDate(cur.date)}
+          </DatePicker>
+        </div>
         <input
           type="text"
           value={cur.title}
@@ -476,7 +511,7 @@ export default function JournalPage() {
         </div>
       </article>
 
-      {publishFor && <PublishDialog entry={publishFor} onClose={() => setPublishFor(null)} onDone={(m) => void afterPublish(m)} />}
+      {publishFor && <PublishDialog entry={publishFor} onClose={() => setPublishFor(null)} onDone={(m, reload) => void afterPublish(m, reload)} />}
 
       {toast &&
         createPortal(
@@ -491,5 +526,6 @@ export default function JournalPage() {
         document.body,
         )}
     </div>
+    </Screen>
   );
 }

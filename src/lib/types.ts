@@ -218,11 +218,13 @@ export type ArticleBlock =
   | { sources: { text: Localized; href?: string }[]; start?: number };
 
 /** `date` = YYYY-MM-DD (opsional): menentukan bulan & tanggal di /timeline; entri tanpa tanggal tampil di "tanpa tanggal". */
-export type TimelineEntry = { title: Localized; description: Localized; date?: string; level?: string; kind?: "achievement" | "canon" | "volitional" | "planning";
+export type TimelineEntry = { /** uuid stabil (diberi saat dibuka di editor /timeline/write); entri lama bisa tanpa id */ id?: string; title: Localized; description: Localized; date?: string; level?: string; kind?: "achievement" | "canon" | "volitional" | "planning";
   /** Kolom Life Plan (opsional): bidang kehidupan (AREAS), fase hidup 0–5 (PHASES), status (STATUSES) — timeline-levels.ts */
   area?: string;
   phase?: number;
   status?: string;
+  /** Alamat dalam situs (mis. /articles/slug) — dipakai catatan yang berasal dari jurnal yang dipublish; tampil sebagai tautan di EntryScroll. */
+  link?: string;
 };
 export type TimelineYear = { year: number; entries: TimelineEntry[] };
 
@@ -244,6 +246,8 @@ export type JournalEntry = {
     home: boolean;
     /** Terjemahan yang pernah diketik di dialog publish (supaya terisi lagi saat "Perbarui versi publik"). */
     tr?: Partial<Record<"en" | "ja", { title: string; text: string }>>;
+    /** Catatan Timeline yang dibuat dari publish ini (id entri Timeline + jenis & level yang dipilih). */
+    timeline?: { id: string; kind: string; level: string };
   };
 };
 

@@ -1,4 +1,5 @@
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, renameSync, unlinkSync, writeFileSync } from "node:fs";
+import { randomUUID } from "node:crypto";
 import path from "node:path";
 import { LANGS, type Lang, type Localized } from "../src/lib/i18n.ts";
 import type { Article, Hobby, TimelineYear } from "../src/lib/types.ts";
@@ -34,7 +35,10 @@ function writeTimelineFile(data: TimelineYear[]) {
       .map((x) => x.e);
   }
   const out = data.filter((y) => y.entries.length > 0).sort((p, q) => p.year - q.year);
-  writeFileSync(TIMELINE_FILE(), JSON.stringify(out, null, 2) + "\n");
+  // atomik (tmp → rename): autosimpan editor /timeline/write tidak boleh meninggalkan berkas setengah tertulis
+  const tmp = TIMELINE_FILE() + ".tmp";
+  writeFileSync(tmp, JSON.stringify(out, null, 2) + "\n");
+  renameSync(tmp, TIMELINE_FILE());
 }
 
 function insert(data: TimelineYear[], year: number, entry: Entry) {
@@ -76,8 +80,10 @@ export function updateTimelineEntry(year: number, index: number, entry: Entry, n
   const data = readTimelineFile();
   const y = data.find((d) => d.year === year);
   if (!y || !y.entries[index]) throw new Error("Pencapaian tidak ditemukan (mungkin sudah berubah). Muat ulang halaman.");
+  const old = y.entries[index];
   y.entries.splice(index, 1);
-  insert(data, newYear, entry);
+  // id stabil & tautan jurnal ikut terbawa (mis. dari "Tandai terlaksana")
+  insert(data, newYear, { ...entry, ...(old.id && !entry.id ? { id: old.id } : {}), ...(old.link && !entry.link ? { link: old.link } : {}) });
   writeTimelineFile(data);
 }
 
@@ -88,6 +94,121 @@ export function deleteTimelineEntry(year: number, index: number) {
   if (!y || !y.entries[index]) throw new Error("Pencapaian tidak ditemukan (mungkin sudah berubah). Muat ulang halaman.");
   y.entries.splice(index, 1);
   writeTimelineFile(data);
+}
+
+// ---- Editor halaman penuh /timeline/write: entri dirujuk lewat ID stabil (indeks bergeser tiap penulisan karena diurutkan ulang) ----
+const IMG_TL_DIR = () => path.join(process.cwd(), "public", "img", "timeline");
+const TL_IMG_RE = /\/img\/timeline\/([\w-]+\.(?:png|jpg|webp|gif))/g;
+const TL_IMG_NAME = /^[\w-]{1,60}\.(png|jpg|webp|gif)$/;
+const TL_MIME: Record<string, string> = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/gif": "gif" };
+
+function imagesOf(e: Entry | undefined): Set<string> {
+  const out = new Set<string>();
+  if (!e) return out;
+  const texts = typeof e.description === "string" ? [e.description] : Object.values(e.description ?? {});
+  for (const t of texts) for (const m of String(t).matchAll(TL_IMG_RE)) out.add(m[1]);
+  return out;
+}
+
+/** Hapus berkas gambar timeline yang tadinya dirujuk `before` tetapi tak lagi dirujuk entri mana pun. */
+function pruneTimelineImages(data: TimelineYear[], before: Set<string>) {
+  if (!before.size) return;
+  const live = new Set<string>();
+  for (const y of data) for (const e of y.entries) for (const n of imagesOf(e)) live.add(n);
+  for (const n of before) {
+    if (live.has(n) || !TL_IMG_NAME.test(n)) continue;
+    const f = path.join(IMG_TL_DIR(), n);
+    if (existsSync(f)) unlinkSync(f);
+  }
+}
+
+function locate(data: TimelineYear[], id: string): { y: TimelineYear; i: number } | null {
+  for (const y of data) {
+    const i = y.entries.findIndex((e) => e.id === id);
+    if (i >= 0) return { y, i };
+  }
+  return null;
+}
+
+/** Buka entri lama di editor: beri id bila belum ada (diff kecil — hanya entri yang dibuka). */
+export function openTimelineEntry(year: number, index: number): { year: number; entry: Entry } {
+  assertAdmin();
+  const data = readTimelineFile();
+  const y = data.find((d) => d.year === year);
+  const e = y?.entries[index];
+  if (!y || !e) throw new Error("Pencapaian tidak ditemukan (mungkin sudah berubah). Muat ulang halaman.");
+  if (!e.id) {
+    e.id = randomUUID();
+    writeTimelineFile(data);
+  }
+  return { year, entry: e };
+}
+
+export function getTimelineEntryById(id: string): { year: number; entry: Entry } | null {
+  assertAdmin();
+  const hit = locate(readTimelineFile(), id);
+  return hit ? { year: hit.y.year, entry: hit.y.entries[hit.i] } : null;
+}
+
+/** Simpan (upsert) entri berdasarkan id; tanggal di tahun lain → pindah tahun. `fallbackYear` dipakai bila tanpa tanggal. */
+export function upsertTimelineEntryById(id: string, entry: Entry, fallbackYear: number) {
+  assertAdmin();
+  const data = readTimelineFile();
+  const hit = locate(data, id);
+  const before = imagesOf(hit?.y.entries[hit.i]);
+  const year = entry.date ? Number(entry.date.slice(0, 4)) : (hit?.y.year ?? fallbackYear);
+  const next = { ...entry, id };
+  if (hit && hit.y.year === year) {
+    hit.y.entries[hit.i] = next; // posisi lama dipertahankan sampai diurutkan ulang
+  } else {
+    if (hit) hit.y.entries.splice(hit.i, 1);
+    insert(data, year, next);
+  }
+  writeTimelineFile(data);
+  pruneTimelineImages(data, before);
+  return year;
+}
+
+export function deleteTimelineEntryById(id: string) {
+  assertAdmin();
+  const data = readTimelineFile();
+  const hit = locate(data, id);
+  if (!hit) throw new Error("Pencapaian tidak ditemukan (mungkin sudah dihapus).");
+  const before = imagesOf(hit.y.entries[hit.i]);
+  hit.y.entries.splice(hit.i, 1);
+  writeTimelineFile(data);
+  pruneTimelineImages(data, before);
+}
+
+export type TimelineListItem = { id?: string; year: number; index: number; date?: string; kind?: string; title: Localized; story: boolean };
+
+/** Daftar ringkas semua entri untuk laci daftar editor (entri lama tanpa id dibuka lewat openTimelineEntry). */
+export function listTimelineEntries(): TimelineListItem[] {
+  assertAdmin();
+  return readTimelineFile().flatMap((y) =>
+    y.entries.map((e, index) => ({
+      id: e.id,
+      year: y.year,
+      index,
+      date: e.date,
+      kind: e.kind,
+      title: e.title,
+      story: Object.values(typeof e.description === "string" ? { en: e.description } : (e.description ?? {})).some((t) => String(t).trim()),
+    })),
+  );
+}
+
+/** Simpan gambar unggahan editor ke public/img/timeline/ (publik; dipangkas saat tak dirujuk lagi). Mengembalikan alamat /img/timeline/<nama>. */
+export function saveTimelineImage(mime: string, base64: string): string {
+  assertAdmin();
+  const ext = TL_MIME[mime];
+  if (!ext) throw new Error("Hanya gambar PNG, JPEG, WebP, atau GIF.");
+  const buf = Buffer.from(base64, "base64");
+  if (!buf.length || buf.length > 8 * 1024 * 1024) throw new Error("Ukuran gambar harus di bawah 8 MB.");
+  mkdirSync(IMG_TL_DIR(), { recursive: true });
+  const name = `${randomUUID()}.${ext}`;
+  writeFileSync(path.join(IMG_TL_DIR(), name), buf);
+  return `/img/timeline/${name}`;
 }
 
 export type ReadingNotesFile = Record<string, { read: number[]; notes: Record<string, string> }>;

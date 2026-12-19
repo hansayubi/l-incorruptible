@@ -1,7 +1,9 @@
 // Jembatan ke aplikasi desktop (Electron, electron/preload.cjs). Di browser biasa / website online `window.desktop` tidak ada.
 export type DesktopBridge = {
   platform: string;
-  setTitleBar: (color: string, symbolColor: string) => void;
+  windowControl: (action: "minimize" | "toggle-maximize" | "close") => void;
+  isMaximized: () => Promise<boolean>;
+  onMaximized: (cb: (on: boolean) => void) => () => void;
   onFullscreen: (cb: (on: boolean) => void) => () => void;
 };
 

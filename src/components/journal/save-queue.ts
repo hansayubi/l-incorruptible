@@ -7,21 +7,21 @@
 
 export type Draft = { date: string; title: string; body: string; mood?: string; tags?: string[] };
 export type SaveStatus = "idle" | "pending" | "saving" | "saved" | "error";
-export type SaveFn = (id: string, draft: Draft) => Promise<boolean>;
+export type SaveFn<D = Draft> = (id: string, draft: D) => Promise<boolean>;
 
-export class SaveQueue {
-  private drafts = new Map<string, Draft>();
+export class SaveQueue<D = Draft> {
+  private drafts = new Map<string, D>();
   private timer: ReturnType<typeof setTimeout> | undefined;
   private retryTimer: ReturnType<typeof setTimeout> | undefined;
   private running: Promise<void> | null = null;
   status: SaveStatus = "idle";
 
-  private save: SaveFn;
+  private save: SaveFn<D>;
   private onStatus: (s: SaveStatus) => void;
   private delay: number;
   private retryDelay: number;
 
-  constructor(save: SaveFn, onStatus: (s: SaveStatus) => void, delay = 1000, retryDelay = 8000) {
+  constructor(save: SaveFn<D>, onStatus: (s: SaveStatus) => void, delay = 1000, retryDelay = 8000) {
     this.save = save;
     this.onStatus = onStatus;
     this.delay = delay;
@@ -40,12 +40,12 @@ export class SaveQueue {
   }
 
   /** Draf terbaru yang belum tersimpan untuk satu entri (untuk dimuat ulang saat pindah balik). */
-  draftOf(id: string): Draft | undefined {
+  draftOf(id: string): D | undefined {
     return this.drafts.get(id);
   }
 
   /** Catat draf terbaru; kirim ke server ±1 detik setelah perubahan terakhir. */
-  set(id: string, draft: Draft) {
+  set(id: string, draft: D) {
     this.drafts.set(id, draft);
     clearTimeout(this.timer);
     clearTimeout(this.retryTimer);
@@ -67,7 +67,7 @@ export class SaveQueue {
 
   private async run() {
     while (this.drafts.size) {
-      const [id, draft] = this.drafts.entries().next().value as [string, Draft];
+      const [id, draft] = this.drafts.entries().next().value as [string, D];
       this.setStatus("saving");
       let ok = false;
       try {

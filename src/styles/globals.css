@@ -1245,8 +1245,7 @@ html[data-desktop] .page-scrollbar { top: var(--tb); }
 .desktop-titlebar {
   position: fixed; top: 0; left: 0; right: 0; z-index: 300; height: 36px;
   display: flex; align-items: center; gap: 0.75rem;
-  /* sisakan ruang untuk tombol native di kanan (titleBarOverlay) */
-  padding: 0 calc(100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, calc(100vw - 140px))) 0 0.75rem;
+  padding: 0 0 0 0.75rem;
   background: var(--color-paper); color: var(--color-ink);
   border-bottom: 3px double var(--color-brass);
   -webkit-app-region: drag; user-select: none;
@@ -1257,6 +1256,12 @@ html[data-desktop-fs] .desktop-titlebar { display: none; }
 .desktop-tb-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-umber); }
 .desktop-tb-btn { -webkit-app-region: no-drag; color: var(--color-brass); font-size: 1rem; line-height: 1; padding: 0.2rem 0.5rem; }
 .desktop-tb-btn:hover { color: var(--color-ink); }
+/* tombol jendela bergaya VS Code (46×36, ikon garis tipis; close = merah saat hover) */
+.desktop-wc { display: flex; align-self: stretch; margin-left: auto; -webkit-app-region: no-drag; }
+.desktop-wc-btn { width: 46px; display: grid; place-items: center; color: inherit; background: transparent; border: 0; padding: 0; cursor: default; }
+.desktop-wc-btn:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+.desktop-wc-btn:active { background: color-mix(in srgb, currentColor 24%, transparent); }
+.desktop-wc-close:hover, .desktop-wc-close:active { background: #e81123; color: #fff; }
 @media print { .desktop-titlebar { display: none; } html[data-desktop] body { padding-top: 0; } }
 
 /* MODE PELUNCURAN TERBATAS (src/lib/launch.ts, SiteLink.tsx): tautan/tombol fitur yang belum dibuka — redup, tidak bisa diklik.
@@ -1276,30 +1281,70 @@ html[data-desktop-fs] .desktop-titlebar { display: none; }
 
 /* ===== JURNAL PRIBADI (/journal, dev saja) — src/pages/JournalPage.tsx, src/components/journal/ =====
    Satu kolom ±680px, serif 20px / 1,6. Warna dari token situs (paper/ink/brass/umber); tombol memakai font sans sistem.
-   Di luar @layer supaya menang atas preflight. Navigasi (header[data-navbar]) meredup saat html[data-typing]. */
+   Di luar @layer supaya menang atas preflight. Navbar (header[data-navbar]) hilang & bilah halaman meredup saat html[data-typing]. */
 :root { --jr-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-.jr-page { position: relative; min-height: 70vh; padding-bottom: 6rem; }
-.jr-bar { position: sticky; top: 3.5rem; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-  padding: 0.35rem 0; margin-bottom: 1.5rem; background: var(--color-paper); border-bottom: 1px solid var(--color-fog);
-  font-family: var(--jr-sans); font-size: 0.85rem; color: var(--color-umber); transition: opacity 0.3s ease; }
-.jr-bar-right { display: flex; align-items: center; gap: 0.75rem; }
-.jr-status { min-width: 7.5rem; text-align: right; }
+/* Layar penuh: menutup seluruh jendela di atas navbar & latar situs (z 100; toast/drawer/menu di dalam atau di atasnya). */
+.jr-screen { position: fixed; inset: 0; z-index: 100; overflow-y: auto; overscroll-behavior: contain; background: var(--color-paper); }
+.jr-page { position: relative; min-height: 100vh; max-width: 64rem; margin: 0 auto; padding: 0 1.25rem 6rem; }
+.jr-bar { position: sticky; top: 0; z-index: 30; background: var(--color-paper); border-bottom: 1px solid var(--color-fog);
+  font-family: var(--jr-sans); font-size: 0.85rem; color: var(--color-umber); transition: opacity 0.3s ease; margin-bottom: 1.5rem; }
+.jr-bar-in { display: flex; align-items: center; justify-content: space-between; gap: 1rem; max-width: 64rem; margin: 0 auto; padding: 0.5rem 1.25rem; min-height: 3.5rem; }
+.jr-bar-left, .jr-bar-right { display: flex; align-items: center; gap: 0.75rem; min-width: 0; }
+.jr-brand { font-size: 1.5rem; line-height: 1; color: var(--color-ink); white-space: nowrap; }
+.jr-publish { padding: 0.35rem 0.95rem; border: 0; border-radius: 999px; background: var(--color-moss); color: #f1ecd9; font: 600 0.82rem var(--jr-sans); cursor: pointer; }
+.jr-publish:hover { filter: brightness(1.15); }
+.jr-publish:focus-visible { outline: 2px solid var(--color-brass); outline-offset: 2px; }
+/* Tema gelap layar tulis (gaya editor Medium): token warna situs ditimpa HANYA di dalam lembar ini. */
+.jr-screen.jr-dark { --color-paper: #191919; --color-ink: #e8e6e0; --color-olive: #d2cfc6; --color-umber: #9d998e; --color-fog: #34332f; --color-brass: #c3a063; color-scheme: dark; }
+.jr-status { min-width: 5.5rem; }
 .jr-status[data-state="error"] { color: #9b2c1f; font-weight: 600; }
 .jr-ghost { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.25rem; padding: 0 0.6rem; font-family: var(--jr-sans); font-size: 0.85rem;
   color: var(--color-umber); background: none; border: 0; cursor: pointer; border-radius: 4px; }
 .jr-ghost:hover { color: var(--color-ink); background: color-mix(in srgb, var(--color-fog) 45%, transparent); }
 .jr-ghost:focus-visible, .jr-btn:focus-visible, .jr-chip:focus-visible, .jr-item:focus-visible, .jr-plus-btn:focus-visible { outline: 2px solid var(--color-brass); outline-offset: 2px; }
 .jr-muted { font-family: var(--jr-sans); font-size: 0.9rem; color: var(--color-umber); }
-html[data-typing] header[data-navbar], html[data-typing] .jr-bar { opacity: 0.12; }
-html[data-typing] header[data-navbar]:focus-within, html[data-typing] .jr-bar:focus-within { opacity: 1; }
+html[data-typing] .jr-bar, html[data-typing] .jr-drawer { opacity: 0.12; }
+html[data-typing] .jr-bar:focus-within, html[data-typing] .jr-drawer:focus-within { opacity: 1; }
+/* Navbar situs: saat mengetik HILANG penuh (bukan sekadar redup); muncul lagi begitu mouse bergerak / layar disentuh. */
+html[data-typing] header[data-navbar] { opacity: 0; pointer-events: none; } /* (navbar kini sudah tertutup layar penuh; aturan ini tinggal pengaman) */
 header[data-navbar] { transition: opacity 0.3s ease; }
 
 .jr-col { max-width: 680px; margin: 0 auto; padding: 0 0.25rem 0 2.75rem; }
 .jr-date { position: relative; font-family: var(--jr-sans); font-size: 0.85rem; letter-spacing: 0.04em; color: var(--color-umber); margin-bottom: 0.75rem; }
-.jr-date label { position: relative; cursor: pointer; }
-.jr-date-input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
-.jr-date:hover span[aria-hidden] { text-decoration: underline dotted; text-underline-offset: 3px; }
-.jr-title { width: 100%; background: none; border: 0; outline: 0; padding: 0; margin-bottom: 0.5rem;
+.jr-dp { position: relative; display: inline-block; }
+.jr-dp-trigger { all: unset; cursor: pointer; font: inherit; letter-spacing: inherit; color: inherit; }
+.jr-dp-trigger:hover, .jr-dp-trigger[aria-expanded="true"] { text-decoration: underline dotted; text-underline-offset: 3px; }
+.jr-dp-trigger:focus-visible { outline: 2px solid var(--color-brass); outline-offset: 3px; border-radius: 2px; }
+.jr-dp-panel { position: absolute; z-index: 60; top: calc(100% + 0.4rem); left: 0; width: 17.5rem; padding: 0.7rem; background: var(--color-paper); color: var(--color-ink); border: 1px solid var(--color-fog); border-radius: 8px; box-shadow: 0 12px 32px rgba(0,0,0,0.28); font: 0.85rem var(--jr-sans); letter-spacing: 0; animation: dp-in 0.14s ease-out; }
+@keyframes dp-in { from { opacity: 0; transform: translateY(-4px); } }
+.jr-dp-head { display: flex; align-items: center; gap: 0.25rem; margin-bottom: 0.45rem; }
+.jr-dp-title { all: unset; flex: 1; cursor: pointer; font-weight: 700; font-size: 0.92rem; padding: 0.3rem 0.4rem; border-radius: 4px; }
+.jr-dp-title:hover:not(:disabled) { background: color-mix(in srgb, var(--color-fog) 45%, transparent); }
+.jr-dp-title:disabled { cursor: default; }
+.jr-dp-nav { all: unset; cursor: pointer; width: 1.9rem; height: 1.9rem; display: grid; place-items: center; border-radius: 50%; font-size: 1.25rem; line-height: 1; color: var(--color-umber); }
+.jr-dp-nav:hover { background: color-mix(in srgb, var(--color-fog) 55%, transparent); color: var(--color-ink); }
+.jr-dp-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.jr-dp-wk span { text-align: center; font-size: 0.7rem; color: var(--color-umber); padding: 0.15rem 0; text-transform: uppercase; letter-spacing: 0.04em; }
+.jr-dp-day { all: unset; position: relative; box-sizing: border-box; height: 2.15rem; display: grid; place-items: center; border-radius: 50%; cursor: pointer; font-variant-numeric: tabular-nums; }
+.jr-dp-day:hover:not(:disabled) { background: color-mix(in srgb, var(--color-fog) 55%, transparent); }
+.jr-dp-day:focus-visible { outline: 2px solid var(--color-brass); outline-offset: -2px; }
+.jr-dp-other { color: var(--color-umber); opacity: 0.45; }
+.jr-dp-day:disabled { opacity: 0.25; cursor: not-allowed; }
+.jr-dp-today { box-shadow: inset 0 0 0 1px var(--color-brass); }
+.jr-dp-sel, .jr-dp-day.jr-dp-sel:hover { background: var(--color-moss); color: #f1ecd9; opacity: 1; }
+.jr-dp-dot { position: absolute; bottom: 0.22rem; left: 50%; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--color-brass); }
+.jr-dp-sel .jr-dp-dot { background: #f1ecd9; }
+.jr-dp-pick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.3rem; padding: 0.2rem 0; }
+.jr-dp-cell { all: unset; cursor: pointer; text-align: center; padding: 0.75rem 0; border-radius: 6px; }
+.jr-dp-cell:hover { background: color-mix(in srgb, var(--color-fog) 55%, transparent); }
+.jr-dp-cell.jr-dp-sel:hover { background: var(--color-moss); }
+.jr-dp-foot { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.6rem; padding-top: 0.6rem; border-top: 1px solid var(--color-fog); }
+.jr-dp-type { flex: 1; min-width: 0; padding: 0.3rem 0.45rem; font: 0.8rem var(--jr-sans); color: var(--color-ink); background: color-mix(in srgb, var(--color-fog) 30%, transparent); border: 1px solid var(--color-fog); border-radius: 4px; }
+.jr-dp-type[aria-invalid] { border-color: #c0392b; }
+.jr-dp-link { all: unset; cursor: pointer; color: var(--color-brass); font-weight: 600; font-size: 0.8rem; white-space: nowrap; }
+.jr-dp-link:hover { text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) { .jr-dp-panel { animation: none; } }
+.jr-title { display: block; width: 100%; resize: none; overflow: hidden; overflow-wrap: anywhere; background: none; border: 0; outline: 0; padding: 0; margin-bottom: 0.5rem;
   font: 700 2.1rem/1.25 var(--font-playfair, Georgia), Georgia, serif; color: var(--color-ink); }
 .jr-title::placeholder { color: color-mix(in srgb, var(--color-umber) 68%, transparent); font-weight: 400; }
 
@@ -1349,10 +1394,22 @@ header[data-navbar] { transition: opacity 0.3s ease; }
 
 /* daftar jurnal */
 .jr-backdrop { position: fixed; inset: 0; z-index: 70; background: rgb(31 30 24 / 0.28); }
+/* Daftar tulisan = SIDEBAR PERMANEN di layar lebar (≥ 56rem): tetap di kiri, isi digeser lewat padding `.jr-screen`.
+   Di layar sempit ia tersembunyi dan hanya muncul sebagai laci (kelas .jr-drawer-open, dari menu ⋯ "daftar"). */
+.jr-drawer:not(.jr-drawer-open) { display: none; }
+.jr-narrow-only { display: block; }
+@media (min-width: 56rem) {
+  .jr-screen { padding-left: 19rem; }
+  .jr-drawer, .jr-drawer:not(.jr-drawer-open) { display: flex; z-index: 35; width: 19rem; box-shadow: none; animation: none; border-right: 1px solid var(--color-fog); }
+  .jr-drawer .jr-drawer-head .jr-ghost { display: none; }
+  .jr-backdrop, .jr-narrow-only { display: none; }
+}
 .jr-drawer { position: fixed; z-index: 80; top: 0; bottom: 0; left: 0; width: min(23rem, 92vw); display: flex; flex-direction: column;
   background: var(--color-paper); border-right: 1px solid var(--color-ink); box-shadow: 6px 0 24px rgb(31 30 24 / 0.18); font-family: var(--jr-sans); animation: jr-slide 0.2s ease; }
 @keyframes jr-slide { from { transform: translateX(-12%); opacity: 0; } to { transform: none; opacity: 1; } }
-.jr-drawer-head { display: flex; gap: 0.5rem; align-items: center; padding: 0.75rem; border-bottom: 1px solid var(--color-fog); }
+.jr-drawer-head { display: flex; gap: 0.5rem; align-items: center; padding: 0 0.75rem; box-sizing: border-box; height: 3.56rem; flex-shrink: 0; border-bottom: 1px solid var(--color-fog); }
+.jr-year-filter { display: flex; padding: 0.5rem 0.75rem; flex-shrink: 0; border-bottom: 1px solid var(--color-fog); }
+.jr-year-filter .jr-search { cursor: pointer; }
 .jr-search { flex: 1; min-width: 0; min-height: 2.25rem; padding: 0 0.6rem; background: color-mix(in srgb, var(--color-fog) 35%, transparent); border: 1px solid var(--color-fog); border-radius: 4px; color: var(--color-ink); font: 0.9rem var(--jr-sans); }
 .jr-drawer-body { flex: 1; overflow-y: auto; padding: 0.9rem 0.75rem 2rem; }
 .jr-month { font: 600 0.72rem var(--jr-sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-brass); margin: 0 0.25rem 0.4rem; }
@@ -1370,7 +1427,7 @@ header[data-navbar] { transition: opacity 0.3s ease; }
 .jr-menu button { text-align: left; min-height: 2.25rem; padding: 0 0.7rem; border: 0; background: none; color: var(--color-ink); font: 0.88rem var(--jr-sans); cursor: pointer; border-radius: 3px; }
 .jr-menu button:hover, .jr-menu button:focus-visible { background: color-mix(in srgb, var(--color-brass) 16%, transparent); outline: 0; }
 .jr-menu-note { margin: 0.2rem 0 0; padding: 0.4rem 0.7rem 0.2rem; border-top: 1px solid var(--color-fog); font-size: 0.78rem; color: var(--color-umber); }
-.jr-toast { position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%); z-index: 90; display: flex; gap: 1rem; align-items: center; max-width: 92vw; padding: 0.6rem 1rem; background: var(--color-ink); color: var(--color-paper); font: 0.88rem var(--jr-sans); border-radius: 6px; box-shadow: 0 6px 20px rgb(31 30 24 / 0.35); }
+.jr-toast { position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%); z-index: 120; display: flex; gap: 1rem; align-items: center; max-width: 92vw; padding: 0.6rem 1rem; background: var(--color-ink); color: var(--color-paper); font: 0.88rem var(--jr-sans); border-radius: 6px; box-shadow: 0 6px 20px rgb(31 30 24 / 0.35); }
 .jr-toast button { background: none; border: 0; color: var(--color-gold); font: 600 0.88rem var(--jr-sans); cursor: pointer; text-decoration: underline; }
 .jr-meta { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--color-fog); font-family: var(--jr-sans); display: flex; flex-direction: column; gap: 0.75rem; }
 .jr-moods, .jr-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
@@ -1390,3 +1447,22 @@ header[data-navbar] { transition: opacity 0.3s ease; }
   .jr-drawer { animation: none; }
 }
 @media print { .jr-bar, .jr-mobilebar, .jr-drawer { display: none; } }
+
+/* Jam pasir kertas Countdown (HourglassGlyph.tsx): butir pasir menetes dari leher ke tumpukan bawah. */
+@keyframes hg-fall {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateY(46px); opacity: 1; }
+}
+.hg-grain { animation: hg-fall 0.9s ease-in infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .hg-grain { animation: none; opacity: 0; }
+}
+
+/* Layar loading penuh antar halaman (PageLoader.tsx): muncul seketika menutup halaman baru, memudar saat font/halaman/gambar siap. */
+@keyframes loader-out { to { opacity: 0; visibility: hidden; } }
+.page-loader-out { animation: loader-out 0.28s ease forwards; pointer-events: none; }
+@keyframes loader-pulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+.page-loader-mark { animation: loader-pulse 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .page-loader-out { animation-duration: 0.01s; } .page-loader-mark { animation: none; } }
+@media print { .page-loader { display: none !important; } }

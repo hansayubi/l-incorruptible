@@ -1,4 +1,5 @@
 import { lazy, Suspense } from "react";
+import { PageLoader } from "@/components/PageLoader";
 import { Route, Routes, useLocation } from "react-router";
 import { LIMITED } from "@/lib/launch";
 import { Footer } from "@/components/Footer";
@@ -38,6 +39,8 @@ const GammaItemPage = import.meta.env.DEV ? lazy(() => import("@/pages/GammaItem
 const MindPalacePage = import.meta.env.DEV ? lazy(() => import("@/pages/MindPalacePage")) : null;
 // Jurnal pribadi (/journal, editor TipTap) — dev saja
 const JournalPage = import.meta.env.DEV ? lazy(() => import("@/pages/JournalPage")) : null;
+// Editor entri Timeline halaman penuh (/timeline/write, ala Jurnal) — dev saja
+const TimelineWritePage = import.meta.env.DEV ? lazy(() => import("@/pages/TimelineWritePage")) : null;
 // The Editor's Study (ruang kerja 3D, three.js) — dev saja
 const StudyPage = import.meta.env.DEV ? lazy(() => import("@/pages/StudyPage")) : null;
 // Transisi masuk Mind Palace (hologram otak): dipasang di luar rute supaya bertahan saat halaman berganti. Dev saja.
@@ -87,6 +90,7 @@ export function App() {
     <>
     {transition}
     <LangProvider>
+      <PageLoader />
       <MusicProvider>
         {/* Lapisan latar: warna dasar (body) → gambar pilihan pengunjung → jam dinding & ornamen → lembar koran → vignette */}
         <BackgroundImage />
@@ -99,7 +103,7 @@ export function App() {
         <main className="flex-1 w-full px-4 sm:px-6 py-8">
           {/* Transisi antar halaman: konten dibungkus kunci path → pudar 0,3 dtk tiap pindah halaman (.page-fade di globals.css) */}
           <div key={pathname} className="page-fade">
-          <Suspense fallback={<p className="italic text-umber">Memuat…</p>}>
+          <Suspense fallback={<p data-route-fallback className="italic text-umber">Memuat…</p>}>
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/contact" element={<ContactPage />} />
@@ -114,6 +118,7 @@ export function App() {
                   {MindPalacePage && <Route path="/gamma/mind-palace" element={<MindPalacePage />} />}
                   {GammaItemPage && <Route path="/gamma/:slug" element={<GammaItemPage />} />}
                   {StudyPage && <Route path="/study" element={<StudyPage />} />}
+                  {TimelineWritePage && <Route path="/timeline/write" element={<TimelineWritePage />} />}
                   {JournalPage && <Route path="/journal" element={<JournalPage />} />}
                   <Route path="/changelog" element={<ChangelogPage />} />
                   <Route path="/calendar" element={<CalendarPage />} />

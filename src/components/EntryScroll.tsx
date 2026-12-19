@@ -1,5 +1,7 @@
 import { useEffect, useRef } from "react";
-import { L, LParagraphs, T } from "@/components/i18n/LangProvider";
+import { L, T } from "@/components/i18n/LangProvider";
+import { RichText } from "@/components/RichText";
+import { Link } from "@/components/SiteLink";
 import { useLang } from "@/components/i18n/lang-context";
 import { DICT, LANG_HTML, pick } from "@/lib/i18n";
 import { getProfile } from "@/lib/content";
@@ -82,9 +84,17 @@ export default function EntryScroll({ entry, onClose }: { entry: TimelineEntry; 
 
           <div className="rule-thin" />
           {story ? (
-            <LParagraphs v={entry.description} className="leading-relaxed text-olive" />
+            <RichText text={story} className="leading-relaxed text-olive" />
           ) : (
             <p className="text-center italic text-umber">{t["tl.noStory"]}</p>
+          )}
+
+          {entry.link && (
+            <p className="text-center">
+              <Link to={entry.link} className="text-btn">
+                {t["tl.readJournal"]}
+              </Link>
+            </p>
           )}
 
           <div className="flex justify-center border-t border-umber/40 pt-3">

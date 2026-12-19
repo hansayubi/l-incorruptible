@@ -1,33 +1,19 @@
 import { asset } from "@/lib/asset";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation } from "react-router";
 import { Link } from "@/components/SiteLink";
 import { getDesktop, type DesktopBridge } from "@/lib/desktop";
 
-// Bilah judul jendela aplikasi desktop (ala Photoshop/Adobe). Tombol minimize/maximize/close tetap NATIVE (titleBarOverlay,
-// snap layout Windows 11), tetapi warnanya disamakan dengan tema web lewat `desktop.setTitleBar`. Bilah ini hanya ada di
+// Bilah judul jendela aplikasi desktop (ala Photoshop/Adobe). Tombol minimize/maximize/close DIGAMBAR di sini bergaya VS Code
+// (ikon garis tipis 46×36 px, merah saat hover di tombol close, ikon "restore" saat jendela maximize) dan mengendalikan jendela
+// lewat IPC (`desktop.windowControl`). Warna ikut tema bilah (currentColor), jadi tak perlu sinkron warna lagi. Bilah ini hanya ada di
 // aplikasi Electron: di browser/website online `window.desktop` tidak ada → tidak dirender (hidrasi aman, state diisi setelah mount).
 // Layar penuh (F11) menyembunyikan bilah (--tb: 0). Halaman Mind Palace = palet gelap (.mind-dark).
-
-/** Normalkan warna CSS apa pun (rgb, color(srgb…), color-mix hasil hitung) menjadi #rrggbb lewat kanvas. */
-function toHex(css: string): string | null {
-  try {
-    const c = document.createElement("canvas").getContext("2d");
-    if (!c) return null;
-    c.fillStyle = "#000";
-    c.fillStyle = css;
-    c.fillRect(0, 0, 1, 1);
-    const [r, g, b] = c.getImageData(0, 0, 1, 1).data;
-    return "#" + [r, g, b].map((v) => v.toString(16).padStart(2, "0")).join("");
-  } catch {
-    return null;
-  }
-}
 
 export function DesktopTitleBar() {
   const [desktop, setDesktop] = useState<DesktopBridge | undefined>();
   const [title, setTitle] = useState("");
-  const barRef = useRef<HTMLDivElement>(null);
+  const [maxed, setMaxed] = useState(false);
   const { pathname } = useLocation();
   const dark = pathname === "/gamma/mind-palace";
 
@@ -58,27 +44,21 @@ export function DesktopTitleBar() {
     return () => mo.disconnect();
   }, [desktop]);
 
-  // sinkron warna tombol native dengan tema (kertas/tinta, atau palet gelap di Mind Palace)
+  // status maximize (ikon maximize ⇄ restore)
   useEffect(() => {
     if (!desktop) return;
-    const sync = () => {
-      const el = barRef.current;
-      if (!el) return;
-      const cs = getComputedStyle(el);
-      const bg = toHex(cs.backgroundColor);
-      const fg = toHex(cs.color);
-      if (bg && fg) desktop.setTitleBar(bg, fg);
+    let alive = true;
+    void desktop.isMaximized().then((m) => alive && setMaxed(m), () => {});
+    const off = desktop.onMaximized(setMaxed);
+    return () => {
+      alive = false;
+      off();
     };
-    sync();
-    const mo = new MutationObserver(sync);
-    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["style", "class", "data-display"] });
-    return () => mo.disconnect();
-  }, [desktop, dark]);
+  }, [desktop]);
 
   if (!desktop) return null;
   return (
     <div
-      ref={barRef}
       data-snapshot-skip
       className={`desktop-titlebar print:hidden ${dark ? "mind-dark" : ""}`}
     >
@@ -90,6 +70,29 @@ export function DesktopTitleBar() {
       <button type="button" className="desktop-tb-btn" title="Muat ulang (Ctrl+R)" aria-label="Muat ulang" onClick={() => window.location.reload()}>
         ↻
       </button>
+      <div className="desktop-wc">
+        <button type="button" className="desktop-wc-btn" aria-label="Minimize" title="Minimize" onClick={() => desktop.windowControl("minimize")}>
+          <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden><path d="M0 5.5h10" stroke="currentColor" strokeWidth="1" fill="none" /></svg>
+        </button>
+        <button
+          type="button"
+          className="desktop-wc-btn"
+          aria-label={maxed ? "Restore" : "Maximize"}
+          title={maxed ? "Restore" : "Maximize"}
+          onClick={() => desktop.windowControl("toggle-maximize")}
+        >
+          {maxed ? (
+            <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden>
+              <path d="M2.5 2.5V.5h7v7h-2M.5 2.5h7v7h-7z" stroke="currentColor" strokeWidth="1" fill="none" />
+            </svg>
+          ) : (
+            <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden><rect x="0.5" y="0.5" width="9" height="9" stroke="currentColor" strokeWidth="1" fill="none" /></svg>
+          )}
+        </button>
+        <button type="button" className="desktop-wc-btn desktop-wc-close" aria-label="Close" title="Close" onClick={() => desktop.windowControl("close")}>
+          <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden><path d="M0 0l10 10M10 0L0 10" stroke="currentColor" strokeWidth="1" fill="none" /></svg>
+        </button>
+      </div>
     </div>
   );
 }

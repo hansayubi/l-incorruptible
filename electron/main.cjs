@@ -181,9 +181,8 @@ function createMain() {
     title: "L'Incorruptible",
     backgroundColor: "#f5eedc",
     autoHideMenuBar: true,
-    // Bilah judul digambar halaman web (DesktopTitleBar); tombol native tetap ada & warnanya mengikuti tema (IPC "titlebar").
+    // Bilah judul DAN tombol minimize/maximize/close digambar halaman web (DesktopTitleBar, gaya VS Code); IPC "win" mengendalikan jendela.
     titleBarStyle: "hidden",
-    titleBarOverlay: { color: "#f5eedc", symbolColor: "#1f1e18", height: 36 },
     icon: path.join(PROJECT, "public", "favicon.ico"),
     webPreferences: { preload: path.join(__dirname, "preload.cjs"), contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: false },
   });
@@ -229,6 +228,8 @@ function createMain() {
     }
   });
 
+  main.on("maximize", () => main.webContents.send("maximized", true));
+  main.on("unmaximize", () => main.webContents.send("maximized", false));
   main.on("enter-full-screen", () => main.webContents.send("fullscreen", true));
   main.on("leave-full-screen", () => main.webContents.send("fullscreen", false));
   main.on("close", saveBounds);
@@ -307,16 +308,13 @@ function fail(message) {
 
 ipcMain.on("splash-close", () => app.quit());
 
-const COLOR = /^#[0-9a-f]{6}$/i;
-ipcMain.on("titlebar", (e, d) => {
+ipcMain.on("win", (e, action) => {
   if (!main || main.isDestroyed() || e.sender !== main.webContents) return;
-  if (!d || !COLOR.test(d.color) || !COLOR.test(d.symbolColor)) return;
-  try {
-    main.setTitleBarOverlay({ color: d.color, symbolColor: d.symbolColor, height: 36 });
-  } catch {
-    /* platform tanpa overlay */
-  }
+  if (action === "minimize") main.minimize();
+  else if (action === "toggle-maximize") main.isMaximized() ? main.unmaximize() : main.maximize();
+  else if (action === "close") main.close();
 });
+ipcMain.handle("win-state", (e) => !!main && !main.isDestroyed() && e.sender === main.webContents && main.isMaximized());
 
 app.on("window-all-closed", () => app.quit());
 app.on("before-quit", () => {

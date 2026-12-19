@@ -9,12 +9,15 @@ export default function JournalList({
   onOpen,
   onRestore,
   onClose,
+  open,
 }: {
   entries: JournalEntry[];
   currentId: string;
   onOpen: (id: string) => void;
   onRestore: (id: string) => void;
   onClose: () => void;
+  /** laci terbuka (layar sempit); di layar lebar daftar selalu tampil sebagai sidebar */
+  open: boolean;
 }) {
   const [q, setQ] = useState("");
   const live = useMemo(() => entries.filter((e) => !e.deletedAt && !isBlank(e)), [entries]);
@@ -27,7 +30,7 @@ export default function JournalList({
   const groups = useMemo(() => groupByMonth(shown), [shown]);
 
   return (
-    <aside className="jr-drawer" aria-label="Daftar jurnal">
+    <aside className={`jr-drawer ${open ? "jr-drawer-open" : ""}`} aria-label="Daftar jurnal">
       <div className="jr-drawer-head">
         <input
           type="search"
