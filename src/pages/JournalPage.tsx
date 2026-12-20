@@ -448,7 +448,7 @@ export default function JournalPage() {
                   <button role="menuitem" type="button" onClick={() => void doExport("json")}>Ekspor JSON</button>
                   <button role="menuitem" type="button" onClick={() => importRef.current?.click()}>Impor JSON</button>
                   <button role="menuitem" type="button" onClick={() => void removeCurrent()}>Hapus tulisan ini</button>
-                  {cur.published && <p className="jr-menu-note">Dipublish di {cur.published.series}</p>}
+                  {cur.published && <p className="jr-menu-note">{cur.published.private ? "Privat (dev saja) di" : "Dipublish di"} {cur.published.series}</p>}
                   <p className="jr-menu-note">{words} kata</p>
                 </div>
               </>

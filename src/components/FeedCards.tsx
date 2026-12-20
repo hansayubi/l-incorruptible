@@ -102,7 +102,7 @@ function Card({ e, i, series }: { e: HobbyEntry; i: number; series: HobbySection
     });
   };
 
-  const titleCls = "font-display font-bold text-xl sm:text-2xl leading-snug after:absolute after:inset-0";
+  const titleCls = "font-display font-bold text-xl sm:text-2xl leading-snug";
   const title = <L v={e.title} />;
   const iconBtn = "relative z-10 grid h-8 w-8 place-items-center rounded-full text-umber transition-colors hover:bg-fog/60 hover:text-ink focus-visible:bg-fog/60 focus-visible:outline-none";
 
@@ -118,6 +118,12 @@ function Card({ e, i, series }: { e: HobbyEntry; i: number; series: HobbySection
             <time dateTime={art?.date}>{dateStr}</time>
           </>
         )}
+        {e.private && (
+          <>
+            <span aria-hidden>·</span>
+            <span className="border border-umber/50 px-1 text-[0.6rem]">{t["feed.private"]}</span>
+          </>
+        )}
         {art && (
           <>
             <span aria-hidden>·</span>
@@ -130,11 +136,11 @@ function Card({ e, i, series }: { e: HobbyEntry; i: number; series: HobbySection
         <div className="min-w-0 flex-1">
           <h3 className={titleCls}>
             {to ? (
-              <Link to={to} className="decoration-brass/40 decoration-1 underline-offset-4 group-hover:text-brass group-hover:underline">
+              <Link to={to} className="decoration-brass/40 decoration-1 underline-offset-4 group-hover:text-brass group-hover:underline after:absolute after:inset-0">
                 {title}
               </Link>
             ) : href ? (
-              <a href={href} target="_blank" rel="noopener noreferrer" className="decoration-brass/40 decoration-1 underline-offset-4 group-hover:text-brass group-hover:underline">
+              <a href={href} target="_blank" rel="noopener noreferrer" className="decoration-brass/40 decoration-1 underline-offset-4 group-hover:text-brass group-hover:underline after:absolute after:inset-0">
                 {title}
                 <span aria-hidden className="ml-1 text-brass">↗</span>
               </a>

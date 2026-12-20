@@ -28,7 +28,8 @@ export function getTimeline(): TimelineYear[] {
   return timeline;
 }
 
-const hobbies = hobbiesJson as Hobby[];
+const publicHobbies = hobbiesJson as Hobby[];
+let hobbies = publicHobbies;
 
 export function getHobbies(): Hobby[] {
   return hobbies;
@@ -36,6 +37,30 @@ export function getHobbies(): Hobby[] {
 
 export function getHobby(slug: string | undefined): Hobby | undefined {
   return hobbies.find((h) => h.slug === slug);
+}
+
+// Tulisan jurnal PRIVAT (hanya mode dev). Data dimuat dari API dev oleh src/lib/private-content.ts; di build online tak pernah terisi
+// (tak ada API-nya), jadi `hobbies`/`getArticle` tetap hanya konten publik.
+export type PrivateRecord = { slug: string; series: string; heading: Localized; article: Article; row: HobbyEntry };
+let privateRecords: PrivateRecord[] = [];
+export function setPrivateContent(recs: PrivateRecord[]) {
+  privateRecords = recs;
+  hobbies = publicHobbies;
+  if (!recs.length) return;
+  hobbies = publicHobbies.map((h) => {
+    if (h.slug !== "journal") return h;
+    const sections = h.sections.map((s) => ({ ...s, entries: [...s.entries] }));
+    for (const r of recs) {
+      let sec = sections.find((s) => (typeof s.heading === "string" ? s.heading : s.heading.en) === r.series);
+      if (!sec) {
+        sec = { heading: r.heading, layout: "list", feed: true, expandable: true, placeholders: 0, entries: [] };
+        sections.push(sec);
+      }
+      sec.entries = [r.row, ...sec.entries]; // privat tampil di atas (terbaru)
+      sec.placeholders = 0;
+    }
+    return { ...h, sections };
+  });
 }
 
 // Artikel orang lain yang dimuat ulang (/articles/:slug), ditautkan dari The Socionics Reader di halaman Reading.
@@ -64,7 +89,7 @@ export function getPublications(): Article[] {
     .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
 }
 export function getArticle(slug: string | undefined): Article | undefined {
-  return articles.find((a) => a.slug === slug);
+  return articles.find((a) => a.slug === slug) ?? privateRecords.find((r) => r.slug === slug)?.article;
 }
 
 // Halaman Hall of Fame (/hall-of-fame): sorotan pencapaian, struktur Hobby. Tautan di bawah judul masthead.

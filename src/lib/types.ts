@@ -136,6 +136,8 @@ export type HobbyEntry = {
   src?: string;
   /** Progress bar diambil dari penyimpanan browser, bukan dari `chaptersRead` (kini hanya "quran": src/lib/quran-progress.ts). */
   live?: "quran";
+  /** Tulisan jurnal PRIVAT (hanya tampil di mode dev; digabung dari private/ oleh src/lib/private-content.ts). */
+  private?: boolean;
   /** Judul jadi tautan ke halaman lain (mis. "/ayubi-group"). */
   to?: string;
   /** Tautan ke situs luar (dibuka di tab baru), mis. portofolio seni. */
@@ -227,6 +229,8 @@ export type TimelineEntry = { /** uuid stabil (diberi saat dibuka di editor /tim
   area?: string;
   phase?: number;
   status?: string;
+  /** Alasan rencana TIDAK terpenuhi (diisi di dialog "Plan fulfilled" bila memilih Tidak; teks bebas, tampil di EntryScroll). */
+  reason?: string;
   /** Alamat dalam situs (mis. /articles/slug) — dipakai catatan yang berasal dari jurnal yang dipublish; tampil sebagai tautan di EntryScroll. */
   link?: string;
 };
@@ -252,6 +256,8 @@ export type JournalEntry = {
     slug: string;
     at: string;
     home: boolean;
+    /** Terbit PRIVAT (hanya pemilik, tersimpan di private/, tampil di mode dev saja) — bukan di content/. */
+    private?: boolean;
     /** Terjemahan yang pernah diketik di dialog publish (supaya terisi lagi saat "Perbarui versi publik"). */
     tr?: Partial<Record<"en" | "ja", { title: string; text: string }>>;
     /** Catatan Timeline yang dibuat dari publish ini (id entri Timeline + jenis & level yang dipilih). */

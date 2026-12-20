@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { blockCount } from "@/components/journal/tr-langs";
 import { adminApi } from "@/lib/admin-api";
+import { refreshPrivateContent } from "@/lib/private-content";
 import { pick } from "@/lib/i18n";
 import { KINDS, defaultLevelFor, levelsFor } from "@/lib/timeline-levels";
 import type { JournalEntry } from "@/lib/types";
@@ -43,6 +44,8 @@ export default function PublishDialog({
   const [tab, setTab] = useState<Tab>("id");
   const [title, setTitle] = useState<Record<Tab, string>>({ id: entry.title, en: entry.drafts?.en?.title ?? pub?.tr?.en?.title ?? "", ja: entry.drafts?.ja?.title ?? pub?.tr?.ja?.title ?? "" });
   const [text, setText] = useState<Record<Tab, string>>({ id: entry.body, en: entry.drafts?.en?.text ?? pub?.tr?.en?.text ?? "", ja: entry.drafts?.ja?.text ?? pub?.tr?.ja?.text ?? "" });
+  const [vis, setVis] = useState<"public" | "private">(pub?.private ? "private" : "public");
+  const isPriv = vis === "private";
   const [home, setHome] = useState(pub?.home ?? false);
   const [tlOn, setTlOn] = useState(!!pub?.timeline);
   const [tlKind, setTlKind] = useState<string>(pub?.timeline?.kind ?? "volitional");
@@ -82,8 +85,9 @@ export default function PublishDialog({
       ...(choice === NEW ? { newSeries: { en: nEn, id: nId || undefined, ja: nJa || undefined } } : { series: choice }),
       title: { id: title.id, en: title.en, ja: title.ja },
       text: { en: text.en, ja: text.ja },
-      home,
-      timeline: tlOn ? { kind: tlKind, level: tlLevel } : null,
+      home: home && !isPriv,
+      visibility: vis,
+      timeline: tlOn && !isPriv ? { kind: tlKind, level: tlLevel } : null,
     };
     const res = pub ? await adminApi.updateJournalPublication(payload) : await adminApi.publishJournal(payload);
     setBusy(false);
@@ -91,8 +95,9 @@ export default function PublishDialog({
       setError(res.message);
       return;
     }
+    await refreshPrivateContent(); // tulisan privat dibaca klien dev dari API
     dlg.current?.close();
-    onDone(res.message, tlOn || !!pub?.timeline);
+    onDone(res.message, (tlOn && !isPriv) || !!pub?.timeline);
   }
 
   return (
@@ -112,13 +117,25 @@ export default function PublishDialog({
       >
         <header>
           <h2 id="pub-title" className="type-section font-display">
-            {pub ? "Perbarui versi publik" : "Publikasikan tulisan ini"}
+            {pub ? (isPriv ? "Perbarui tulisan privat" : "Perbarui versi publik") : isPriv ? "Simpan sebagai tulisan privat" : "Publikasikan tulisan ini"}
           </h2>
           <p className="text-sm italic text-umber mt-1">{entryName(entry)}</p>
         </header>
 
+        <fieldset className="border border-fog p-3 space-y-2">
+          <legend className="px-1 text-xs uppercase tracking-[0.14em] text-umber">Siapa yang bisa membaca</legend>
+          <label className="flex items-start gap-2 text-sm">
+            <input type="radio" name="pub-vis" checked={!isPriv} onChange={() => setVis("public")} className="mt-1" />
+            <span><b>Publik</b>: tampil di website setelah tombol Publish di masthead ditekan.</span>
+          </label>
+          <label className="flex items-start gap-2 text-sm">
+            <input type="radio" name="pub-vis" checked={isPriv} onChange={() => setVis("private")} className="mt-1" />
+            <span><b>Hanya saya</b>: tersimpan di laptop (folder private/), tampil sebagai kartu bertanda “Privat” di mode dev, tidak pernah ikut Publish atau online.</span>
+          </label>
+        </fieldset>
+
         <p className="border-l-2 border-brass bg-fog/25 px-3 py-2 text-sm text-olive">
-          Ini akan tampil di website publik setelah tombol <b>Publish</b> di masthead ditekan. Yang ikut: judul, isi, gambar yang dipakai, dan tanggal tulisan.
+          {isPriv ? "Yang ikut: judul, isi, gambar yang dipakai, dan tanggal tulisan. " : "Yang ikut ke publik: judul, isi, gambar yang dipakai, dan tanggal tulisan. "}
           Suasana hati dan tag tidak ikut. Format tebal, miring, dan tautan jadi teks biasa.
         </p>
 
@@ -206,16 +223,16 @@ export default function PublishDialog({
         })}
 
         <label className="flex items-start gap-2 text-sm">
-          <input type="checkbox" checked={home} onChange={(e) => setHome(e.target.checked)} className="mt-1" />
-          <span>Tampilkan juga di “Latest Publications” (halaman depan, kategori Journal)</span>
+          <input type="checkbox" checked={home && !isPriv} disabled={isPriv} onChange={(e) => setHome(e.target.checked)} className="mt-1" />
+          <span className={isPriv ? "opacity-50" : ""}>Tampilkan juga di “Latest Publications” (halaman depan, kategori Journal)</span>
         </label>
 
         <div className="space-y-2">
           <label className="flex items-start gap-2 text-sm">
-            <input type="checkbox" checked={tlOn} onChange={(e) => setTlOn(e.target.checked)} className="mt-1" />
-            <span>Catat juga di Timeline (tanggal tulisan ini; kartunya menaut ke tulisan yang dipublish)</span>
+            <input type="checkbox" checked={tlOn && !isPriv} disabled={isPriv} onChange={(e) => setTlOn(e.target.checked)} className="mt-1" />
+            <span className={isPriv ? "opacity-50" : ""}>Catat juga di Timeline (tanggal tulisan ini; kartunya menaut ke tulisan yang dipublish)</span>
           </label>
-          {tlOn && (
+          {tlOn && !isPriv && (
             <fieldset className="grid gap-3 sm:grid-cols-2 border border-fog p-3">
               <legend className="px-1 text-xs uppercase tracking-[0.14em] text-umber">Catatan Timeline</legend>
               <div>
@@ -250,7 +267,7 @@ export default function PublishDialog({
               </div>
             </fieldset>
           )}
-          {!tlOn && pub?.timeline && <p className="text-sm text-[#8a4b12]">Catatan di Timeline yang dibuat dari tulisan ini akan dihapus.</p>}
+          {(!tlOn || isPriv) && pub?.timeline && <p className="text-sm text-[#8a4b12]">Catatan di Timeline yang dibuat dari tulisan ini akan dihapus.</p>}
         </div>
 
         {error && <p role="alert" className="text-sm font-bold text-[#9b2c1f]">{error}</p>}
@@ -260,7 +277,7 @@ export default function PublishDialog({
             Batal
           </button>
           <button type="submit" className="text-btn" disabled={busy || !series}>
-            {busy ? "Memproses…" : pub ? "Perbarui" : "Publikasikan"}
+            {busy ? "Memproses…" : pub ? "Perbarui" : isPriv ? "Simpan privat" : "Publikasikan"}
           </button>
         </div>
       </form>

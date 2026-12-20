@@ -13,6 +13,8 @@ export type PublishPayload = {
   title: { id?: string; en?: string; ja?: string };
   text: { id?: string; en?: string; ja?: string };
   home: boolean;
+  /** "private" = hanya pemilik (tersimpan di private/, tampil di dev saja); bawaan publik. */
+  visibility?: "public" | "private";
   /** Catat juga di Timeline (jenis + level); null/tanpa = tidak (atau cabut catatan yang sudah ada). */
   timeline?: { kind: string; level: string } | null;
 };
@@ -20,7 +22,7 @@ export type PublishPayload = {
 /** Kolom Life Plan opsional pada catatan timeline. */
 export type TimelineListItem = { id?: string; year: number; index: number; date?: string; kind?: string; title: Localized; story: boolean };
 export type TimelineSaveInput = { id: string; year: number; title: Localized; description: Localized; date?: string; level?: string; kind?: string } & TimelineExtra;
-type TimelineExtra = { area?: string; phase?: number; status?: string };
+type TimelineExtra = { area?: string; phase?: number; status?: string; reason?: string };
 
 async function call<T>(path: string, method = "GET", body?: unknown): Promise<T> {
   const res = await fetch(BASE + path, {
@@ -53,6 +55,7 @@ export const adminApi = {
     action<ActionResult & { added?: number; skipped?: number }>("/journal/import", "POST", { entries }),
   uploadJournalImage: (mime: string, data: string) =>
     action<ActionResult & { name?: string }>("/journal/image", "POST", { mime, data }),
+  privatePublished: () => call<import("./content").PrivateRecord[]>("/journal/private-published"),
   journalSeries: () => call<{ heading: string; label: string }[]>("/journal/series"),
   publishJournal: (input: PublishPayload) => action<ActionResult & { slug?: string; series?: string }>("/journal/publish", "POST", input),
   updateJournalPublication: (input: PublishPayload) => action<ActionResult & { slug?: string; series?: string }>("/journal/publish/update", "POST", input),

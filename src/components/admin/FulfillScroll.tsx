@@ -39,8 +39,10 @@ export default function FulfillScroll({ year, index, entry, onClose }: Props) {
   const t = DICT[lang];
   const dlg = useRef<HTMLDialogElement>(null);
   const [date, setDate] = useState(today);
+  const [done, setDone] = useState(true); // terpenuhi? Tidak → tetap pindah ke "yang telah dijalani" (jenis & level pilihan = alasannya), status Batal / berubah
   const [kind, setKind] = useState("volitional");
   const [level, setLevel] = useState(() => suggestLevel("volitional", entry.level));
+  const [reason, setReason] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
@@ -63,7 +65,8 @@ export default function FulfillScroll({ year, index, entry, onClose }: Props) {
         date,
         area: entry.area,
         phase: entry.phase,
-        status: "done",
+        status: done ? "done" : "cancelled",
+        reason: done ? undefined : reason.trim() || undefined,
       })
       .catch((e: Error) => ({ ok: false, message: e.message }));
     setBusy(false);
@@ -112,6 +115,26 @@ export default function FulfillScroll({ year, index, entry, onClose }: Props) {
             <p className="mt-1 text-xs italic text-umber">{t["tl.date.hint"]}</p>
           </div>
 
+          <fieldset>
+            <legend className={label}>{t["tl.fulfill.ask"]}</legend>
+            <div className="flex gap-6 text-base">
+              {([true, false] as const).map((v) => (
+                <label key={String(v)} className="flex items-center gap-2">
+                  <input type="radio" name="ff-done" checked={done === v} onChange={() => setDone(v)} />
+                  {v ? t["tl.fulfill.yes"] : t["tl.fulfill.no"]}
+                </label>
+              ))}
+            </div>
+            {!done && <p className="mt-1 text-xs italic text-umber">{t["tl.fulfill.noHint"]}</p>}
+          </fieldset>
+
+          {!done && (
+            <div>
+              <label className={label} htmlFor="ff-reason">{t["tl.reason"]}</label>
+              <textarea id="ff-reason" className={field + " min-h-[4.5rem]"} maxLength={500} value={reason} onChange={(e) => setReason(e.target.value)} placeholder="……" />
+            </div>
+          )}
+
           <div className="flex flex-wrap gap-4">
             <div className="min-w-[10rem] flex-1">
               <label className={label} htmlFor="ff-kind">{t["tl.kind"]}</label>
@@ -145,7 +168,7 @@ export default function FulfillScroll({ year, index, entry, onClose }: Props) {
           <div className="flex flex-wrap items-center gap-3 border-t border-umber/40 pt-3">
             <span className="flex-1" />
             <button type="button" className="text-btn text-btn-muted" onClick={() => dlg.current?.close()}>{t["tl.cancel"]}</button>
-            <button type="submit" className="text-btn" disabled={busy}>{busy ? t["tl.saving"] : t["tl.fulfill"]}</button>
+            <button type="submit" className="text-btn" disabled={busy}>{busy ? t["tl.saving"] : t["tl.save"]}</button>
           </div>
         </form>
       </div>

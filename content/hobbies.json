@@ -748,9 +748,9 @@
         "entries": [
           {
             "title": {
-              "id": "Gus dur, perusak makna keyakinan? Dan Kata Mama, Gus Dur Salah?",
-              "en": "Gus Dur: A Destroyer of the Meaning of Faith? And Mama Said Gus Dur Was Wrong?",
-              "ja": "グス・ドゥルは信仰の意味を壊す者なのか? そして、ママが言うには、グス・ドゥルは間違っている?"
+              "id": "Gus dur, Kata Mama, Gus Dur Salah?",
+              "en": "Gus Dur: Mama Said Gus Dur Was Wrong?",
+              "ja": "グス・ドゥルは間違っている?"
             },
             "note": {
               "id": "19 Desember 2026",
@@ -764,9 +764,68 @@
               "en": "Something made me realize that not everything I learned from my parents is the truth. When I was little, I saw one of Indonesia's presidents on national TV: the fourth president, Abdurrahman Wahid, often known by his nickname, \"Gus Dur.\" I've forgotten exactly what I said to…",
               "ja": "親から学んだことのすべてが真実とは限らない。そう気づかせてくれる出来事があった。 子どもの頃、国営テレビでインドネシアの大統領の一人を見た。第4代大統領のアブドゥルラフマン・ワヒド、「グス・ドゥル」の愛称で呼ばれることの多い人だ。テレビで彼を見たとき、母に何と言ったのかはもう忘れてしまったが、だいたいこんな感じだった。 「ママ、あれ誰?」と、気になって母に聞いた。…"
             }
+          },
+          {
+            "title": {
+              "id": "Nubuat yang Satu per Satu Terpenuhi?",
+              "en": "Prophecies, Fulfilled One by One?",
+              "ja": "一つ、また一つと成就していく預言?"
+            },
+            "note": {
+              "id": "15 Maret 2026",
+              "en": "15 March 2026",
+              "ja": "2026年3月15日"
+            },
+            "to": "/articles/nubuat-yang-satu-per-satu-terpenuhi",
+            "read": "/articles/nubuat-yang-satu-per-satu-terpenuhi",
+            "body": {
+              "id": "Lu ngerti gasih rasanya, setiap nubuat, tanda-tanda, janji yang terdapat dalam kitab suci, satu persatu mulai terpenuhi. Seakan-akan dunia ini berjalan menuju satu arah yang pasti. Rasa takjub, sedih, rasa yakin kalo saatnya akan datang. Terasa begitu campur aduk. Jika…",
+              "en": "Do you know that feeling, when every prophecy, every sign, every promise in the holy book starts to be fulfilled, one by one? As if this world were moving in one certain direction. Awe, sadness, the conviction that the time will come. It all feels so mixed together. At first…",
+              "ja": "この感覚、分かるだろうか。聖典にある預言や兆し、約束が、一つ、また一つと成就し始めていく感覚。まるでこの世界が、定められた一つの方向へ進んでいるかのようだ。驚嘆、悲しみ、その時は必ず来るという確信。すべてが入り混じっている。…"
+            }
+          },
+          {
+            "title": {
+              "id": "Di Antara Hasil dan Kasih Sayang",
+              "en": "Between Results and Love",
+              "ja": "結果と愛のはざまで"
+            },
+            "note": {
+              "id": "26 April 2026",
+              "en": "26 April 2026",
+              "ja": "2026年4月26日"
+            },
+            "to": "/articles/di-antara-hasil-dan-kasih-sayang",
+            "read": "/articles/di-antara-hasil-dan-kasih-sayang",
+            "body": {
+              "id": "November ini gw 24 tahun, dan gw mulai sadar sesuatu. Dunia ini hanya menilai sesuatu hanya dari hasilnya, gak peduli seberat apapun proses yang gw jalani, kalau gw gak menghasilkan—gw gak akan dihargai. Gw sadar, gw kayaknya gak akan mendapatkan kasih sayang yang gw…",
+              "en": "This November I'm 24, and I've started to realize something. This world judges things only by their results. No matter how hard the process I go through, if I don't produce anything, I won't be valued. I've realized I probably won't get the affection I long for. I've realized…",
+              "ja": "この11月で24歳になり、僕はあることに気づき始めた。この世界は、物事を結果だけで判断する。どれほど苦しい過程を歩んでも、結果を出さなければ、僕は評価されない。 僕が切望している愛情は、きっと手に入らないのだろう。結局、誰一人として僕を支えてはくれないのかもしれない。そう気づいた。愛情、誠実な愛、条件のない愛。それはまるで、おとぎ話でしかないように感じる。…"
+            }
           }
         ],
         "expandable": true
+      },
+      {
+        "heading": {
+          "en": "Forgotten Hourglass",
+          "id": "Jam Pasir yang Terlupakan",
+          "fr": "Sablier oublié",
+          "ja": "忘れられた砂時計",
+          "shk": "Forgotten Hourglass"
+        },
+        "summary": {
+          "en": "Notes on the dreams I have had",
+          "id": "Catatan tentang mimpi-mimpi yang kualami",
+          "fr": "Notes sur les rêves que j'ai faits",
+          "ja": "見た夢の記録",
+          "shk": "Notes upon the dreams that have visited me"
+        },
+        "layout": "list",
+        "feed": true,
+        "placeholders": 0,
+        "expandable": true,
+        "entries": []
       }
     ]
   },

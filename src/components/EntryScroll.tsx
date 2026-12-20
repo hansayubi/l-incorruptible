@@ -82,6 +82,12 @@ export default function EntryScroll({ entry, onClose }: { entry: TimelineEntry; 
             </div>
           </dl>
 
+          {entry.reason && (
+            <p className="text-center text-sm text-olive">
+              <span className="uppercase tracking-[0.14em] text-xs text-umber">{t["tl.reason"]}:</span> {entry.reason}
+            </p>
+          )}
+
           <div className="rule-thin" />
           {story ? (
             <RichText text={story} className="leading-relaxed text-olive" />

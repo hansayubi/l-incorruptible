@@ -3,5 +3,7 @@
 if (import.meta.env.DEV) {
   const { initStateSync } = await import("./lib/state-sync");
   await initStateSync();
+  const { refreshPrivateContent } = await import("./lib/private-content");
+  await refreshPrivateContent();
 }
 export {};

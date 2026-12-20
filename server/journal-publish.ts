@@ -1,8 +1,8 @@
-import { existsSync, mkdirSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, unlinkSync, writeFileSync } from "node:fs";
 import { randomUUID } from "node:crypto";
 import path from "node:path";
 import type { Lang, Localized } from "../src/lib/i18n.ts";
-import type { Article, ArticleBlock, Hobby, HobbySection, JournalEntry } from "../src/lib/types.ts";
+import type { Article, ArticleBlock, Hobby, HobbyEntry, HobbySection, JournalEntry } from "../src/lib/types.ts";
 import { assertAdmin } from "./guard.ts";
 import { journalImageName, mergeBlocks, parseMarkdown, plainOf, type ParsedBlock } from "./journal-blocks.ts";
 import { getJournal, readJournalImage, setJournalPublished } from "./private-data.ts";
@@ -33,7 +33,33 @@ export type PublishInput = {
   home: boolean; // tampil juga di "Publikasi Terbaru" halaman depan
   /** Catat juga di Timeline (canon | volitional | achievement + level menurut jenisnya); null/tanpa = tidak. */
   timeline?: { kind: string; level?: string } | null;
+  /** "private" = hanya untuk pemilik: disimpan di private/ (tidak ikut commit/Publish), tampil di mode dev saja. Bawaan: publik. */
+  visibility?: "public" | "private";
 };
+
+// ---- Tulisan PRIVAT (visibility "private"): artikel + baris seri disimpan di private/published-private.json ----
+export type PrivateRecord = { slug: string; series: string; heading: Localized; article: Article; row: HobbyEntry };
+const PRIV_FILE = () => path.join(process.cwd(), "private", "published-private.json");
+function readPriv(): PrivateRecord[] {
+  try {
+    return JSON.parse(readFileSync(PRIV_FILE(), "utf-8")) as PrivateRecord[];
+  } catch {
+    return [];
+  }
+}
+function writePriv(recs: PrivateRecord[]) {
+  mkdirSync(path.dirname(PRIV_FILE()), { recursive: true });
+  const tmp = PRIV_FILE() + ".tmp";
+  writeFileSync(tmp, JSON.stringify(recs, null, 2) + "\n");
+  renameSync(tmp, PRIV_FILE());
+}
+const dropPriv = (slug: string) => writePriv(readPriv().filter((r) => r.slug !== slug));
+
+/** Tulisan privat untuk klien dev (src/lib/private-content.ts). */
+export function listPrivatePublished(): PrivateRecord[] {
+  assertAdmin();
+  return readPriv();
+}
 
 const TRANSLATED_NOTE: Localized = {
   id: "Ditulis penulis dalam bahasa Indonesia; versi bahasa lain adalah terjemahan penulis sendiri. Bila ada perbedaan, teks bahasa Indonesia yang berlaku.",
@@ -93,8 +119,9 @@ function detach(articles: Article[], hobbies: Hobby[], slug: string): Article[] 
 }
 
 function uniqueSlug(base: string, articles: Article[]): string {
+  const taken = (x: string) => articles.some((a) => a.slug === x) || readPriv().some((r) => r.slug === x);
   let slug = base || "jurnal";
-  for (let n = 2; articles.some((a) => a.slug === slug); n++) slug = `${base || "jurnal"}-${n}`;
+  for (let n = 2; taken(slug); n++) slug = `${base || "jurnal"}-${n}`;
   return slug;
 }
 
@@ -109,7 +136,7 @@ function profileName(): string {
 type Built = { article: Article; section: HobbySection; row: HobbySection["entries"][number]; images: Set<string>; counts: Partial<Record<Lang, number>> };
 
 /** Susun artikel + baris seri (dan salin gambar yang dipakai ke public/img/journal/). Tidak menulis JSON. */
-function build(entry: JournalEntry, input: PublishInput, slug: string, hobbies: Hobby[]): Built {
+function build(entry: JournalEntry, input: PublishInput, slug: string, hobbies: Hobby[], priv = false): Built {
   const hobby = journalHobby(hobbies);
   let section: HobbySection | undefined;
   if (input.newSeries) {
@@ -139,12 +166,13 @@ function build(entry: JournalEntry, input: PublishInput, slug: string, hobbies: 
   const parsed: Partial<Record<Lang, ParsedBlock[]>> = { id: parseMarkdown(body) };
   for (const l of ["en", "ja"] as const) if (input.text[l]?.trim()) parsed[l] = parseMarkdown(input.text[l]!);
 
-  mkdirSync(IMG_DIR, { recursive: true });
+  if (!priv) mkdirSync(IMG_DIR, { recursive: true });
   const images = new Set<string>();
   const copied = new Map<string, string>();
   const mapImage = (src: string): string | null => {
     const name = journalImageName(src);
     if (!name) return null; // hanya gambar jurnal sendiri yang ikut terbit
+    if (priv) return src; // privat: gambar tetap di private/journal-files, disajikan lewat API dev
     if (copied.has(name)) return copied.get(name)!;
     const img = readJournalImage(name);
     if (!img) return null;
@@ -176,10 +204,10 @@ function build(entry: JournalEntry, input: PublishInput, slug: string, hobbies: 
     author: profileName(),
     date: dateStr,
     summary: sum,
-    ...(input.home ? { category: "journal" as const } : {}),
+    ...(input.home && !priv ? { category: "journal" as const } : {}),
     sections: [{ blocks: blocks as ArticleBlock[] }],
   };
-  const row = { title, note: dateLoc(dateStr), to: `/articles/${slug}`, read: `/articles/${slug}`, body: sum };
+  const row: HobbyEntry = { title, note: dateLoc(dateStr), to: `/articles/${slug}`, read: `/articles/${slug}`, body: sum, ...(priv ? { private: true } : {}) };
   return { article, section, row, images, counts };
 }
 
@@ -206,7 +234,7 @@ function translations(input: PublishInput): NonNullable<JournalEntry["published"
   return Object.keys(tr).length ? tr : undefined;
 }
 
-type PublishResult = { slug: string; series: string; counts: Partial<Record<Lang, number>>; timeline?: boolean };
+type PublishResult = { slug: string; series: string; counts: Partial<Record<Lang, number>>; timeline?: boolean; private?: boolean };
 
 /** Samakan catatan Timeline dengan pilihan di dialog. Baru → dibuat (judul + kutipan artikel, tautan ke artikel). Sudah ada → hanya
  *  jenis, level, tanggal, tautan yang disegarkan (judul/cerita yang mungkin sudah disunting di editor Timeline tidak ditimpa).
@@ -246,10 +274,22 @@ export function publishJournalEntry(input: PublishInput): PublishResult {
   const hobbies = readJson<Hobby[]>(HOBBIES());
   const articles = readJson<Article[]>(ARTICLES());
   const slug = uniqueSlug(slugify(input.title.id || entry.title) || `jurnal-${entry.date}`, articles);
-  const b = build(entry, input, slug, hobbies);
+  return store(entry, input, slug, hobbies, articles);
+}
+
+/** Tulis hasil build ke tujuan yang dipilih (publik: content/ + Timeline; privat: private/) lalu catat di entri jurnal. */
+function store(entry: JournalEntry, input: PublishInput, slug: string, hobbies: Hobby[], articles: Article[]): PublishResult {
+  const priv = input.visibility === "private";
+  const b = build(entry, input, slug, hobbies, priv);
+  const series = headingEn(b.section.heading);
+  if (priv) {
+    writePriv([...readPriv().filter((r) => r.slug !== slug), { slug, series, heading: b.section.heading, article: b.article, row: b.row }]);
+    setJournalPublished(entry.id, { series, slug, at: new Date().toISOString(), home: false, private: true, tr: translations(input) });
+    return { slug, series, counts: b.counts, private: true };
+  }
   b.section.entries.push(b.row);
   commit([...articles, b.article], hobbies);
-  const series = headingEn(b.section.heading);
+  pruneImages(slug, b.images); // pembaruan: gambar lama yang tak lagi dipakai dipangkas
   const timeline = syncTimeline(entry, input, b.article);
   setJournalPublished(entry.id, { series, slug, at: new Date().toISOString(), home: input.home, tr: translations(input), ...(timeline ? { timeline } : {}) });
   return { slug, series, counts: b.counts, timeline: !!timeline };
@@ -261,21 +301,30 @@ export function updateJournalPublication(input: PublishInput): PublishResult {
   const pub = entry.published;
   if (!pub) throw new Error("Entri ini belum dipublish.");
   const hobbies = readJson<Hobby[]>(HOBBIES());
-  const articles = detach(readJson<Article[]>(ARTICLES()), hobbies, pub.slug);
-  const b = build(entry, input, pub.slug, hobbies); // slug sama → tautan lama tetap hidup
-  b.section.entries.push(b.row);
-  commit([...articles, b.article], hobbies);
-  pruneImages(pub.slug, b.images);
-  const series = headingEn(b.section.heading);
-  const timeline = syncTimeline(entry, input, b.article);
-  setJournalPublished(entry.id, { series, slug: pub.slug, at: new Date().toISOString(), home: input.home, tr: translations(input), ...(timeline ? { timeline } : {}) });
-  return { slug: pub.slug, series, counts: b.counts, timeline: !!timeline };
+  let articles = readJson<Article[]>(ARTICLES());
+  if (pub.private) {
+    dropPriv(pub.slug);
+  } else {
+    articles = detach(articles, hobbies, pub.slug);
+    if (input.visibility === "private") {
+      // publik → privat: tarik dari konten publik (artikel, baris seri, gambar, catatan Timeline) lalu simpan di private/
+      commit(articles, hobbies);
+      pruneImages(pub.slug, new Set());
+      syncTimeline(entry, { ...input, timeline: null }, { slug: pub.slug } as Article);
+    }
+  }
+  return store(entry, input, pub.slug, hobbies, articles); // slug sama → tautan lama tetap hidup
 }
 
 export function unpublishJournalEntry(id: string): void {
   assertAdmin();
   const entry = getJournal().find((x) => x.id === id);
   if (!entry?.published) throw new Error("Entri ini belum dipublish.");
+  if (entry.published.private) {
+    dropPriv(entry.published.slug);
+    setJournalPublished(id, null);
+    return;
+  }
   const hobbies = readJson<Hobby[]>(HOBBIES());
   const articles = detach(readJson<Article[]>(ARTICLES()), hobbies, entry.published.slug);
   commit(articles, hobbies);

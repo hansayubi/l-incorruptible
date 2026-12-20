@@ -1552,5 +1552,26 @@
         "shk": "The pages Writing and Journaling now set forth their pieces as cards of a feed: dateline, time of reading, headline, a brief excerpt, a small plate upon the right, tongue-labels, and a button to copy the link."
       }
     ]
+  },
+  {
+    "volume": 1,
+    "number": 37,
+    "date": "2026-12-20",
+    "headline": {
+      "en": "Journal Cards Open Again at a Click",
+      "id": "Kartu Jurnal Kembali Bisa Diklik",
+      "fr": "Les cartes du journal s'ouvrent de nouveau d'un clic",
+      "ja": "日誌カード、再びクリックで開く",
+      "shk": "The Journal Cards Open Once More at a Touch"
+    },
+    "items": [
+      {
+        "en": "A fault is mended: the cards in the writing and journal listings now open the full article when clicked, anywhere on the card.",
+        "id": "Sebuah kekeliruan diperbaiki: kartu pada daftar tulisan dan jurnal kini membuka artikel lengkap saat diklik, di bagian mana pun pada kartu.",
+        "fr": "Un défaut est corrigé : les cartes des listes d'écrits et du journal ouvrent désormais l'article complet d'un clic, où que l'on touche la carte.",
+        "ja": "不具合を修正した。執筆・日誌の一覧のカードは、どこをクリックしても記事の全文が開くようになった。",
+        "shk": "A fault is mended: the cards in the listings of writings and journal now open the whole article when touched, in any part of the card."
+      }
+    ]
   }
 ]

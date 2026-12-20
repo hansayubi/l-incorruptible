@@ -12,7 +12,7 @@ import { deleteBrowserFile, getBrowserFile, getBrowserState, putBrowserFile, put
 import { getGamma, getHabits, getJournal, getPlans, writeHabits, getQuranProgress, writePlans, writeQuranProgress, upsertJournalEntry, setJournalDeleted, importJournal, saveJournalImage, readJournalImage } from "./private-data.ts";
 import { ACTIVITY_FILES, getActivity, refreshActivity } from "./activity.ts";
 import { launchApp } from "./launch.ts";
-import { listJournalSeries, publishJournalEntry, unpublishJournalEntry, updateJournalPublication, type Loc3, type PublishInput } from "./journal-publish.ts";
+import { listJournalSeries, listPrivatePublished, publishJournalEntry, unpublishJournalEntry, updateJournalPublication, type Loc3, type PublishInput } from "./journal-publish.ts";
 import { createMindFolder, getMindPalace, removeMindFolder, removeMindNote, saveMindNote } from "./mind-palace.ts";
 import { addEntry, addTimelineEntry, addTimelineEntries, deleteTimelineEntry, updateTimelineEntry, readReadingNotes, writeReadingNotes, writeTimeline, deleteTimelineEntryById, getTimelineEntryById, listTimelineEntries, openTimelineEntry, saveTimelineImage, upsertTimelineEntryById } from "./public-content.ts";
 
@@ -94,7 +94,8 @@ function cleanExtra(i: Partial<Record<string, unknown>>) {
   const area = AREAS.find((a) => a.id === i.area)?.id;
   const phase = PHASES.find((p) => p.n === Number(i.phase) && i.phase !== "" && i.phase != null)?.n;
   const status = STATUSES.find((s) => s.id === i.status)?.id;
-  return { ...(area ? { area } : {}), ...(phase != null ? { phase } : {}), ...(status ? { status } : {}) };
+  const reason = typeof i.reason === "string" ? i.reason.trim().slice(0, 500) : "";
+  return { ...(area ? { area } : {}), ...(phase != null ? { phase } : {}), ...(status ? { status } : {}), ...(reason ? { reason } : {}) };
 }
 
 function cleanEntry(i: Record<string, unknown>) {
@@ -126,8 +127,9 @@ function saveEntryById(raw: unknown): ActionResult & { year?: number } {
   assertAdmin();
   const i = (raw ?? {}) as Record<string, unknown>;
   const id = cleanId(i.id);
-  const link = getTimelineEntryById(id)?.entry.link; // tautan ke artikel jurnal bukan bagian formulir → jangan hilang saat disimpan
-  const entry = { ...cleanEntry(i), ...(link ? { link } : {}) };
+  const old = getTimelineEntryById(id)?.entry;
+  const link = old?.link; // tautan ke artikel jurnal bukan bagian formulir → jangan hilang saat disimpan
+  const entry = { ...cleanEntry(i), ...(link ? { link } : {}) }; // `reason` ikut dari formulir (cleanExtra)
   quietUntil = Date.now() + 5000;
   const year = upsertTimelineEntryById(id, entry, validYear(i.year));
   return { ok: true, message: "Tersimpan.", year };
@@ -289,16 +291,17 @@ function cleanPublishInput(raw: unknown): PublishInput {
     title: cleanLoc3(i.title, 300),
     text: cleanLoc3(i.text, 500_000),
     home: i.home === true,
+    visibility: i.visibility === "private" ? "private" : "public",
     timeline: i.timeline && typeof i.timeline === "object" ? { kind: String((i.timeline as Record<string, unknown>).kind ?? "").slice(0, 20), level: String((i.timeline as Record<string, unknown>).level ?? "").slice(0, 40) } : null,
   };
 }
 
-function describePublish(r: { slug: string; series: string; counts: Partial<Record<string, number>>; timeline?: boolean }, verb: string) {
+function describePublish(r: { slug: string; series: string; counts: Partial<Record<string, number>>; timeline?: boolean; private?: boolean }, verb: string) {
   const c = r.counts;
   const diff = Object.entries(c).some(([, n]) => n !== c.id);
   return {
     ok: true,
-    message: `${verb} di seri "${r.series}".${r.timeline ? " Dicatat juga di Timeline." : ""} Tampil online setelah tombol Publish di masthead ditekan.${diff ? " Catatan: jumlah blok antarbahasa berbeda, blok yang kurang memakai teks Indonesia." : ""}`,
+    message: `${verb} di seri "${r.series}".${r.timeline ? " Dicatat juga di Timeline." : ""} ${r.private ? "Privat: hanya tampil di mode dev (laptop ini), tidak ikut Publish." : "Tampil online setelah tombol Publish di masthead ditekan."}${diff ? " Catatan: jumlah blok antarbahasa berbeda, blok yang kurang memakai teks Indonesia." : ""}`,
     slug: r.slug,
     series: r.series,
   };
@@ -443,6 +446,7 @@ async function route(req: IncomingMessage, root: string): Promise<[number, unkno
   }
   if (p === "/journal/series" && m === "GET") return [200, listJournalSeries()];
   if (p.startsWith("/journal/publish") || p === "/journal/unpublish") quietUntil = Date.now() + 5000; // Timeline ikut tertulis → klien yang memuat ulang sendiri (lihat JournalPage.afterPublish)
+  if (p === "/journal/private-published" && m === "GET") return [200, listPrivatePublished()];
   if (p === "/journal/publish" && m === "POST") return [200, describePublish(publishJournalEntry(cleanPublishInput(await readJson(req, 2_000_000))), "Dipublish")];
   if (p === "/journal/publish/update" && m === "POST") return [200, describePublish(updateJournalPublication(cleanPublishInput(await readJson(req, 2_000_000))), "Versi publik diperbarui")];
   if (p === "/journal/unpublish" && m === "POST") {

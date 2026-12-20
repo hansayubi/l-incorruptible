@@ -6855,9 +6855,9 @@
       }
     },
     "title": {
-      "id": "Gus dur, perusak makna keyakinan? Dan Kata Mama, Gus Dur Salah?",
-      "en": "Gus Dur: A Destroyer of the Meaning of Faith? And Mama Said Gus Dur Was Wrong?",
-      "ja": "グス・ドゥルは信仰の意味を壊す者なのか? そして、ママが言うには、グス・ドゥルは間違っている?"
+      "id": "Gus dur, Kata Mama, Gus Dur Salah?",
+      "en": "Gus Dur: Mama Said Gus Dur Was Wrong?",
+      "ja": "グス・ドゥルは間違っている?"
     },
     "author": "Nurhanif Shiddiq Agustian Ayubinata",
     "date": "2026-12-19",
@@ -7026,6 +7026,239 @@
                 "ja": "多元主義:NU Online"
               }
             ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "nubuat-yang-satu-per-satu-terpenuhi",
+    "kind": "own",
+    "sourceLang": "id",
+    "translatedNote": {
+      "id": "Ditulis penulis dalam bahasa Indonesia; versi bahasa lain adalah terjemahan penulis sendiri. Bila ada perbedaan, teks bahasa Indonesia yang berlaku.",
+      "en": "Written by the author in Indonesian; other versions are the author’s own translations. Where they differ, the Indonesian text prevails.",
+      "fr": "Écrit par l’auteur en indonésien ; les autres versions sont des traductions de l’auteur. En cas de divergence, le texte indonésien fait foi.",
+      "ja": "著者がインドネシア語で書いた。ほかの言語版は著者自身による翻訳であり、相違がある場合はインドネシア語版を正とする。",
+      "shk": "Writ by the author in Indonesian; the other renderings are the author’s own. Where they differ, the Indonesian text shall prevail."
+    },
+    "kicker": {
+      "en": "Refracted Light",
+      "id": "Cahaya yang Terbiaskan",
+      "fr": "Lumière réfractée",
+      "ja": "屈折する光",
+      "shk": "Refracted Light"
+    },
+    "back": {
+      "to": "/hobbies/journal",
+      "label": {
+        "id": "Kembali ke Journaling",
+        "en": "Back to Journaling",
+        "fr": "Retour au journal",
+        "ja": "日記に戻る",
+        "shk": "Back unto the journal"
+      }
+    },
+    "title": {
+      "id": "Nubuat yang Satu per Satu Terpenuhi?",
+      "en": "Prophecies, Fulfilled One by One?",
+      "ja": "一つ、また一つと成就していく預言?"
+    },
+    "author": "Nurhanif Shiddiq Agustian Ayubinata",
+    "date": "2026-03-15",
+    "summary": {
+      "id": "Lu ngerti gasih rasanya, setiap nubuat, tanda-tanda, janji yang terdapat dalam kitab suci, satu persatu mulai terpenuhi. Seakan-akan dunia ini berjalan menuju satu arah yang pasti. Rasa takjub, sedih, rasa yakin kalo saatnya akan datang. Terasa begitu campur aduk. Jika…",
+      "en": "Do you know that feeling, when every prophecy, every sign, every promise in the holy book starts to be fulfilled, one by one? As if this world were moving in one certain direction. Awe, sadness, the conviction that the time will come. It all feels so mixed together. At first…",
+      "ja": "この感覚、分かるだろうか。聖典にある預言や兆し、約束が、一つ、また一つと成就し始めていく感覚。まるでこの世界が、定められた一つの方向へ進んでいるかのようだ。驚嘆、悲しみ、その時は必ず来るという確信。すべてが入り混じっている。…"
+    },
+    "category": "journal",
+    "sections": [
+      {
+        "blocks": [
+          {
+            "p": {
+              "id": "Lu ngerti gasih rasanya, setiap nubuat, tanda-tanda, janji yang terdapat dalam kitab suci, satu persatu mulai terpenuhi. Seakan-akan dunia ini berjalan menuju satu arah yang pasti. Rasa takjub, sedih, rasa yakin kalo saatnya akan datang. Terasa begitu campur aduk.",
+              "en": "Do you know that feeling, when every prophecy, every sign, every promise in the holy book starts to be fulfilled, one by one? As if this world were moving in one certain direction. Awe, sadness, the conviction that the time will come. It all feels so mixed together.",
+              "ja": "この感覚、分かるだろうか。聖典にある預言や兆し、約束が、一つ、また一つと成就し始めていく感覚。まるでこの世界が、定められた一つの方向へ進んでいるかのようだ。驚嘆、悲しみ、その時は必ず来るという確信。すべてが入り混じっている。"
+            }
+          },
+          {
+            "p": {
+              "id": "Jika dipahami sekilas memang terasa seperti cocoklogi yang begitu dangkal. Ada hadits yang mengatakan kalau Dajjal akan keluar dengan 70.000 pasukan dari ishfahan, lalu tiba tiba ada berita kalau IDF sedang mempersiapkan 70.000 pasukan/tentara. Dari sudut pandang lain kita bisa menilai bahwa bisa saja ini ejekan terhadap keyakinan umat islam. Tapi pada akhirnya hasil tetaplah hasil, nubuat yang terpenuhi tetaplah nubuat yang terpenuhi.",
+              "en": "At first glance, it does feel like shallow pattern-matching. There's a hadith that says the Dajjal (the false messiah) will emerge with 70,000 troops from Isfahan, and then suddenly there's news that the IDF is preparing 70,000 troops. From another angle, we could say this might be a mockery of what Muslims believe. But in the end, a result is still a result, and a fulfilled prophecy is still a fulfilled prophecy.",
+              "ja": "一見すると、確かに浅いこじつけのように思える。ダッジャール(偽メシア)はイスファハーンから7万の軍勢を率いて現れる、というハディースがある。すると突然、イスラエル軍(IDF)が7万の兵を準備しているというニュースが出た。別の角度から見れば、イスラム教徒の信仰に対する嘲りかもしれない、とも考えられる。でも結局、結果は結果であり、成就した預言は成就した預言なのだ。"
+            }
+          },
+          {
+            "p": {
+              "id": "Baru baru ini gw baca postingan tentang dokumen CIA yang bocor, tentang rencana mereka untuk menangkap seorang Imam yang dijanjikan, dan akan menangkap Imam itu muncul. Bukankah ini sesuai juga tenang awal mula kemunculan Imam mahd? Imam mahdi akan dibaiat dan disaat itu juga akan ada pasukan yang bersiap untuk menyerang dan menangkapnya.",
+              "en": "Recently I read a post about a leaked CIA document, about their plan to capture a promised Imam the moment he appears. Doesn't this also match the beginning of Imam Mahdi's emergence? Imam Mahdi will be pledged allegiance, and at that time there will also be an army preparing to attack and capture him.",
+              "ja": "最近、流出したCIA文書についての投稿を読んだ。約束されたイマームが現れたら捕らえる、という計画についてのものだ。これは、イマーム・マフディー出現の始まりとも一致するのではないか。イマーム・マフディーは忠誠の誓いを受け、そのとき、彼を襲い捕らえようとする軍勢も現れるという。"
+            }
+          },
+          {
+            "h": {
+              "id": "Cek Fakta",
+              "en": "English",
+              "ja": "日本語"
+            }
+          },
+          {
+            "p": {
+              "id": "(ditambahkan 20 Desember 2026)",
+              "en": "Fact Check",
+              "ja": "ファクトチェック"
+            }
+          },
+          {
+            "list": [
+              {
+                "id": "Hadis 70.000: ada dan sahih, tapi detailnya beda. Dalam Sahih Muslim 2944, angka itu merujuk pada pengikut Dajjal dari kalangan Yahudi Isfahan. Riwayat Ahmad memakai redaksi \"keluar\" bersama 70.000 orang. Keduanya tidak menyebut tentara suatu negara. sunnahislamqa"
+              },
+              {
+                "id": "Berita IDF: benar, tapi konteksnya lain. Sekitar 28 Februari 2026, Israel mengumumkan pemanggilan kira-kira 70.000 cadangan, kebanyakan untuk pertahanan udara dan garda dalam negeri. Isfahan ada di Iran, sedangkan pasukan ini justru disiapkan Israel dalam perang melawan Iran. Yang cocok cuma angkanya. yahoo"
+              },
+              {
+                "id": "Dokumen CIA: tidak terbukti. Klaim ini menyebar lewat akun Instagram, tanpa bukti otentik. Pemeriksaan Indozone juga tidak menemukan salinan atau nomor arsipnya. mediapakuan.pikiran-rakyat.comfadami.indozone.id"
+              },
+              {
+                "id": "Pasukan yang menyerang: ada dalam hadis, dengan catatan. Sahih Muslim 2882 menyebut seseorang yang berlindung di Baitullah, lalu pasukan yang dikirim kepadanya ditelan bumi. Riwayat itu tidak menyebut nama Mahdi. Kaitan dengan baiat datang dari riwayat Abu Dawud 4286, yang derajatnya diperselisihkan ulama. sunnah"
+              }
+            ],
+            "ordered": true
+          },
+          {
+            "p": {
+              "id": "Sumber: Muslim 2944, Muslim 2882, HadithAnswers, Yahoo News, Media Pakuan, Indozone"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "di-antara-hasil-dan-kasih-sayang",
+    "kind": "own",
+    "sourceLang": "id",
+    "translatedNote": {
+      "id": "Ditulis penulis dalam bahasa Indonesia; versi bahasa lain adalah terjemahan penulis sendiri. Bila ada perbedaan, teks bahasa Indonesia yang berlaku.",
+      "en": "Written by the author in Indonesian; other versions are the author’s own translations. Where they differ, the Indonesian text prevails.",
+      "fr": "Écrit par l’auteur en indonésien ; les autres versions sont des traductions de l’auteur. En cas de divergence, le texte indonésien fait foi.",
+      "ja": "著者がインドネシア語で書いた。ほかの言語版は著者自身による翻訳であり、相違がある場合はインドネシア語版を正とする。",
+      "shk": "Writ by the author in Indonesian; the other renderings are the author’s own. Where they differ, the Indonesian text shall prevail."
+    },
+    "kicker": {
+      "en": "Refracted Light",
+      "id": "Cahaya yang Terbiaskan",
+      "fr": "Lumière réfractée",
+      "ja": "屈折する光",
+      "shk": "Refracted Light"
+    },
+    "back": {
+      "to": "/hobbies/journal",
+      "label": {
+        "id": "Kembali ke Journaling",
+        "en": "Back to Journaling",
+        "fr": "Retour au journal",
+        "ja": "日記に戻る",
+        "shk": "Back unto the journal"
+      }
+    },
+    "title": {
+      "id": "Di Antara Hasil dan Kasih Sayang",
+      "en": "Between Results and Love",
+      "ja": "結果と愛のはざまで"
+    },
+    "author": "Nurhanif Shiddiq Agustian Ayubinata",
+    "date": "2026-04-26",
+    "summary": {
+      "id": "November ini gw 24 tahun, dan gw mulai sadar sesuatu. Dunia ini hanya menilai sesuatu hanya dari hasilnya, gak peduli seberat apapun proses yang gw jalani, kalau gw gak menghasilkan—gw gak akan dihargai. Gw sadar, gw kayaknya gak akan mendapatkan kasih sayang yang gw…",
+      "en": "This November I'm 24, and I've started to realize something. This world judges things only by their results. No matter how hard the process I go through, if I don't produce anything, I won't be valued. I've realized I probably won't get the affection I long for. I've realized…",
+      "ja": "この11月で24歳になり、僕はあることに気づき始めた。この世界は、物事を結果だけで判断する。どれほど苦しい過程を歩んでも、結果を出さなければ、僕は評価されない。 僕が切望している愛情は、きっと手に入らないのだろう。結局、誰一人として僕を支えてはくれないのかもしれない。そう気づいた。愛情、誠実な愛、条件のない愛。それはまるで、おとぎ話でしかないように感じる。…"
+    },
+    "category": "journal",
+    "sections": [
+      {
+        "blocks": [
+          {
+            "p": {
+              "id": "November ini gw 24 tahun, dan gw mulai sadar sesuatu. Dunia ini hanya menilai sesuatu hanya dari hasilnya, gak peduli seberat apapun proses yang gw jalani, kalau gw gak menghasilkan—gw gak akan dihargai.",
+              "en": "This November I'm 24, and I've started to realize something. This world judges things only by their results. No matter how hard the process I go through, if I don't produce anything, I won't be valued.",
+              "ja": "この11月で24歳になり、僕はあることに気づき始めた。この世界は、物事を結果だけで判断する。どれほど苦しい過程を歩んでも、結果を出さなければ、僕は評価されない。"
+            }
+          },
+          {
+            "p": {
+              "id": "Gw sadar, gw kayaknya gak akan mendapatkan kasih sayang yang gw dambakan. Gw sadar mungkin pada akhirnya gak akan seorang pun yang akan mendukung gw. Kasih sayang, cinta yang tulus, tidak terikat kondisi—rasanya seperti hanya kisah cerita dongeng.",
+              "en": "I've realized I probably won't get the affection I long for. I've realized that in the end, maybe not a single person will support me. Affection, sincere love, with no conditions attached: it feels like nothing more than a fairy tale.",
+              "ja": "僕が切望している愛情は、きっと手に入らないのだろう。結局、誰一人として僕を支えてはくれないのかもしれない。そう気づいた。愛情、誠実な愛、条件のない愛。それはまるで、おとぎ話でしかないように感じる。"
+            }
+          },
+          {
+            "p": {
+              "id": "Tapi semuanya sekarang terasa masuk akal, mengapa tuhan gw, Allah Swt. melarang gw untuk berharap pada manusia. Karena itu, manusia pasti hanya akan menuntut hasil, hasil dan hasil. Sedangkan, Allah gak gt, Allah hanya menyuruh kita untuk berusaha, dan hasil akan mengikuti selama usaha yang kita kerah kan itu adalah usaha paling maksimal yang kita bisa.",
+              "en": "But now it all seems to make sense, why my God, Allah Swt., forbids me from placing my hope in people. Because people will surely only demand results, results, and results. Allah isn't like that. Allah only tells us to strive, and the results will follow, as long as the effort we give is the very most we can.",
+              "ja": "でも今は、すべて腑に落ちる気がする。なぜ僕の神、アッラー(スブハーナフ・ワ・タアーラー)が、人間に期待することを禁じているのか。人間は必ず、結果、結果、結果ばかりを求めるからだ。でもアッラーは違う。アッラーはただ努力せよと命じるだけで、それが自分にできる最大限の努力である限り、結果は後からついてくる。"
+            }
+          },
+          {
+            "p": {
+              "id": "Gw sadar betul, hati ini gw ini memang sangat amat mendambakan perasaan cinta yang tulus dari orang. Tapi, didunia yang rusak ini perasaan yang tulus aja gak cukup kan?",
+              "en": "I know full well that this heart of mine longs so deeply for someone's sincere love. But in this broken world, sincere feelings alone aren't enough, are they?",
+              "ja": "この心が、誰かからの誠実な愛をどうしようもなく求めていることは、自分でもよく分かっている。でも、この壊れた世界では、誠実な気持ちだけでは足りないのだろう?"
+            }
+          },
+          {
+            "p": {
+              "id": "Hari ini gw putuskan kalau gw akan menyerahkan seluruh hidup gw hanya untuk menjalani kehidupan sesuai dengan yang tuhan gw mau.",
+              "en": "Today I've decided to surrender my whole life to living the way my God wants.",
+              "ja": "今日、僕は決めた。自分の人生のすべてを、神が望むとおりに生きることに捧げると。"
+            }
+          },
+          {
+            "p": {
+              "id": "Hasil adalah segalanya—ya betul,tapi jangan sampai menghalalkan secara cara.",
+              "en": "Results are everything. Yes, that's true, but don't let that justify any means.",
+              "ja": "結果がすべてだ。そう、そのとおり。でも、そのために手段を選ばなくなってはいけない。"
+            }
+          },
+          {
+            "h": {
+              "id": "Cek Fakta",
+              "en": "Fact Check",
+              "ja": "ファクトチェック"
+            }
+          },
+          {
+            "p": {
+              "id": "(ditambahkan 20 Desember 2026. Bagian perasaan tidak dicek, karena perasaan bukan klaim fakta.)",
+              "en": "(added December 20, 2026. The parts about feelings were not checked, because feelings are not factual claims.)",
+              "ja": "(2026年12月20日 追記。感情について書いた部分は検証していない。感情は事実の主張ではないため。)"
+            }
+          },
+          {
+            "p": {
+              "id": "ID"
+            }
+          },
+          {
+            "list": [
+              {
+                "id": "\"Dunia hanya menilai dari hasil\": ada benarnya, tapi \"hanya\" terlalu jauh. Bias hasil itu nyata: keputusan yang sama dinilai lebih baik kalau berujung sukses, dan temuan ini berhasil diulang pada 692 peserta. Tapi studi itu soal menilai keputusan, bukan soal apakah seseorang layak disayang. nlm.nih.gov"
+              },
+              {
+                "id": "\"Allah melarang berharap pada manusia\": dasarnya ada, tapi bukan larangan menerima kasih sayang. Al-Insyirah ayat 8 mengarahkan harapan hanya kepada Allah. Di sisi lain, Nabi menyuruh seorang sahabat mengungkapkan rasa sayangnya kepada temannya. quranoalim"
+              },
+              {
+                "id": "\"Hasil akan mengikuti usaha maksimal\": perlu diperjelas. An-Najm ayat 39–41 menjanjikan bahwa usaha akan dilihat dan dibalas penuh. Ayat itu bicara soal balasan amal, bukan jaminan hasil duniawi sesuai keinginan. quran"
+              }
+            ],
+            "ordered": true
+          },
+          {
+            "p": {
+              "id": "Sumber: Aiyer dkk. 2023, QS 94:8, QS 53:39, Abu Dawud 5125"
+            }
           }
         ]
       }

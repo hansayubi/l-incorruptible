@@ -2479,6 +2479,23 @@
     "entries": [
       {
         "title": {
+          "id": "Nubuat yang Satu per Satu Terpenuhi?",
+          "en": "Prophecies, Fulfilled One by One?",
+          "ja": "一つ、また一つと成就していく預言?"
+        },
+        "description": {
+          "id": "Lu ngerti gasih rasanya, setiap nubuat, tanda-tanda, janji yang terdapat dalam kitab suci, satu persatu mulai terpenuhi. Seakan-akan dunia ini berjalan menuju satu arah yang pasti. Rasa takjub, sedih, rasa yakin kalo saatnya akan datang. Terasa begitu campur aduk. Jika…",
+          "en": "Do you know that feeling, when every prophecy, every sign, every promise in the holy book starts to be fulfilled, one by one? As if this world were moving in one certain direction. Awe, sadness, the conviction that the time will come. It all feels so mixed together. At first…",
+          "ja": "この感覚、分かるだろうか。聖典にある預言や兆し、約束が、一つ、また一つと成就し始めていく感覚。まるでこの世界が、定められた一つの方向へ進んでいるかのようだ。驚嘆、悲しみ、その時は必ず来るという確信。すべてが入り混じっている。…"
+        },
+        "date": "2026-03-15",
+        "kind": "volitional",
+        "level": "lesser-will",
+        "link": "/articles/nubuat-yang-satu-per-satu-terpenuhi",
+        "id": "a870f666-29ca-4b0c-8f1e-76453c0e2e06"
+      },
+      {
+        "title": {
           "en": "First hangout with the whole group",
           "id": "Hangout pertama bersama seluruh anggota grup",
           "fr": "Première sortie avec tout le groupe",
@@ -2499,6 +2516,23 @@
         "phase": 0,
         "status": "done",
         "id": "6bb16c77-d1fc-40e9-803a-2c63e654a0c4"
+      },
+      {
+        "title": {
+          "id": "Di Antara Hasil dan Kasih Sayang",
+          "en": "Between Results and Love",
+          "ja": "結果と愛のはざまで"
+        },
+        "description": {
+          "id": "November ini gw 24 tahun, dan gw mulai sadar sesuatu. Dunia ini hanya menilai sesuatu hanya dari hasilnya, gak peduli seberat apapun proses yang gw jalani, kalau gw gak menghasilkan—gw gak akan dihargai. Gw sadar, gw kayaknya gak akan mendapatkan kasih sayang yang gw…",
+          "en": "This November I'm 24, and I've started to realize something. This world judges things only by their results. No matter how hard the process I go through, if I don't produce anything, I won't be valued. I've realized I probably won't get the affection I long for. I've realized…",
+          "ja": "この11月で24歳になり、僕はあることに気づき始めた。この世界は、物事を結果だけで判断する。どれほど苦しい過程を歩んでも、結果を出さなければ、僕は評価されない。 僕が切望している愛情は、きっと手に入らないのだろう。結局、誰一人として僕を支えてはくれないのかもしれない。そう気づいた。愛情、誠実な愛、条件のない愛。それはまるで、おとぎ話でしかないように感じる。…"
+        },
+        "date": "2026-04-26",
+        "kind": "volitional",
+        "level": "lesser-will",
+        "link": "/articles/di-antara-hasil-dan-kasih-sayang",
+        "id": "7565f1ac-f466-4e85-b925-94a629c78110"
       },
       {
         "title": {
@@ -2697,32 +2731,47 @@
       },
       {
         "title": {
-          "id": "Menghadiri pernikahan teman SMA, Shafira!"
-        },
-        "description": {},
-        "date": "2026-12-19",
-        "kind": "planning",
-        "level": "lesser",
-        "area": "self",
-        "status": "planned",
-        "id": "a85c734b-fd7b-4c3f-a518-cd31498a8d67"
-      },
-      {
-        "title": {
-          "id": "Gus dur, perusak makna keyakinan? Dan Kata Mama, Gus Dur Salah?",
-          "en": "Gus Dur: A Destroyer of the Meaning of Faith? And Mama Said Gus Dur Was Wrong?",
-          "ja": "グス・ドゥルは信仰の意味を壊す者なのか? そして、ママが言うには、グス・ドゥルは間違っている?"
+          "en": "Gus Dur: Mama Said Gus Dur Was Wrong?",
+          "id": "Gus dur, perusak makna keyakinan? Kata Mama, Gus Dur Salah?",
+          "ja": "グス・ドゥルは間違っている?"
         },
         "description": {
-          "id": "Jadi ada sesuatu yang bikin gue sadar, kalau gak semua hal yang gue pelajari lewat orang tua gue itu kebenaran. Waktu kecil, gue liat salah satu presiden Indonesia di saluran TV nasional, presiden ke-3 yaitu Abdurahman Wahid sering dengan nama panggilan 'Gus dur'. Gue sendiri…",
           "en": "Something made me realize that not everything I learned from my parents is the truth. When I was little, I saw one of Indonesia's presidents on national TV: the fourth president, Abdurrahman Wahid, often known by his nickname, \"Gus Dur.\" I've forgotten exactly what I said to…",
+          "id": "Jadi ada sesuatu yang bikin gue sadar, kalau gak semua hal yang gue pelajari lewat orang tua gue itu kebenaran. Waktu kecil, gue liat salah satu presiden Indonesia di saluran TV nasional, presiden ke-3 yaitu Abdurahman Wahid sering dengan nama panggilan 'Gus dur'. Gue sendiri…",
           "ja": "「ママ、あれ誰?」と、気になって母に聞いた。 「ああ、あれはグス・ドゥル。インドネシアの第4代大統領よ、ハン」と母は答えた。「でも、いい人じゃないの。イスラム教徒なのに、すべての宗教は正しいなんて言うのよ。すべての宗教が正しいわけじゃない、でもどの宗教も正しいことを教えている。それくらい分かっているはずなのに」と、がっかりした口調で続けた。 何も分からない子どもだった僕は、ただうなずいて、母の言うことは正しいのだと信じた。その考えがどこから来たのか、母がなぜそういう結論に至ったのか、疑問に思うこともなかった。…"
         },
         "date": "2026-12-19",
         "kind": "volitional",
         "level": "lesser-will",
+        "status": "done",
         "link": "/articles/gus-dur-perusak-makna-keyakinan-dan-kata-mama-gus-dur-salah",
         "id": "9f694c84-b105-40e0-9dce-27f9f33a6600"
+      },
+      {
+        "title": {
+          "id": "Menghadiri pernikahan teman SMA, Shafira!"
+        },
+        "description": {},
+        "date": "2026-12-20",
+        "kind": "volitional",
+        "level": "lesser-will",
+        "area": "self",
+        "status": "cancelled",
+        "reason": "Pertama, gue ada kerjaan yang harus diurus. Kedua, gak ada ongkos.",
+        "id": "a85c734b-fd7b-4c3f-a518-cd31498a8d67"
+      },
+      {
+        "title": {
+          "id": "Selesaikan Chapter. 01 untuk Ascendant"
+        },
+        "description": {},
+        "date": "2026-12-20",
+        "kind": "planning",
+        "level": "minor",
+        "area": "works",
+        "phase": 1,
+        "status": "planned",
+        "id": "aae33c18-6c53-4fc7-b21e-caee156dfdf5"
       },
       {
         "title": {
@@ -2764,10 +2813,11 @@
         },
         "date": "2026-12-31",
         "kind": "planning",
-        "level": "minor",
+        "level": "notable",
         "area": "works",
         "phase": 1,
-        "status": "planned"
+        "status": "planned",
+        "id": "f388b41d-e11d-4f7e-a7eb-b743d11b00ef"
       }
     ]
   },

@@ -29,6 +29,7 @@ type Doc = {
   area: string;
   phase: string; // "" = menurut tahun
   status: string;
+  reason: string; // alasan tidak terpenuhi (status Batal / berubah)
   title: Texts;
   desc: Texts;
 };
@@ -51,6 +52,7 @@ function toPayload(d: Doc): TimelineSaveInput {
     area: d.area || undefined,
     phase: d.phase === "" ? undefined : Number(d.phase),
     status: d.status,
+    reason: d.status === "cancelled" ? d.reason.trim() || undefined : undefined,
   };
 }
 function fromPayload(p: TimelineSaveInput): Doc {
@@ -63,6 +65,7 @@ function fromPayload(p: TimelineSaveInput): Doc {
     area: p.area ?? "",
     phase: p.phase != null ? String(p.phase) : "",
     status: p.status ?? defaultStatusFor(p.kind),
+    reason: p.reason ?? "",
     title: toTexts(p.title),
     desc: toTexts(p.description),
   };
@@ -78,6 +81,7 @@ function fromEntry(year: number, e: TimelineEntry): Doc {
     area: e.area ?? "",
     phase: e.phase != null ? String(e.phase) : "",
     status: e.status ?? defaultStatusFor(kind),
+    reason: e.reason ?? "",
     title: toTexts(e.title),
     desc: toTexts(e.description),
   };
@@ -93,6 +97,7 @@ function blankDoc(year: number): Doc {
     area: "",
     phase: "",
     status: defaultStatusFor("achievement"),
+    reason: "",
     title: empty(),
     desc: empty(),
   };
@@ -127,7 +132,7 @@ function AutoTitle({ value, ...rest }: { value: string } & Omit<React.TextareaHT
   }, [value]);
   return <textarea ref={ref} rows={1} value={value} {...rest} />;
 }
-const sel = "border border-fog bg-transparent px-2 py-1.5 text-sm w-full";
+const sel = "border border-fog bg-transparent text-ink px-2 py-1.5 text-sm w-full [&>option]:bg-paper [&>option]:text-ink";
 const lbl = "block text-[0.7rem] uppercase tracking-[0.14em] mb-1 jr-muted";
 
 function fileToBase64(file: File): Promise<string> {
@@ -611,6 +616,12 @@ export default function TimelineWritePage() {
                   ))}
                 </select>
               </div>
+              {cur.status === "cancelled" && (
+                <div className="sm:col-span-full">
+                  <label className={lbl} htmlFor="tw-reason">{t["tl.reason"]}</label>
+                  <textarea id="tw-reason" className={sel + " min-h-[4.5rem]"} maxLength={500} value={cur.reason} onChange={(e) => change({ reason: e.target.value })} placeholder="……" />
+                </div>
+              )}
             </div>
           )}
         </div>
