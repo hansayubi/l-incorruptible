@@ -1636,5 +1636,26 @@
         "shk": "The foot of every page is now a band of green, and the rounded corners of buttons, cards, tabs and switches have yielded to sharp and square edges throughout."
       }
     ]
+  },
+  {
+    "volume": 1,
+    "number": 39,
+    "date": "2026-12-21",
+    "headline": {
+      "en": "Wider Margins on the AYUBI Group Page",
+      "id": "Lajur Samping Halaman AYUBI Group Dilebarkan",
+      "fr": "Marges élargies sur la page AYUBI Group",
+      "ja": "AYUBI Group のページの両脇を広げる",
+      "shk": "The Margins of the AYUBI Group Page Are Widened"
+    },
+    "items": [
+      {
+        "en": "The two side columns of the AYUBI Group page — the menu on the left and the numbered ventures on the right — are made broader and equal in width, so that venture names read comfortably.",
+        "id": "Dua lajur samping halaman AYUBI Group — menu di kiri dan usaha bernomor di kanan — dilebarkan dan disamakan ukurannya agar nama usaha terbaca lega.",
+        "fr": "Les deux colonnes latérales de la page AYUBI Group — le menu à gauche et les entreprises numérotées à droite — sont élargies et rendues égales, afin que les noms se lisent à l’aise.",
+        "ja": "AYUBI Group のページの左右の欄、すなわち左のメニューと右の番号付き事業を広げ、幅をそろえた。事業名がゆったり読める。",
+        "shk": "The two side columns of the AYUBI Group page — the menu upon the left and the numbered ventures upon the right — are made broader and of equal breadth, that the names of the ventures may be read at ease."
+      }
+    ]
   }
 ]

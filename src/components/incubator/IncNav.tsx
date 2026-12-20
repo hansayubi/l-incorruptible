@@ -87,7 +87,7 @@ export function IncTabs({ ventures }: { ventures: Venture[] }) {
               className={`block border px-3 py-3 text-center no-underline transition-colors ${current ? "border-moss bg-moss text-paper" : "border-fog text-umber hover:bg-fog/40"}`}
             >
               <span className="block font-display text-xl leading-none">{String(v.n).padStart(2, "0")}</span>
-              <span className="mt-1 block break-words text-[0.6rem] uppercase tracking-[0.12em]">
+              <span className="mt-1 block break-words text-[0.7rem] uppercase tracking-[0.12em]">
                 <L v={v.title} />
               </span>
             </Link>

@@ -26,7 +26,7 @@ export default function IncubatorShell({ nav, tabs, children }: { nav: ReactNode
   };
 
   return (
-    <div className="inc-shell lg:grid lg:grid-cols-[13rem_minmax(0,1fr)_9rem] xl:grid-cols-[14rem_minmax(0,1fr)_10rem]">
+    <div className="inc-shell lg:grid lg:grid-cols-[16.8rem_minmax(0,1fr)_16.8rem] xl:grid-cols-[19.2rem_minmax(0,1fr)_19.2rem]">
       <div className="flex items-center justify-between gap-2 border-b border-ink/30 px-4 py-2 lg:hidden">
         <button type="button" className="text-btn" onClick={() => setOpen("nav")} aria-expanded={open === "nav"}>
           {t["inc.menu"]}
