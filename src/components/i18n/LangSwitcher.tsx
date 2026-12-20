@@ -67,7 +67,7 @@ export function LangSwitcher() {
           setOpen((v) => !v);
         }}
         style={{ WebkitTouchCallout: "none" }}
-        className={`flex items-center gap-1.5 py-2 text-xs tracking-[0.2em] underline-offset-[6px] decoration-white hover:underline hover:decoration-1 select-none touch-manipulation ${
+        className={`flex items-center gap-1.5 py-2 text-xs tracking-[0.2em] underline-offset-[6px] decoration-current hover:underline hover:decoration-1 select-none touch-manipulation ${
           open ? "underline decoration-2" : ""
         }`}
       >

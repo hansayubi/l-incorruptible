@@ -60,4 +60,4 @@
 - Bingkai BERORNAMEN gambar sendiri (hanya garis): garis luar tebal, pita tick, baris manik-manik, garis dalam, siku sulur+daun di 4 sudut (`Corner`), belah ketupat tengah sisi
   atas/bawah, manik tengah sisi kiri/kanan; warna garis = piringan jam. ISI bingkai = `fill` + `fillOpacity` (Settings: pemilih warna `ClockColorPicker` + slider; opacity 0 = kosong).
   Jam/menit/detik = warna jarum masing-masing. Waktu dari `useServerNow()`.
-- POSISI: titik tengah (X,Y) HARUS sama dengan jam dinding besar — keduanya `left/top 50%` + translate −50% + `margin-top: 1.75rem` (kompensasi navbar, lihat `.bg-clock-face` di globals.css). Ubah offset di satu tempat → ubah di keduanya.
+- POSISI: titik tengah (X,Y) HARUS sama dengan jam dinding besar — keduanya `left/top 50%` + translate −50% + tanpa `margin-top` (navbar sudah dihapus 21 Des 2026; lihat `.bg-clock-face` di globals.css). Ubah offset di satu tempat → ubah di keduanya.

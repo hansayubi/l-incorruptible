@@ -9,9 +9,10 @@ import type { ActionResult, TimelineYear } from "../src/lib/types.ts";
 import { assertAdmin, enableAdmin } from "./guard.ts";
 import { authUrl, calendarFeed, calendarStatus, handleCallback } from "./google-calendar.ts";
 import { deleteBrowserFile, getBrowserFile, getBrowserState, putBrowserFile, putBrowserLocal } from "./browser-state.ts";
-import { getGamma, getHabits, getJournal, getPlans, writeHabits, getQuranProgress, writePlans, writeQuranProgress, upsertJournalEntry, setJournalDeleted, importJournal, saveJournalImage, readJournalImage } from "./private-data.ts";
+import { getGamma, getHabits, getJournal, getPlans, writeHabits, getQuranProgress, getQuranExtras, writeQuranExtras, writePlans, writeQuranProgress, upsertJournalEntry, setJournalDeleted, importJournal, saveJournalImage, readJournalImage } from "./private-data.ts";
 import { ACTIVITY_FILES, getActivity, refreshActivity } from "./activity.ts";
 import { launchApp } from "./launch.ts";
+import { getIncubator, saveIncubatorWork, syncGoalTimeline, updateVenturePublic } from "./incubator.ts";
 import { listJournalSeries, listPrivatePublished, publishJournalEntry, unpublishJournalEntry, updateJournalPublication, type Loc3, type PublishInput } from "./journal-publish.ts";
 import { createMindFolder, getMindPalace, removeMindFolder, removeMindNote, saveMindNote } from "./mind-palace.ts";
 import { addEntry, addTimelineEntry, addTimelineEntries, deleteTimelineEntry, updateTimelineEntry, readReadingNotes, writeReadingNotes, writeTimeline, deleteTimelineEntryById, getTimelineEntryById, listTimelineEntries, openTimelineEntry, saveTimelineImage, upsertTimelineEntryById } from "./public-content.ts";
@@ -252,6 +253,35 @@ function saveQuranProgress(raw: unknown): ActionResult {
   return { ok: true, message: "Progres Al-Qur'an dicadangkan." };
 }
 
+// Cadangan tambahan Al-Qur'an → private/quran-extras.json (divalidasi ulang oleh klien saat dibaca; di sini hanya dibatasi bentuk & ukuran).
+function saveQuranExtras(raw: unknown): ActionResult {
+  assertAdmin();
+  const i = (raw ?? {}) as Record<string, unknown>;
+  const notes: Record<string, { t: string; at: number }> = {};
+  if (i.notes && typeof i.notes === "object") {
+    for (const [k, v] of Object.entries(i.notes).slice(0, 7000)) {
+      const t = (v as { t?: unknown })?.t;
+      if (/^\d{1,3}:\d{1,3}$/.test(k) && typeof t === "string" && t.trim()) notes[k] = { t: t.slice(0, 1000), at: Number((v as { at?: unknown }).at) || 0 };
+    }
+  }
+  const pos = (v: unknown) => {
+    const p = v as { n?: unknown; a?: unknown; at?: unknown; m?: unknown };
+    return Number.isInteger(p?.n) && Number.isInteger(p?.a) ? { n: p.n as number, a: p.a as number, at: Number(p.at) || 0, ...(p.m === true ? { m: true } : {}) } : null;
+  };
+  const list = (v: unknown) => (Array.isArray(v) ? v : []).slice(0, 2000);
+  const favorites = list(i.favorites ?? i.bookmarks).map(pos).filter(Boolean);
+  const marks = list(i.marks)
+    .map((v) => {
+      const p = pos(v);
+      const label = (v as { label?: unknown })?.label;
+      return p ? { ...p, label: typeof label === "string" ? label.slice(0, 40) : "" } : null;
+    })
+    .filter(Boolean);
+  const prefs = i.prefs && typeof i.prefs === "object" ? i.prefs : {};
+  writeQuranExtras({ last: pos(i.last), favorites, marks, notes, prefs, updatedAt: typeof i.updatedAt === "number" ? i.updatedAt : Date.now() });
+  return { ok: true, message: "Tambahan Al-Qur'an dicadangkan." };
+}
+
 function savePlans(data: unknown): ActionResult {
   assertAdmin();
   writePlans(cleanTimeline(data));
@@ -431,6 +461,19 @@ async function route(req: IncomingMessage, root: string): Promise<[number, unkno
   if (bf && m === "PUT") return [200, putBrowserFile(bf[1], await readJson(req, 30_000_000))];
   if (bf && m === "DELETE") return [200, deleteBrowserFile(bf[1])];
   if (p === "/quran-progress" && m === "GET") return [200, getQuranProgress()];
+  if (p === "/quran-extras" && m === "GET") return [200, getQuranExtras()];
+  if (p === "/quran-extras" && m === "PUT") return [200, saveQuranExtras(await readJson(req, 2_000_000))];
+  // Dasbor Inkubasi AYUBI Group (server/incubator.ts)
+  if (p === "/incubator" && m === "GET") return [200, getIncubator()];
+  if (p === "/incubator/private" && m === "PUT") return [200, saveIncubatorWork(await readJson(req, 5_000_000))];
+  if (p === "/incubator/timeline" && m === "POST") {
+    quietUntil = Date.now() + 5000; // timeline.json ikut tertulis → jangan muat ulang halaman
+    return [200, syncGoalTimeline(await readJson(req))];
+  }
+  if (p === "/incubator/venture" && m === "POST") {
+    quietProfileUntil = Date.now() + 5000; // jangan muat ulang halaman saat profile.json ditulis; klien memegang state terbaru
+    return [200, updateVenturePublic(await readJson(req))];
+  }
   if (p === "/activity" && m === "GET") return [200, getActivity()];
   if (p === "/quran-progress" && m === "PUT") return [200, saveQuranProgress(await readJson(req))];
   if (p === "/journal" && m === "GET") return [200, getJournal()];
@@ -519,13 +562,17 @@ function journalImage(req: IncomingMessage, res: ServerResponse): boolean {
 // editor ikut reload. Selama jeda singkat setelah simpan-otomatis, pembaruan HMR berkas itu ditahan (modul tetap di-invalidasi,
 // jadi muat ulang/navigasi keras berikutnya mendapat isi terbaru).
 let quietUntil = 0;
+// Sama untuk content/profile.json saat dasbor Inkubasi menyimpan tahap/tonggak.
+let quietProfileUntil = 0;
 
 export function adminApi(): Plugin {
   return {
     name: "lincorruptible-admin-api",
     apply: "serve",
     handleHotUpdate(ctx) {
-      if (Date.now() < quietUntil && ctx.file.replace(/\\/g, "/").endsWith("/content/timeline.json")) return [];
+      const f = ctx.file.replace(/\\/g, "/");
+      if (Date.now() < quietUntil && f.endsWith("/content/timeline.json")) return [];
+      if (Date.now() < quietProfileUntil && f.endsWith("/content/profile.json")) return [];
     },
     configureServer(server) {
       if (server.config.mode !== "development") return;

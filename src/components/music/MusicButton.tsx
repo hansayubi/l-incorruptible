@@ -2,7 +2,7 @@ import { useLang } from "@/components/i18n/lang-context";
 import { DICT } from "@/lib/i18n";
 import { useMusic } from "./music-context";
 
-// Tombol di ujung kiri navbar: buka/tutup panel musik. Ikon piringan ikut berputar saat lagu diputar.
+// Tombol di ujung kiri bilah atas (TopBar): buka/tutup panel musik. Ikon piringan ikut berputar saat lagu diputar.
 export function MusicButton() {
   const { open, setOpen, playing } = useMusic();
   const { lang } = useLang();
@@ -16,8 +16,8 @@ export function MusicButton() {
       aria-controls="music-panel"
       aria-label={label}
       title={label}
-      className={`relative shrink-0 grid place-items-center size-9 rounded-full border transition-colors ${
-        open ? "border-white bg-white/15" : "border-white/40 hover:border-white"
+      className={`relative shrink-0 grid place-items-center size-9 border transition-colors ${
+        open ? "border-ink bg-ink/10" : "border-ink/40 hover:border-ink"
       }`}
     >
       <svg viewBox="0 0 24 24" className={`size-6 tt-icon ${playing ? "is-playing" : ""}`} aria-hidden>
@@ -28,7 +28,7 @@ export function MusicButton() {
         <circle cx="12" cy="9.6" r="0.7" fill="#ecd398" />
         <circle cx="12" cy="12" r="1" fill="#f5eedc" />
       </svg>
-      {playing && <span aria-hidden className="absolute -right-0.5 -top-0.5 size-2 rounded-full bg-gold ring-2 ring-moss" />}
+      {playing && <span aria-hidden className="absolute -right-0.5 -top-0.5 size-2 rounded-full bg-gold ring-2 ring-paper" />}
     </button>
   );
 }

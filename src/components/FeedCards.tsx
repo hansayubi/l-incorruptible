@@ -104,7 +104,7 @@ function Card({ e, i, series }: { e: HobbyEntry; i: number; series: HobbySection
 
   const titleCls = "font-display font-bold text-xl sm:text-2xl leading-snug";
   const title = <L v={e.title} />;
-  const iconBtn = "relative z-10 grid h-8 w-8 place-items-center rounded-full text-umber transition-colors hover:bg-fog/60 hover:text-ink focus-visible:bg-fog/60 focus-visible:outline-none";
+  const iconBtn = "relative z-10 grid h-8 w-8 place-items-center text-umber transition-colors hover:bg-fog/60 hover:text-ink focus-visible:bg-fog/60 focus-visible:outline-none";
 
   return (
     <li className="group relative border-b border-fog py-5 px-1 transition-colors hover:bg-fog/20">

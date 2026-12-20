@@ -9,7 +9,7 @@
 // (Noto Serif JP punya >100 potongan unicode-range — tanpa saringan bisa puluhan MB).
 
 /** Elemen yang tidak ikut difoto: navbar (`data-snapshot-skip`), elemen melayang & non-visual. */
-const SKIP = "[data-snapshot-skip], .page-scrollbar, #music-panel, audio, script";
+const SKIP = "[data-snapshot-skip], #music-panel, audio, script";
 
 const norm = (s: string) => s.replace(/["']/g, "").trim().toLowerCase();
 const weightOf = (w: string) => (w === "normal" ? "400" : w === "bold" ? "700" : w);

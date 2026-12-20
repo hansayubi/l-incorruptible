@@ -9,7 +9,8 @@ import CreditsPage from "@/pages/CreditsPage";
 import ChangelogPage from "@/pages/ChangelogPage";
 import QuranPage from "@/pages/QuranPage";
 import TimelinePage from "@/pages/TimelinePage";
-import HobbyPage, { CertificatesPage, FamilyPage, GroupPage, HallOfFamePage, LearningPage, PortfolioPage } from "@/pages/HobbyPage";
+import HobbyPage, { CertificatesPage, FamilyPage, HallOfFamePage, LearningPage, PortfolioPage } from "@/pages/HobbyPage";
+import AyubiGroupPage from "@/pages/AyubiGroupPage";
 import { useLang } from "@/components/i18n/lang-context";
 import { useMusic } from "@/components/music/music-context";
 import type { HotspotId, StudyScene } from "@/components/study/study-scene";
@@ -86,7 +87,7 @@ const POPUP_ROUTES: [string, React.ReactNode][] = [
   ["/calendar", <CalendarPage />],
   ["/timeline", <TimelinePage />],
   ["/ayubinata", <FamilyPage />],
-  ["/ayubi-group", <GroupPage />],
+  ["/ayubi-group", <AyubiGroupPage />],
   ["/contact", <ContactPage />],
   ["/credits", <CreditsPage />],
   ["/changelog", <ChangelogPage />],

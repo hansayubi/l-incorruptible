@@ -191,6 +191,28 @@ export function writeQuranProgress(data: QuranProgressFile) {
   writePrivate("quran-progress.json", data);
 }
 
+// Tambahan Al-Qur'an (posisi terakhir, bookmark, catatan, preferensi) — cadangan localStorage browser.
+export function getQuranExtras(): unknown {
+  return readPrivate<unknown>("quran-extras.json", { last: null, favorites: [], marks: [], notes: {}, prefs: {}, updatedAt: 0 });
+}
+
+export function writeQuranExtras(data: unknown) {
+  writePrivate("quran-extras.json", data);
+}
+
+// Dasbor Inkubasi AYUBI Group (alat kerja privat: tugas, kanvas, KPI, catatan, risiko, dokumen). Ditulis ATOMIK.
+export function getIncubatorWork(): unknown {
+  return readPrivate<unknown>("incubator.json", { ventures: {}, updatedAt: 0 });
+}
+
+export function writeIncubatorWork(data: unknown) {
+  assertAdmin();
+  mkdirSync(PRIVATE_DIR, { recursive: true });
+  const full = path.join(PRIVATE_DIR, "incubator.json");
+  writeFileSync(full + ".tmp", JSON.stringify(data, null, 2) + "\n");
+  renameSync(full + ".tmp", full);
+}
+
 // Habit Tracker (/habits, mode admin): sumber data utama = private/habit-tracker.json (di laptop, bukan di browser).
 // Bila belum ada, dipakai bahan awal private/habit-import.json (riwayat dari Excel).
 export function getHabits(): unknown {

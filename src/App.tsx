@@ -5,14 +5,14 @@ import { LIMITED } from "@/lib/launch";
 import { Footer } from "@/components/Footer";
 import { LangProvider } from "@/components/i18n/LangProvider";
 import { MusicProvider } from "@/components/music/MusicProvider";
-import { Navbar } from "@/components/Navbar";
+import { TopBar } from "@/components/TopBar";
+import { FloatDock } from "@/components/FloatDock";
 import { BackgroundClock } from "@/components/BackgroundClock";
 import { SecondClock } from "@/components/SecondClock";
 import { BackgroundImage, Vignette } from "@/components/BackgroundLayers";
 import { BareGear } from "@/components/QuickSettings";
 import { GammaVeilLayer } from "@/components/GammaVeil";
 import { DesktopTitleBar } from "@/components/DesktopTitleBar";
-import { PageScrollbar } from "@/components/PageScrollbar";
 import { getProfile } from "@/lib/content";
 import { useApplyAccess } from "@/lib/access-settings";
 import { useApplyBare } from "@/lib/bare-store";
@@ -28,7 +28,8 @@ import ContactPage from "@/pages/ContactPage";
 import CreditsPage from "@/pages/CreditsPage";
 import TimelinePage from "@/pages/TimelinePage";
 import HabitsPage from "@/pages/HabitsPage";
-import HobbyPage, { CertificatesPage, HallOfFamePage, FamilyPage, GroupPage, LearningPage, PortfolioPage } from "@/pages/HobbyPage";
+import HobbyPage, { CertificatesPage, HallOfFamePage, FamilyPage, LearningPage, PortfolioPage } from "@/pages/HobbyPage";
+import AyubiGroupPage from "@/pages/AyubiGroupPage";
 import HomePage from "@/pages/HomePage";
 import NotFoundPage from "@/pages/NotFoundPage";
 import SettingsPage from "@/pages/SettingsPage";
@@ -56,6 +57,7 @@ export function App() {
   useApplyBare();
   useApplyAccess();
   const { pathname } = useLocation();
+  const wide = !LIMITED && /\/(quran(\/|$)|ayubi-group\/?$)/.test(pathname); // /quran (QuranShell) & /ayubi-group (IncubatorShell) = layar penuh 3 kolom
   // Lapisan transisi di luar rute: loading Gamma (semua mode) + transisi hologram Mind Palace (dev).
   const transition = (
     <>
@@ -96,11 +98,11 @@ export function App() {
         <BackgroundImage />
         <BackgroundClock />
         <SecondClock />
-        <Navbar masthead={profile.masthead} />
         {/* "Lembar koran": kolom utama berisi semua konten + footer, dibatasi garis tipis hitam dan
             bayangan 10% di sisi kiri-kanan supaya batasnya terlihat di atas latar kertas. */}
-        <div className="page-sheet flex-1 flex flex-col w-full max-w-6xl mx-auto">
-        <main className="flex-1 w-full px-4 sm:px-6 py-8">
+        <div className={`page-sheet flex-1 flex flex-col w-full mx-auto ${wide ? "max-w-none" : "max-w-6xl"}`}>
+        <TopBar masthead={profile.masthead} />
+        <main className={`flex-1 w-full ${wide ? "px-0 py-0" : "px-4 sm:px-6 py-8"}`}>
           {/* Transisi antar halaman: konten dibungkus kunci path → pudar 0,3 dtk tiap pindah halaman (.page-fade di globals.css) */}
           <div key={pathname} className="page-fade">
           <Suspense fallback={<p data-route-fallback className="italic text-umber">Memuat…</p>}>
@@ -127,7 +129,7 @@ export function App() {
                   <Route path="/habits" element={<HabitsPage />} />
                   <Route path="/hobbies/:slug" element={<HobbyPage />} />
                   <Route path="/learning/:slug" element={<LearningPage />} />
-                  <Route path="/ayubi-group" element={<GroupPage />} />
+                  <Route path="/ayubi-group" element={<AyubiGroupPage />} />
                   <Route path="/ayubinata" element={<FamilyPage />} />
                   <Route path="/hall-of-fame" element={<HallOfFamePage />} />
                   <Route path="/articles/:slug" element={<ArticlePage />} />
@@ -143,8 +145,8 @@ export function App() {
         </main>
         <Footer name={profile.name} since={profile.since} />
         </div>
-        <PageScrollbar />
         <Vignette />
+        <FloatDock />
         <BareGear />
       </MusicProvider>
     </LangProvider>

@@ -8,7 +8,6 @@ import {
   bookChaptersRead,
   bookSlug,
   getFamilyPage,
-  getGroupPage,
   getHobbies,
   getHobby,
   getLearningPage,
@@ -571,18 +570,18 @@ const STATUS_KEY = { done: "learning.done", progress: "learning.progress", plann
 function StatusMark({ status }: { status: NonNullable<HobbyEntry["status"]> }) {
   if (status === "done") {
     return (
-      <span className="grid place-items-center size-6 rounded-full bg-brass text-paper text-xs ring-4 ring-paper">✓</span>
+      <span className="grid place-items-center size-6 bg-brass text-paper text-xs ring-4 ring-paper">✓</span>
     );
   }
   if (status === "progress") {
     return (
       <span
-        className="block size-6 rounded-full border-2 border-brass ring-4 ring-paper"
+        className="block size-6 border-2 border-brass ring-4 ring-paper"
         style={{ background: "linear-gradient(90deg, var(--color-brass) 50%, var(--color-paper) 50%)" }}
       />
     );
   }
-  return <span className="block size-6 rounded-full border-2 border-fog bg-paper ring-4 ring-paper" />;
+  return <span className="block size-6 border-2 border-fog bg-paper ring-4 ring-paper" />;
 }
 
 /** Status tahap: dari checklist topik bila ada yang dicentang, selain itu dari `status` di JSON. */
@@ -788,11 +787,6 @@ export function LearningPage() {
   return (
     <TopicPage page={page} all={getLearningPages()} base="/learning" kicker="home.learning.kicker" others="learning.others" />
   );
-}
-
-/** /ayubi-group — halaman khusus AYUBI Group (content/ayubi-group.json + usaha dari profile.json). */
-export function GroupPage() {
-  return <TopicPage page={getGroupPage()} all={[]} base="" kicker="group.kicker" others="hobby.others" />;
 }
 
 /** /ayubinata — halaman nama marga Ayubinata (content/ayubinata.json). */

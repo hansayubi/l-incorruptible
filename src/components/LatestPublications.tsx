@@ -401,7 +401,7 @@ function Announcements() {
             <p className="font-display font-bold italic text-brass leading-tight"><T k={key} /></p>
             <p className="mt-1 flex justify-center gap-1.5" aria-hidden>
               {NOTICE_TABS.map((t, i) => (
-                <span key={t.key} className={`size-1.5 rounded-full ${i === tab ? "bg-brass" : "bg-fog"}`} />
+                <span key={t.key} className={`size-1.5 ${i === tab ? "bg-brass" : "bg-fog"}`} />
               ))}
             </p>
           </div>
@@ -431,7 +431,7 @@ export function LatestPublications() {
   return (
     <div data-snapshot-skip className="front-margin hidden md:block print:hidden">
       {/* Layar lebar: mengisi margin kanan, ikut ter-scroll */}
-      <aside className="margin-wide absolute z-20 top-8">{cards}</aside>
+      <aside className="margin-wide absolute z-20 top-[calc(2rem-var(--topbar-h))]">{cards}</aside>
       {/* Layar lebih sempit: tab di tepi kanan atas halaman, ikut ter-scroll */}
       <div className="margin-narrow absolute z-30 top-8 flex items-start">
         {open && <aside className="w-[18rem] mr-1">{cards}</aside>}

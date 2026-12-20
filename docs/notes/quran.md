@@ -23,3 +23,23 @@
   /quran: tombol ✓ per ayat, "tandai seluruh surat", panel progres + tombol **Khatam** (disabled sampai 6.236 ayat tertandai; klik → konfirmasi → khatam +1 &
   tanda baca dikosongkan). Rak Reading punya bagian paling atas "The Holy Book" (hobbies.json) berisi entri `live: "quran"` + `to: "/quran"`:
   bar = surat selesai / 114 (`QuranShelfProgress` di HobbyPage.tsx), di bawahnya ayat dibaca & ×khatam. Entri `to` di layout books = judul + kartu jadi tautan.
+
+## Perlengkapan pembaca (21 Des 2026, Catatan Edisi No. 38)
+- Komponen `src/components/quran/`: `SearchBox` (cari kata Arab/EN/ID + rujukan "2:255"; indeks dibangun MALAS lewat `src/lib/quran-search.ts` = fetch 114 `public/quran/<n>.json`, 6 paralel, di-cache modul),
+  `MyLibrary` (kartu Lanjutkan, bookmark, catatan), `StatsPanel` (streak/grafik 30 hari/rata-rata 14 hari/perkiraan khatam; hari dari `useServerNow()` → null saat prerender), `JuzList`.
+- Data: `src/lib/quran-extras.ts` (prefStore "quran-extras": `last`, `bookmarks`, `notes` ≤1000 huruf per ayat, `prefs` {size, nums, autoMark}); mode admin dicadangkan ke
+  `private/quran-extras.json` via `GET/PUT /api/admin/quran-extras` (updatedAt terbaru menang, pola sama dengan quran-progress). Server berubah → restart dev server.
+- Juz: `content/quran-juz.json` dibuat `node scripts/fetch-quran-juz.mjs` (api.alquran.cloud; JANGAN diketik tangan) + `src/lib/quran-juz.ts`.
+- Audio: `src/lib/quran-audio.ts` — murottal per ayat Alafasy, stream everyayah.com `Alafasy_128kbps/SSSAAA.mp3`; satu pemutar bersama, mode berurutan (`continuous`), patuh mute-all,
+  menghentikan Basmalah; opsi "tandai dibaca otomatis" (default mati). Berhenti saat surat ditutup. Lisensi rekaman belum diverifikasi formal (sama dengan Basmalah).
+- Statistik di `quran-progress.ts` (`streaks`, `lastDays`, `getProgress`). "Bacaan terakhir" (`quran-extras.last`) = ayat yang terakhir DICENTANG (`markAyah` di QuranPage; "tandai seluruh surat" → ayat terakhir surat itu; auto-tandai audio ikut), BUKAN posisi gulir.
+- Tautan `#vN` menggulir + `.tl-flash` ke ayat. Kunci kamus `quran.*` baru (5 bahasa). Belum ada: tafsir.
+
+## Layar penuh 3 kolom & tafsir (21 Des 2026, Catatan Edisi No. 38)
+- `App.tsx`: untuk /quran lembar koran tidak dibatasi `max-w-6xl` (`wide`, hanya bila bukan LIMITED). `QuranShell.tsx` = grid kiri (`QuranNav`) · tengah · kanan (`SurahSidebar`);
+  ≥ lg sidebar `sticky top-[4.75rem]` + gulir sendiri, < lg jadi laci (Esc/klik latar/klik tautan menutup). /quran memilih panel lewat hash: (kosong) beranda, `#cari`, `#juz`, `#library`, `#statistik`. Daftar surat tidak lagi di tengah.
+- Tafsir per ayat (tombol 📖): `src/lib/quran-tafsir.ts` + `TafsirPanel.tsx`; Quran.com API `tafsirs/{169 Ibn Kathir EN | 16 Muyassar AR}/by_ayah/n:a`, di-fetch di browser, HTML dipecah jadi paragraf polos, pilihan di `prefs.tafsir`.
+  Tafsir Indonesia TIDAK ada di sumber ini.
+- INDEKS TEMATIK (topik) BELUM ADA: api.quran.com tak punya endpoint topik; ontologi Quranic Arabic Corpus hanya lewat formulir unduh ber-email (GPL, "changing not allowed") → tidak dipakai. Tanya user sebelum memilih sumber lain.
+- Tombol melayang (`FloatingNav.tsx`, dipasang di QuranShell): ↑ kembali ke atas (muncul setelah gulir > 400 px) dan ⤓ menuju ayat terakhir yang dicentang (`quran-extras.last` → `/quran/n#vA`; muncul bila sudah ada posisi). Di ≥ lg digeser ke kiri sidebar kanan.
+- FAVORIT vs BOOKMARK (21 Des 2026, permintaan user): ★ = Favorit (`favorites`, data lama `bookmarks` dimigrasi di sanitize); 🔖 = Bookmark bebas banyak ber-label ≤40 huruf (`marks`; pasang/ubah label/hapus lewat `MarkBox` di QuranPage). Keduanya tampil di panel "Lanjutkan, penanda & catatan" (MyLibrary). Server `saveQuranExtras` menyimpan `favorites` + `marks`.

@@ -73,12 +73,14 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
 - `index.html` — template (placeholder `<!--app-head-->`, `<!--app-html-->` untuk prerender)
 - `src/main.tsx` (entry client + import font & CSS), `src/entry-server.tsx` (render untuk prerender), `src/App.tsx` (layout + routes)
 - `src/pages/` — `HomePage`, `TimelinePage`, `GammaPage`, `NotFoundPage` (folder `admin/` sudah dihapus)
-- Navbar `sticky top-0` (menempel saat scroll). Menu: Home · Portfolio · Certificates · Contact, lalu bahasa; ikon MATA & RODA GIGI (Settings) menempel di pojok PALING KANAN navbar
-  (absolute right, cermin tombol musik di kiri; `NavIcons.tsx`). Tombol cetak TIDAK ada di navbar (hanya di baris kecil masthead).
+- NAVBAR HIJAU SUDAH DIHAPUS (21 Des 2026, permintaan user): diganti `src/components/TopBar.tsx` = bilah kertas bergaris ganda di PUNCAK `.page-sheet` (baris pertama lembar, TIDAK sticky/fixed, semua halaman;
+  kiri tombol musik + `MusicPanel`, tengah Home · Portfolio · Certificates · Contact (`NAV_LINKS` di `src/lib/nav-links.ts`), kanan bahasa + roda gigi `NavIcons`). Atribut `data-navbar data-snapshot-skip` dipertahankan (CSS bare/typing/snapshot memakainya).
+  Saat halaman digulir > 300 px muncul `src/components/FloatDock.tsx` = DOCK KAPSUL ala Instagram di tengah-bawah (Home/Portfolio/Certificates/Contact · musik putar-jeda · bahasa berikutnya · pengaturan · ↑ ke atas; kelas `.float-dock`, tersembunyi saat bare/typing/cetak).
+  Tidak ada lagi tinggi navbar yang perlu dikompensasi: sticky offset memakai `top-[calc(var(--tb,0px)+1rem)]`, jam dinding tanpa `margin-top` kompensasi. Tombol Qur'an ⤓ (`quran/FloatingNav.tsx`) & bilah audio Qur'an dinaikkan agar tak menabrak dock. Tombol cetak TIDAK ada di bilah atas (hanya di baris kecil masthead).
   Baris kecil DI ATAS baris tanggal masthead (Masthead.tsx, data-snapshot-skip): "Hide/Show papers" (md+, `cardsHidden` di display-settings,
   juga sakelar di Settings → Display) · Print (`PrintButton ear`) · **Publish** (dev saja; dulu "Quiller Realm" → /admin, halaman itu dihapus). FOOTER = hanya baris "© tahun Nama. All rights reserved." → /credits (permintaan user). Timeline ditautkan dari
   halaman depan, Catatan Edisi dari masthead, palet & desain di halaman Kredit.
-- `src/components/` — Navbar, Masthead, Timeline, Section, Dispatch, Footer, PlansToggle; `admin/` editor; `i18n/`
+- `src/components/` — TopBar, FloatDock, Masthead, Timeline, Section, Dispatch, Footer, PlansToggle; `admin/` editor; `i18n/`
 - `src/lib/` — `types.ts`, `content.ts`, `admin.ts`, `admin-api.ts`, `meta.ts`, `i18n.ts`, `format.ts`, `palette.ts`
 - `src/styles/globals.css` — token Tailwind + komponen CSS
 - `server/` — kode Node khusus dev server (API admin, baca/tulis JSON, git). Import relatif pakai ekstensi `.ts`.
@@ -87,21 +89,19 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
 ## Desain
 - STANDAR TIPOGRAFI = KATALOG kelas `.type-*` di globals.css (`@layer components`, blok "STANDAR TIPOGRAFI (katalog)"): ukuran ASLI situs (standar 48/40/32/24/20 px sempat dicoba lalu DIKEMBALIKAN atas permintaan user). Tiap `<h1>`–`<h4>` memakai SATU kelas `.type-*` (mis. `type-page-title`, `type-section`, `type-display`, `type-year`, `type-masthead`); JANGAN menulis `text-*`/`font-black`/`leading-*` langsung pada judul — ubah/ tambah kelas di katalog. Body tetap bawaan (16px/1.5).
 - Palet (token Tailwind di `src/styles/globals.css`): `paper #f5eedc` (lembar koran, sepia terang), `parchment #ebdfc4` (latar luar), `fog #d6cab2`, `brass #775735`,
-  `ink #1f1e18`, `olive #39372a`, `olive-deep #2d2c22`, `umber #544b3d`, `moss #454d32` (navbar),
+  `ink #1f1e18`, `olive #39372a`, `olive-deep #2d2c22`, `umber #544b3d`, `moss #454d32` (dulu navbar; kini dipakai tombol/aksen lain),
   `gold #d4a72c` (bintang timeline).
   Efek buku tua (halus): `body::before` fixed (granul feTurbulence, vinyet tepi, bercak foxing) + `.page-sheet::before`;
   `.page-sheet` kini berlatar paper di atas body parchment. Tidak dicetak saat Ctrl+P.
   Daftar yang sama ada di `src/lib/palette.ts` (ditampilkan di footer) — jaga tetap sinkron
   (catatan: user menulis `544b3`, diasumsikan `#544b3d`).
+- BENTUK UI = LANCIP (21 Des 2026, permintaan user): tombol, kartu, tab, sakelar, input TIDAK membulat (tanpa `rounded-*`/`border-radius`); footer = pita hijau `moss` selebar lembar. Pengecualian sengaja: titik/penanda data (garis tahun & kalender Timeline, legenda, titik kecil), bilah gulir dekoratif, gulungan. Jangan menambah `rounded-*` pada UI baru.
 - Font (self-host via paket `@fontsource/*`, di-import di `src/main.tsx`; nama family dipetakan di `:root` globals.css):
   UnifrakturMaguntia (masthead), Playfair Display (judul), Old Standard TT (isi),
   Mrs Saint Delafield (tulisan tangan untuk bagian nama `nameScript` di halaman depan;
   CSS var `--font-handwriting` → kelas `font-script`), Noto Serif JP (cadangan huruf Jepang).
   Daftar font juga ada di Footer — jaga sinkron.
-- Scrollbar HALAMAN: bawaan browser disembunyikan (`html { scrollbar-width: none }` + `html::-webkit-scrollbar`) dan diganti
-  `src/components/PageScrollbar.tsx` (dipasang di `App.tsx`): position fixed, melayang → lebar body tidak berubah, halaman tidak bergeser.
-  Muncul saat scroll/hover tepi kanan/drag, memudar setelah 1,2 dtk. Thumb bisa di-drag, klik jalur = lompat 1 layar.
-  Posisi ditulis langsung ke DOM (tanpa state). Tinggi halaman dipantau `ResizeObserver` di body.
+- Scrollbar HALAMAN: bawaan browser disembunyikan (`html { scrollbar-width: none }` + `html::-webkit-scrollbar`) dan TIDAK diganti indikator apa pun (permintaan user 21 Des 2026: `PageScrollbar` dihapus). Gulir tetap lewat roda/sentuh/keyboard + tombol ↑ di dock.
 - Scrollbar area gulir LAIN (popover musik, dll.): gaya klasik via `::-webkit-scrollbar` (JANGAN set `scrollbar-color` global —
   itu mematikan gaya webkit); Firefox: `scrollbar-width: thin` di `@supports (-moz-appearance: none)`. Kelas `.no-scrollbar` = bisa digulir tanpa scrollbar.
 
@@ -138,6 +138,7 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
 | [docs/notes/portofolio-hof-sertifikat-kredit.md](docs/notes/portofolio-hof-sertifikat-kredit.md) | Halaman Portofolio (`/portfolio`, `/portfolio/:slug`) · Hall of Fame (`/hall-of-fame`) · Halaman Sertifikat (`/certificates`) · Halaman Kredit (`/credits`) |
 | [docs/notes/quran.md](docs/notes/quran.md) | Al-Qur'an (`/quran`, `/quran/:n`) |
 | [docs/notes/settings-suara-cetak.md](docs/notes/settings-suara-cetak.md) | Settings: 5 tab (`SettingsPage.tsx`, tab aktif di hash URL #display/#graphic/#audio/#access/#text) · Pengaturan suara (`/settings`) · Cetak Surat Kabar (PNG) · Navbar: ikon mata & roda gigi |
+| [docs/editor-system.md](docs/editor-system.md) | Panduan sistem teks editor (JournalEditor/TipTap, SaveQueue, Screen, DatePicker, server) untuk dipindahkan ke aplikasi lain |
 
 # Fitur 3 edisi terbaru (No. 33: nama anak ke-13–15 + sub-bab Putra/Putri di /ayubinata [berlanjut dari No. 32]; privat di masa No. 33: The Editor's Study /study + aplikasi desktop membuka /study · No. 34: kalender (kanan) & countdown (kiri) Timeline jadi kertas melayang + kejelasan Timeline; privat di masa No. 34: Jurnal pribadi /journal · No. 35: cerita Timeline dirender kaya + panel Leisure menaut ke The Vanishing Hourglass; privat di masa No. 35: editor entri Timeline /timeline/write)
 
@@ -190,6 +191,13 @@ Vite 8 + React 19 + React Router 8 (SPA + prerender) + TypeScript + Tailwind CSS
 - LEVEL pencapaian (`TimelineEntry.level`: greater/major/notable/minor/lesser; tanpa level = lesser): nama & keterangan di SATU konstanta `src/lib/timeline-levels.ts` (`LEVELS`, Localized 5 bahasa; `KINDS` juga). Teks Indonesia di halaman Timeline WAJIB baku (EYD & KBBI): "Lini Masa", tanpa "lu/gue". Level ID: Agung · Besar · Berarti · Kecil · Awal; Canon Event ID = "Peristiwa Niscaya". Dropdown "Level" (hanya nama) di panel Detail halaman tulis; keterangan level tampil kecil & redup di bagian bawah kartu pencapaian (`Timeline.tsx`). Server memvalidasi level (default lesser).
 - Rencana privat TIDAK lagi ditampilkan di timeline (PlansToggle dihapus); `private/plans.json` & API `/plans` di server masih ada tapi tak dipakai klien.
 - TATA LETAK & KEJELASAN (9 Des 2026, Catatan Edisi No. 34, permintaan user; dikerjakan di branch `timeline-ux`): (1) KALENDER = KERTAS MELAYANG (widget) di margin kanan, pola kertas halaman depan (permintaan user, menggantikan tata letak dua kolom yang sempat dibuat): komponen umum `MarginPaper.tsx` (`side` left/right, PaperCard A4; CSS `.front-margin`), kalender = side right, kicker `tl.cal`, judul = PENGGESER TAHUN ‹ tahun › (`YearStep small`; dipindah dari kolom utama atas permintaan user; kertas tampil juga di tahun kosong) — ≥ 106rem mengisi margin, md–106rem = tab vertikal "Calendar" (`tl.calTab`) di tepi kanan; BEDA dari halaman depan: kartu MENEMPEL (sticky `top-[4.75rem]` di dalam kolom absolute top-8…bottom-0). Isi = `<TimelineCalendar compact>` (tanpa bingkai, sel h-8, bulan 6 kolom). Di bawah md ATAU saat "Hide papers" (`useCardsHidden`) kalender tampil di kolom utama di bawah tahun (navigasi tak boleh hilang). Tahun kosong → tanpa kertas. Kolom utama = satu kolom: [tahun ‹ › + pembatas — hanya bila kertas tak terbuka penuh: < 106rem atau Hide papers; `min-[106rem]:hidden`] → Lived → Planning. (2) Klik BULAN tetap TIDAK menggulir, tetapi judul bulan `[data-tl-month]` di daftar catatan diberi `.tl-flash`. (3) Legenda garis tahun + legenda kalender digabung dalam SATU `<details>` terlipat "How to read ▾" (`TimelineKey` di YearTimeline.tsx; isi kalender = `CalendarKey` diekspor dari TimelineCalendar.tsx; kunci `tl.key*`); legenda lama di atas garis & di bawah kalender dihapus. (4) TAHUN KOSONG (tanpa catatan & rencana) = tahun ‹ › + `timeline.noyear` + tombol ↤/↦ ke tahun bercatatan terdekat (`tl.prevFilled/nextFilled`), tanpa kalender; "What Has Been Lived" disembunyikan di tahun > tahun sekarang yang belum berisi, "What Is Yet to Come" di tahun < tahun sekarang tanpa rencana (saat prerender `thisYear` = null → keduanya tampil). (5) TAG jenis & level (kartu, PartHead, EntryScroll) = kelas `.kind-tag` (globals.css, di luar layer): padding kanan dikurangi letter-spacing + `text-box: trim-both cap alphabetic` (@supports) → teks kapital tepat di tengah; warna tetap dari `KINDS[].tag`. JANGAN kembali ke `border px-1.5 py-0.5`. Usulan lanjutan yang BELUM dikerjakan (menunggu keputusan user): label tahun terpilih permanen di garis + auto-scroll garis di ponsel, kartu lebih ringkas (keterangan level → tooltip, penanda "Baca cerita" hanya bila ada cerita), tahun di hash URL (#2024), panah ←/→ global, countdown satu baris.
+
+## Al-Qur'an: perlengkapan pembaca (21 Des 2026 — Catatan Edisi No. 38)
+- Pencarian ayat, Lanjutkan membaca, bookmark, catatan per ayat, audio per ayat, juz, statistik/streak. Rincian & aturan: [docs/notes/quran.md](docs/notes/quran.md) (bagian "Perlengkapan pembaca") — BACA sebelum mengubah.
+  Komponen di `src/components/quran/`, data `src/lib/quran-extras.ts` (cadangan `private/quran-extras.json` lewat `/api/admin/quran-extras`), juz dari `scripts/fetch-quran-juz.mjs`.
+
+## AYUBI Group = dasbor Inkubasi Perusahaan (`/ayubi-group`, 21 Des 2026 — Catatan Edisi No. 38)
+- Dasbor layar penuh 3 kolom (pola /quran) bergaya contoh user; data usaha dari Commercial Projects di profile.json + field publik opsional `stage`/`milestones` (kosong = "—", jangan dikarang). MODE ADMIN menambah alat kerja (tugas, Business Model Canvas, KPI, catatan, risiko, dokumen; privat di `private/incubator.json`, tahap/tonggak ke profile.json lewat `/api/admin/incubator*`); keuangan = aplikasi Monetea (tombol saja). PLANNING berjenjang 10/5/1 thn · 6/3 bln (periode kalender; lingkup grup `#plan` + per usaha `#v<n>-plan`; pohon sasaran, tugas, KPI, tonggak publik) bisa DIKIRIM ke Timeline dengan jenis & level pilihan (`syncGoalTimeline`). Rincian: [docs/notes/ayubi-group.md](docs/notes/ayubi-group.md) — BACA sebelum mengubah. Kode: `src/pages/AyubiGroupPage.tsx`, `src/components/incubator/`, `src/lib/incubator.ts`.
 
 ## Layar loading antar halaman (19 Des 2026, permintaan user — Catatan Edisi No. 35)
 - `src/components/PageLoader.tsx` (dipasang di `App.tsx` dalam `LangProvider`): setiap PATH berganti → kertas parchment penuh + jam pasir kecil + "L’Incorruptible" menutup layar SEKETIKA (render yang sama dengan pergantian rute: `pathname !== ready`), lalu memudar bila (1) tak ada `[data-route-fallback]` (Suspense rute di App.tsx), (2) `document.fonts` siap, (3) gambar dekat layar pertama selesai — dua pemeriksaan berturut-turut, minimal 350 ms, maksimal 3 dtk (`MIN_MS/MAX_MS`). Query/hash TIDAK memicu. Muat pertama/prerender tidak ditutup. z-190 (di bawah transisi Hourglass z-200). Teks sr-only `load.text`. Mind Palace (layout sendiri) tidak memakainya.

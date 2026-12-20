@@ -3,7 +3,7 @@
 > Arsip catatan proyek, dipindah dari CLAUDE.md (8 Des 2026). Baca sebelum mengubah fitur ini; perbarui di sini bila fiturnya berubah.
 
 ## Pemutar musik (gramofon)
-- Tombol di pojok paling kiri navbar (`MusicButton`, absolute di `<header>`, bukan di samping logo) → popover kecil vertikal (lebar 18rem) di bawah tombol (`MusicPanel`):
+- (21 Des 2026: navbar hijau diganti `TopBar.tsx`; tombol musik kini di kiri bilah atas, panel muncul di bawahnya; di dock melayang tombol musik = putar/jeda saja.) Tombol di pojok paling kiri bilah atas (`MusicButton`, di `<header>`) → popover kecil vertikal (lebar 18rem) di bawah tombol (`MusicPanel`):
   dari atas: turntable SVG mini (`Turntable`), judul, progres, prev/play/next, volume, daftar lagu bernomor Romawi.
   Tutup dengan ×, tombol navbar, klik di luar, atau Escape — musik tetap jalan. Tombol pin (`pinned`) = panel tidak tertutup
   oleh klik di luar/Escape. Shuffle (acak selain lagu sekarang) & repeat `off → all → one` di MusicProvider (onEnded).

@@ -219,10 +219,10 @@ function Toggle({ label, note, on, onChange }: { label: string; note?: string; o
     <button type="button" role="switch" aria-checked={on} onClick={() => onChange(!on)} className="group flex w-full items-start gap-3 text-left">
       <span
         aria-hidden
-        className={`relative mt-0.5 h-6 w-11 shrink-0 rounded-full border border-ink transition-colors ${on ? "bg-brass" : "bg-fog/60"}`}
+        className={`relative mt-0.5 h-6 w-11 shrink-0 border border-ink transition-colors ${on ? "bg-brass" : "bg-fog/60"}`}
       >
         <span
-          className={`absolute top-0.5 size-[1.125rem] rounded-full border border-ink bg-paper shadow-sm transition-transform ${on ? "translate-x-[1.3rem]" : "translate-x-0.5"}`}
+          className={`absolute top-0.5 size-[1.125rem] border border-ink bg-paper shadow-sm transition-transform ${on ? "translate-x-[1.3rem]" : "translate-x-0.5"}`}
         />
       </span>
       <span>
@@ -574,7 +574,7 @@ function DialImagePicker() {
       <p className="mb-2 text-xs italic text-umber">{t["settings.dialimg.note"]}</p>
       <div className="flex flex-wrap items-center gap-4">
         <div
-          className="grid h-20 w-20 shrink-0 place-items-center overflow-hidden rounded-full border border-ink bg-parchment text-center text-[0.6rem] italic text-umber"
+          className="grid h-20 w-20 shrink-0 place-items-center overflow-hidden border border-ink bg-parchment text-center text-[0.6rem] italic text-umber"
           style={img ? { backgroundImage: `url("${img.url}")`, backgroundSize: "cover", backgroundPosition: "center", filter: FILTER_CSS[s.filter], opacity: Math.max(s.opacity, 0.15) } : undefined}
         >
           {!img && t["settings.bg.none"]}

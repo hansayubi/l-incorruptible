@@ -122,7 +122,7 @@ export function Timeline({
                             className={`absolute -left-[9px] top-2 size-4 rounded-full border-2 ${planned ? "border-brass bg-paper" : "border-ink bg-brass"}`}
                           />
                           <div
-                            className={`-mx-2 flex items-start gap-3 rounded-sm px-2 py-1 ${onView ? "cursor-pointer hover:bg-brass/10" : ""}`}
+                            className={`-mx-2 flex items-start gap-3 px-2 py-1 ${onView ? "cursor-pointer hover:bg-brass/10" : ""}`}
                             onClick={onView ? () => onView(y.year, index) : undefined}
                           >
                             {/* isi kartu: tanggal + judul + keterangan level (tombol → pop-up lihat; dapat difokus keyboard) */}
@@ -184,7 +184,7 @@ export function Timeline({
                                   type="button"
                                   title={DICT[lang]["tl.fulfill"]}
                                   aria-label={DICT[lang]["tl.fulfill"]}
-                                  className="mt-0.5 grid size-8 place-items-center rounded-full text-brass transition-colors hover:bg-brass/15 hover:text-ink focus-visible:bg-brass/15"
+                                  className="mt-0.5 grid size-8 place-items-center text-brass transition-colors hover:bg-brass/15 hover:text-ink focus-visible:bg-brass/15"
                                   onClick={(ev) => {
                                     ev.stopPropagation();
                                     onFulfill(y.year, index);
@@ -198,7 +198,7 @@ export function Timeline({
                                   type="button"
                                   title={DICT[lang]["tl.cardEdit"]}
                                   aria-label={DICT[lang]["tl.cardEdit"]}
-                                  className="mt-0.5 grid size-8 place-items-center rounded-full text-brass transition-colors hover:bg-brass/15 hover:text-ink focus-visible:bg-brass/15"
+                                  className="mt-0.5 grid size-8 place-items-center text-brass transition-colors hover:bg-brass/15 hover:text-ink focus-visible:bg-brass/15"
                                   onClick={(ev) => {
                                     ev.stopPropagation();
                                     onEdit(y.year, index);

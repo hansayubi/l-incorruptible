@@ -9,12 +9,10 @@ type Props = { name: string; since: number };
 
 export function Footer({ name, since }: Props) {
   return (
-    <footer className="max-w-6xl w-full mx-auto px-4 sm:px-6 pb-10">
-      <div className="rule-double pt-4 text-center text-xs text-umber">
-        <Link to="/credits" title="Credits" className="hover:text-brass">
-          © {since} <span className="font-bold text-ink">{name}</span>. <T k="footer.rights" />.
-        </Link>
-      </div>
+    <footer className="w-full bg-moss border-t-[3px] border-double border-paper/50 px-4 py-5 text-center text-xs text-paper/85 sm:px-6">
+      <Link to="/credits" title="Credits" className="hover:text-gold">
+        © {since} <span className="font-bold text-paper">{name}</span>. <T k="footer.rights" />.
+      </Link>
     </footer>
   );
 }

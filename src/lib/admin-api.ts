@@ -73,9 +73,19 @@ export const adminApi = {
   deleteMindNote: (id: string) => action<ActionResult>("/mind-palace/delete", "POST", { id }),
   /** Buka aplikasi desktop lewat shortcut yang terdaftar di server/launch.ts (mis. "monetea"). */
   launchApp: (app: string) => action<ActionResult>("/launch", "POST", { app }),
+  // Dasbor Inkubasi AYUBI Group (server/incubator.ts)
+  getIncubator: () =>
+    call<{ work: import("./incubator-work").IncubatorWork; pub: Record<string, import("./incubator-work").VenturePublic>; tl: Record<string, import("./incubator-work").TlInfo> }>("/incubator"),
+  syncGoalTimeline: (input: { id?: string; remove?: boolean; titleId?: string; titleEn?: string; note?: string; date?: string; kind?: string; level?: string }) =>
+    action<ActionResult & { id?: string; kind?: string; level?: string }>("/incubator/timeline", "POST", input),
+  saveIncubatorWork: (work: import("./incubator-work").IncubatorWork) => action<ActionResult>("/incubator/private", "PUT", work),
+  saveVenturePublic: (input: { key: string; stage?: string | null; milestones?: import("./incubator-work").PublicMilestone[] }) =>
+    action<ActionResult & { pub?: import("./incubator-work").VenturePublic }>("/incubator/venture", "POST", input),
   getHabits: () => call<{ prayer?: unknown; restraint?: unknown }>("/habits"),
   saveHabits: (data: unknown) => action<ActionResult>("/habits", "PUT", data),
   getQuranProgress: () => call<{ read: Record<string, number[]>; khatam: number; updatedAt: number; daily?: Record<string, number> }>("/quran-progress"),
+  getQuranExtras: () => call<Record<string, unknown>>("/quran-extras"),
+  saveQuranExtras: (data: unknown) => action<ActionResult>("/quran-extras", "PUT", data),
   getActivity: () => call<{ ts: string; kind: "reading" | "learning" | "writing"; text: string }[]>("/activity"),
   saveQuranProgress: (data: { read: Record<string, number[]>; khatam: number; updatedAt: number; daily?: Record<string, number> }) =>
     action<ActionResult>("/quran-progress", "PUT", data),

@@ -80,6 +80,10 @@ export type Project = {
   body?: Localized;
   /** Sub-poin opsional: judul tebal + penjelasan. */
   points?: { title: Localized; body: Localized }[];
+  /** Dasbor inkubasi (/ayubi-group), diisi pemilik. Kosong = "—" (tidak dikarang). */
+  stage?: "idea" | "validate" | "prototype" | "launch" | "grow";
+  /** Tonggak usaha (tanggal YYYY-MM-DD + nama; `done` = tercapai). Diisi dari dasbor admin. */
+  milestones?: { date: string; label: Localized; done?: boolean }[];
 };
 
 /** Hobi (content/hobbies.json): tag di halaman depan → halaman sendiri di /hobbies/<slug>. */

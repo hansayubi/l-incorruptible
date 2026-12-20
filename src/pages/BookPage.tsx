@@ -134,7 +134,7 @@ function BookView({ slug }: { slug: string }) {
                 ev.preventDefault(); // di dalam <summary>: jangan ikut membuka/menutup catatan
                 toggle(n);
               }}
-              className={`grid size-6 shrink-0 place-items-center rounded-full border text-xs transition-colors ${
+              className={`grid size-6 shrink-0 place-items-center border text-xs transition-colors ${
                 isRead ? "border-brass bg-brass text-paper" : "border-ink/40 text-transparent hover:border-brass hover:text-brass/60"
               }`}
             >
@@ -143,7 +143,7 @@ function BookView({ slug }: { slug: string }) {
           ) : (
             <span
               aria-label={isRead ? t["book.read"] : undefined}
-              className={`grid size-6 shrink-0 place-items-center rounded-full border text-xs ${
+              className={`grid size-6 shrink-0 place-items-center border text-xs ${
                 isRead ? "border-brass bg-brass text-paper" : "border-fog text-transparent"
               }`}
             >

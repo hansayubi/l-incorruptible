@@ -12,3 +12,4 @@
   → `adminApi.launchApp(name)` → `POST /api/admin/launch` → `server/launch.ts` (`assertAdmin`; nama → shortcut di daftar `APPS`,
   Monetea = `C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Monetea.lnk`, dibuka lewat `explorer.exe`). Klien hanya mengirim NAMA,
   jalur tidak pernah dari request. Aplikasi baru = entri `APPS` + `"launch"` di item Gamma. Hanya jalan di laptop (dev server).
+- Dasbor Inkubasi AYUBI Group (`/ayubi-group`, admin) tidak mengelola keuangan usaha: ia hanya punya tombol "Buka Monetea" (`adminApi.launchApp("monetea")`, mekanisme di atas). Keuangan usaha tetap dicatat di Monetea.

@@ -48,12 +48,12 @@ export function MarginPaper({
   return (
     <div data-snapshot-skip className="front-margin hidden md:block print:hidden">
       {/* Layar lebar: mengisi margin, menempel saat digulir */}
-      <div className={`${left ? "margin-left-wide" : "margin-wide"} absolute top-8 bottom-0 z-20`}>
-        <aside className="sticky top-[4.75rem]">{card}</aside>
+      <div className={`${left ? "margin-left-wide" : "margin-wide"} absolute top-[calc(2rem-var(--topbar-h))] bottom-0 z-20`}>
+        <aside className="sticky top-[calc(var(--tb,0px)+1rem)]">{card}</aside>
       </div>
       {/* Layar lebih sempit: tab di tepi layar, menempel saat digulir */}
       <div className={`${left ? "margin-narrow-left" : "margin-narrow"} absolute top-8 bottom-0 z-30`}>
-        <div className="sticky top-[4.75rem] flex items-start">
+        <div className="sticky top-[calc(var(--tb,0px)+1rem)] flex items-start">
           {left ? (
             <>
               {tabButton}

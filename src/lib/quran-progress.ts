@@ -139,3 +139,44 @@ export function khatam(): boolean {
   commit({ read: {}, khatam: p.khatam + 1 });
   return true;
 }
+
+// ---------- statistik & streak ----------
+
+const dayShift = (key: string, d: number) => wibKey(Date.parse(`${key}T00:00:00Z`) + d * 86_400_000);
+
+/** Hari berturut-turut (berakhir hari ini; hari ini yang belum mencapai target tidak memutus) yang mencapai target, plus rekor terbaik. */
+export function streaks(p: QuranProgress, today: string): { current: number; best: number } {
+  const met = (k: string) => (p.daily[k] ?? 0) >= DAILY_AYAH_GOAL;
+  let current = 0;
+  for (let k = met(today) ? today : dayShift(today, -1); met(k); k = dayShift(k, -1)) current++;
+  const days = Object.keys(p.daily).filter(met).sort();
+  let best = 0;
+  let run = 0;
+  let prev = "";
+  for (const k of days) {
+    run = prev && dayShift(prev, 1) === k ? run + 1 : 1;
+    best = Math.max(best, run);
+    prev = k;
+  }
+  return { current, best: Math.max(best, current) };
+}
+
+/** Jumlah ayat dibaca per hari untuk `days` hari terakhir (terlama → hari ini). */
+export function lastDays(p: QuranProgress, today: string, days: number): { key: string; n: number }[] {
+  return Array.from({ length: days }, (_, i) => {
+    const key = dayShift(today, i - (days - 1));
+    return { key, n: p.daily[key] ?? 0 };
+  });
+}
+export const getProgress = () => store.get();
+
+/** Cadangan "bacaan terakhir" bila belum ada penanda centang tersimpan: ayat tercentang tertinggi pada surat bernomor tertinggi yang punya centang. */
+export function latestRead(p: QuranProgress): { n: number; a: number } | null {
+  let best: { n: number; a: number } | null = null;
+  for (const [k, v] of Object.entries(p.read)) {
+    if (!v.length) continue;
+    const n = Number(k);
+    if (!best || n > best.n) best = { n, a: Math.max(...v) };
+  }
+  return best;
+}

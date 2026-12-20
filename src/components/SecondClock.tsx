@@ -40,11 +40,10 @@ export function SecondClock() {
   const t = p ? [two(p.h), two(p.m), two(p.s)] : ["--", "--", "--"];
   return (
     <div data-snapshot-skip aria-hidden className="pointer-events-none fixed inset-0 z-0 print:hidden">
-      {/* titik tengah = titik tengah jam dinding besar: left/top 50% + translate −50% + margin-top 1.75rem (sama dengan .bg-clock-face di globals.css, kompensasi navbar) */}
+      {/* titik tengah = titik tengah jam dinding besar: left/top 50% + translate −50% + tanpa kompensasi navbar (navbar sudah dihapus) */}
       <svg
         viewBox={`0 0 ${W} ${H}`}
-        style={{ marginTop: "1.75rem" }}
-        className="absolute left-1/2 top-1/2 w-[min(78vw,48rem)] -translate-x-1/2 -translate-y-1/2 overflow-visible text-[var(--clock-face,#605548)]"
+                className="absolute left-1/2 top-1/2 w-[min(78vw,48rem)] -translate-x-1/2 -translate-y-1/2 overflow-visible text-[var(--clock-face,#605548)]"
       >
         {/* isi (warna & opacity dari Settings) */}
         {s.fillOpacity > 0 && <rect x="3" y="3" width={W - 6} height={H - 6} fill={s.fill} fillOpacity={s.fillOpacity} />}

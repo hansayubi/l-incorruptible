@@ -56,3 +56,5 @@
   kejadian bercap waktu: bab Reading selesai dibaca / diberi intisari, topik Learning DICENTANG (batal centang tidak dicatat), tulisan sendiri/entri Writing baru. Dipicu watcher dev server (`server.watcher`, debounce 600 ms,
   `ACTIVITY_FILES`), saat dev server menyala, dan tiap `GET /api/admin/activity`. Pertama kali = hanya baseline (tanpa kejadian); perubahan yang dibuat saat dev server mati tercatat pada waktu server menyala. Maks 300 kejadian.
   Widget memuat ulang tiap 30 dtk & saat jendela aktif.
+
+- Kartu margin layar lebar (≥ 106rem; Daily Chores kiri, Publikasi/Pengumuman kanan, dan `MarginPaper` Timeline) dinaikkan sejajar puncak layar (21 Des 2026): `top-[calc(2rem-var(--topbar-h))]`, `--topbar-h` (globals.css `.front-margin`) = tinggi `TopBar` — jaga sinkron. Varian tab sempit tidak dinaikkan.

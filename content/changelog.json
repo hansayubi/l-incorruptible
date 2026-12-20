@@ -1573,5 +1573,68 @@
         "shk": "A fault is mended: the cards in the listings of writings and journal now open the whole article when touched, in any part of the card."
       }
     ]
+  },
+  {
+    "volume": 1,
+    "number": 38,
+    "date": "2026-12-21",
+    "headline": {
+      "en": "The Qur’an Page Gains a Reader’s Apparatus",
+      "id": "Halaman Al-Qur’an Bertambah Perlengkapan Pembaca",
+      "fr": "La page du Coran s’enrichit d’outils de lecture",
+      "ja": "クルアーンのページに読書の道具が加わる",
+      "shk": "The Qur’an Page Is Furnished with a Reader’s Tools"
+    },
+    "items": [
+      {
+        "en": "Search the verses by word in Arabic, English or Indonesian, or jump straight to a reference such as 2:255. A “Continue reading” card, bookmarks, and private notes on any verse are added, and the surahs may also be browsed by the thirty juz.",
+        "id": "Cari ayat berdasarkan kata dalam bahasa Arab, Inggris, atau Indonesia, atau langsung loncat ke rujukan seperti 2:255. Kartu “Lanjutkan membaca”, penanda, dan catatan pribadi pada tiap ayat ditambahkan, dan surat kini juga dapat dijelajahi menurut tiga puluh juz.",
+        "fr": "On peut chercher les versets par mot en arabe, en anglais ou en indonésien, ou aller droit à une référence telle que 2:255. Une carte « Reprendre la lecture », des signets et des notes privées sur chaque verset s’y ajoutent, et les sourates se parcourent aussi par les trente juz.",
+        "ja": "アラビア語・英語・インドネシア語の語句で節を検索でき、2:255 のような指定へ直接移動もできる。「続きから読む」カード、しおり、各節への私的メモが加わり、スーラは三十ジュズ別にも閲覧できる。",
+        "shk": "Verses may be sought by word in Arabic, English or Indonesian, or reached at once by a reference such as 2:255. A card to resume thy reading, bookmarks, and private notes upon any verse are added, and the surahs may likewise be perused by the thirty juz."
+      },
+      {
+        "en": "Each verse may now be heard in the voice of Sheikh Mishary Rashid Alafasy, singly or the whole surah in sequence, with the page following along. The text size can be adjusted, and a verse copied with its translation.",
+        "id": "Tiap ayat kini dapat didengarkan dalam suara Syekh Mishary Rashid Alafasy, satu per satu atau seluruh surat berurutan, dengan halaman yang mengikuti. Ukuran huruf dapat diatur, dan ayat dapat disalin bersama terjemahannya.",
+        "fr": "Chaque verset peut désormais s’écouter dans la voix du cheikh Mishary Rashid Alafasy, isolément ou la sourate entière à la suite, la page suivant la récitation. La taille du texte se règle et un verset se copie avec sa traduction.",
+        "ja": "各節をシェイク・ミシャリ・ラーシド・アルアファシーの声で聴けるようになった。一節ずつでも、スーラ全体を続けてでもよく、頁は朗誦に合わせて進む。文字の大きさを調整でき、節は翻訳とともにコピーできる。",
+        "shk": "Each verse may now be heard in the voice of Sheikh Mishary Rashid Alafasy, singly or the whole surah in order, the page following after. The size of the letters may be set, and a verse copied together with its translation."
+      },
+      {
+        "en": "Reading statistics join the progress panel: the streak of days meeting the daily goal, a chart of the last thirty days, the fourteen-day average, and an estimated date of khatam.",
+        "id": "Statistik membaca bergabung di panel progres: rentetan hari yang mencapai target harian, grafik tiga puluh hari terakhir, rata-rata empat belas hari, dan perkiraan tanggal khatam.",
+        "fr": "Des statistiques de lecture rejoignent le panneau de progression : la série de jours atteignant l’objectif quotidien, un graphique des trente derniers jours, la moyenne sur quatorze jours et une date estimée de khatam.",
+        "ja": "進捗パネルに読書の統計が加わった。毎日の目標を達成した連続日数、直近三十日のグラフ、十四日平均、そしてハトムの予定日である。",
+        "shk": "Statistics of reading join the panel of progress: the streak of days that met the daily goal, a chart of the last thirty days, the average of fourteen days, and a foreseen date of khatam."
+      },
+      {
+        "en": "The Qur’an page now spreads across the full width of the screen: surahs are listed in a sidebar on the right, navigation on the left, and each verse offers a tafsir (Ibn Kathir in English, or Muyassar in Arabic) on request. On narrow screens the sidebars become drawers.",
+        "id": "Halaman Al-Qur’an kini membentang selebar layar: daftar surat di sidebar kanan, navigasi di kiri, dan tiap ayat dapat dibuka tafsirnya (Ibnu Katsir berbahasa Inggris, atau Muyassar berbahasa Arab). Di layar sempit, sidebar menjadi laci.",
+        "fr": "La page du Coran occupe désormais toute la largeur de l’écran : la liste des sourates à droite, la navigation à gauche, et chaque verset peut afficher son tafsir (Ibn Kathir en anglais ou Muyassar en arabe). Sur écran étroit, les barres latérales deviennent des tiroirs.",
+        "ja": "クルアーンのページが画面いっぱいに広がった。右にスーラ一覧、左にナビゲーションを置き、各節では注釈（英語のイブン・カスィール、またはアラビア語のムヤッサル）を開ける。狭い画面ではサイドバーが引き出しになる。",
+        "shk": "The Qur’an page now spreadeth across the whole breadth of the screen: the surahs are listed upon the right, the navigation upon the left, and each verse yieldeth its tafsir (Ibn Kathir in English, or Muyassar in Arabic) at thy asking. On narrow screens the sidebars become drawers."
+      },
+      {
+        "en": "The green navigation bar is retired. The menu, music, language and settings now sit in a paper strip at the very top of the page, and scroll away with it. Once the page is scrolled, a small rounded dock appears at the foot of the screen with the same functions, plus a button to return to the top. The scroll indicator at the right edge has also been removed.",
+        "id": "Bilah navigasi hijau dipensiunkan. Menu, musik, bahasa, dan pengaturan kini berada di bilah kertas pada bagian paling atas halaman, dan ikut tergulir pergi. Begitu halaman digulir, sebuah dock kecil berbentuk kapsul muncul di bawah layar dengan fungsi yang sama, ditambah tombol kembali ke atas. Indikator gulir di tepi kanan juga telah dihapus.",
+        "fr": "La barre de navigation verte est retirée. Le menu, la musique, la langue et les réglages se trouvent désormais dans un bandeau de papier tout en haut de la page, qui défile avec elle. Dès que la page défile, un petit dock arrondi apparaît au bas de l’écran avec les mêmes fonctions, ainsi qu’un bouton de retour en haut. L’indicateur de défilement du bord droit a également été supprimé.",
+        "ja": "緑色のナビゲーションバーを廃止した。メニュー、音楽、言語、設定は、ページ最上部の紙面風の帯に移り、ページとともに流れ去る。ページをスクロールすると、同じ機能を備えた丸い小さなドックが画面下に現れ、先頭へ戻るボタンも加わる。右端のスクロール表示も取り除いた。",
+        "shk": "The green bar of navigation is laid to rest. The menu, the music, the tongue and the settings now sit in a strip of paper at the very head of the page, and scroll away with it. When the page is scrolled, a small rounded dock appeareth at the foot of the screen bearing the same functions, and a button to return unto the top. The indicator of scrolling at the right edge is likewise removed."
+      },
+      {
+        "en": "The AYUBI Group page has become an incubator dashboard for the group’s ventures: a full-width board with a navigation column, a green programme card, venture statistics, a progress list per venture across five stages (Idea, Validation, Prototype, Launch, Growth), a milestone calendar, and a numbered tab for each venture. Stages and milestones are shown as dashes until they are filled in.",
+        "id": "Halaman AYUBI Group kini menjadi dasbor inkubator bagi usaha-usaha grup: papan selebar layar dengan kolom navigasi, kartu program hijau, statistik usaha, daftar kemajuan tiap usaha melalui lima tahap (Gagasan, Validasi, Purwarupa, Peluncuran, Pertumbuhan), kalender tonggak, dan tab bernomor untuk setiap usaha. Tahap dan tonggak tampil sebagai strip sampai diisi.",
+        "fr": "La page AYUBI Group devient un tableau de bord d’incubateur pour les entreprises du groupe : un tableau pleine largeur avec colonne de navigation, une carte verte du programme, des statistiques, l’avancement de chaque entreprise sur cinq étapes (Idée, Validation, Prototype, Lancement, Croissance), un calendrier des échéances et un onglet numéroté par entreprise. Les étapes et échéances restent des tirets tant qu’elles ne sont pas renseignées.",
+        "ja": "AYUBI Groupのページは、グループの事業を育てるインキュベーターのダッシュボードに生まれ変わった。画面幅いっぱいの盤面に、ナビゲーション列、締色のプログラムカード、事業統計、五段階（着想・検証・試作・始動・成長）を通した事業ごとの進捗、マイルストーン暦、事業ごとの番号付きタブを備える。段階とマイルストーンは記入されるまでダッシュで示す。",
+        "shk": "The page of AYUBI Group is become an incubator’s dashboard for the ventures of the house: a board of the full breadth of the screen, with a column of navigation, a green card of the programme, tallies of the ventures, the progress of each through five stages (Idea, Proving, Prototype, Launch, Growth), a calendar of milestones, and a numbered tab for every venture. Stages and milestones appear as dashes until they be set down."
+      },
+      {
+        "en": "The foot of every page is now a green band, and the rounded corners of buttons, cards, tabs and switches have given way to sharp, square edges throughout.",
+        "id": "Kaki setiap halaman kini berupa pita hijau, dan sudut membulat pada tombol, kartu, tab, serta sakelar diganti dengan tepi lancip berbentuk persegi di seluruh situs.",
+        "fr": "Le pied de chaque page est désormais une bande verte, et les angles arrondis des boutons, cartes, onglets et interrupteurs cèdent la place à des arêtes vives et carrées sur tout le site.",
+        "ja": "各ページの末尾は緑の帯となり、ボタン・カード・タブ・スイッチの丸い角は、全体にわたり角張った直角の縁へと改められた。",
+        "shk": "The foot of every page is now a band of green, and the rounded corners of buttons, cards, tabs and switches have yielded to sharp and square edges throughout."
+      }
+    ]
   }
 ]

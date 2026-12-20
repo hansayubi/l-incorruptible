@@ -385,7 +385,7 @@ export function BackgroundClock() {
         </svg>
       )}
       {ornaments && (
-        <div className="bg-ornaments absolute inset-x-0 bottom-0 top-14 text-brass">
+        <div className="bg-ornaments absolute inset-x-0 bottom-0 top-0 text-brass">
           <Ornament className="left-2 top-2" />
           <Ornament className="right-2 top-2 -scale-x-100" />
           <Ornament className="bottom-2 left-2 -scale-y-100" />

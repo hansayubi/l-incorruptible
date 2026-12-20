@@ -14,6 +14,8 @@ import quranJson from "../../content/quran-surahs.json";
 import readingNotesJson from "../../content/reading-notes.json";
 import { DEFAULT_LANG, pick, type Localized } from "./i18n";
 import type { Article, Hobby, HobbyEntry, Profile, TimelineYear } from "./types";
+import type { Venture } from "./incubator";
+import { slugKey } from "./incubator-work";
 
 // Konten publik: ikut di-commit ke git, dibundel saat build, dan tampil di website online.
 // Saat dev, menyimpan dari halaman admin menulis ulang file JSON → Vite memuat ulang otomatis.
@@ -149,6 +151,27 @@ function venturesOf(org: string): HobbyEntry[] {
   if (!section) return [];
   return section.groups.flatMap((g) =>
     g.items.map((it) => ({ title: it.title, note: it.tagline, body: it.body, points: it.points })),
+  );
+}
+
+/** Usaha AYUBI Group sebagai "perusahaan inkubasi" (dasbor /ayubi-group); tahap/tonggak/checklist diisi di profile.json. */
+export function getIncubatorVentures(): Venture[] {
+  const section = profile.projects.sections.find((s) => s.org && pick(s.org, DEFAULT_LANG) === "AYUBI Group");
+  if (!section) return [];
+  let n = 0;
+  return section.groups.flatMap((g) =>
+    g.items.map((it) => ({
+      n: ++n,
+      key: slugKey(pick(it.title, "en")),
+      title: it.title,
+      tagline: it.tagline,
+      body: it.body,
+      points: it.points,
+      to: it.to,
+      group: g.title,
+      stage: it.stage,
+      milestones: it.milestones,
+    })),
   );
 }
 

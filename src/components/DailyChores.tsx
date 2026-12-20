@@ -36,7 +36,7 @@ function Chore({ done, title, count, goal, to, onClick, extra }: { done: boolean
       <Link to={to} onClick={onClick} className="group flex items-start gap-3 text-ink no-underline">
         <span
           aria-hidden
-          className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border-2 text-xs font-black ${
+          className={`mt-0.5 grid size-5 shrink-0 place-items-center border-2 text-xs font-black ${
             done ? "border-brass bg-brass text-paper" : "border-ink text-transparent"
           }`}
         >
@@ -135,7 +135,7 @@ export default function DailyChores() {
             <span className="mt-1.5 flex justify-between text-[0.6rem] uppercase tracking-wider text-umber">
               {PRAYERS.map((p, i) => (
                 <span key={p} className="flex flex-col items-center gap-0.5">
-                  <span aria-hidden className={`size-2 rounded-full border ${prayed[i] ? "border-brass bg-brass" : "border-ink/50"}`} />
+                  <span aria-hidden className={`size-2 border ${prayed[i] ? "border-brass bg-brass" : "border-ink/50"}`} />
                   {p.slice(0, 3)}
                 </span>
               ))}
@@ -175,7 +175,7 @@ export default function DailyChores() {
   return (
     <div data-snapshot-skip className="front-margin hidden print:hidden md:block">
       {/* Layar lebar: mengisi margin kiri, ikut ter-scroll */}
-      <aside className="margin-left-wide absolute top-8 z-20">{card}</aside>
+      <aside className="margin-left-wide absolute top-[calc(2rem-var(--topbar-h))] z-20">{card}</aside>
       {/* Layar lebih sempit: tab di tepi kiri halaman, ikut ter-scroll */}
       <div className="margin-narrow-left absolute top-8 z-30 flex items-start">
         <button

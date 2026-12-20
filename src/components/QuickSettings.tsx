@@ -45,8 +45,8 @@ function QuickToggle({ label, note, on, onChange }: { label: DictKey; note: Dict
   const t = DICT[lang];
   return (
     <button type="button" role="switch" aria-checked={on} onClick={() => onChange(!on)} className="flex w-full items-start gap-3 text-left">
-      <span aria-hidden className={`relative mt-0.5 h-6 w-11 shrink-0 rounded-full border border-ink transition-colors ${on ? "bg-brass" : "bg-fog/60"}`}>
-        <span className={`absolute top-0.5 size-[1.125rem] rounded-full border border-ink bg-paper shadow-sm transition-transform ${on ? "translate-x-[1.3rem]" : "translate-x-0.5"}`} />
+      <span aria-hidden className={`relative mt-0.5 h-6 w-11 shrink-0 border border-ink transition-colors ${on ? "bg-brass" : "bg-fog/60"}`}>
+        <span className={`absolute top-0.5 size-[1.125rem] border border-ink bg-paper shadow-sm transition-transform ${on ? "translate-x-[1.3rem]" : "translate-x-0.5"}`} />
       </span>
       <span>
         <span className="block text-sm font-bold">
@@ -59,7 +59,7 @@ function QuickToggle({ label, note, on, onChange }: { label: DictKey; note: Dict
 }
 
 /** Roda gigi + popover. `triggerClass` = gaya tombol (navbar: ikon putih · mengambang: bulat gelap). */
-export function QuickSettingsMenu({ triggerClass }: { triggerClass: string }) {
+export function QuickSettingsMenu({ triggerClass, openClass = "bg-white/15 text-white" }: { triggerClass: string; openClass?: string }) {
   const { lang } = useLang();
   const t = DICT[lang];
   const bare = useBare();
@@ -94,7 +94,7 @@ export function QuickSettingsMenu({ triggerClass }: { triggerClass: string }) {
         aria-expanded={open}
         aria-controls="quick-settings"
         onClick={() => setOpen((v) => !v)}
-        className={`group grid size-8 place-items-center rounded-full transition-colors ${triggerClass} ${open ? "bg-white/15 text-white" : ""}`}
+        className={`group grid size-8 place-items-center transition-colors ${triggerClass} ${open ? openClass : ""}`}
       >
         <GearIcon />
       </button>
